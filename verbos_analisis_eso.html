@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisdom Corner Academy · Taller de Análisis Morfológico Verbal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            academic: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            wca: {
+              blue: '#124899',
+              royal: '#1A5BB8',
+              hoodie: '#2B78C5',
+              sky: '#EBF3FC',
+              gold: '#C79338',
+              goldLight: '#DFAF4B',
+              goldSoft: '#FBF5E8',
+              navy: '#0D2B5B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Estilos base Wisdom Corner Academy */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f4f7fc;
+      background-image: radial-gradient(#d5e2f5 0.85px, transparent 0.85px);
+      background-size: 22px 22px;
+      color: #0f2342;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-academic {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes mascotFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+    .mascot-float {
+      animation: mascotFloat 3.4s ease-in-out infinite;
+    }
+    select.custom-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23124899' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.75rem center;
+      background-repeat: no-repeat;
+      background-size: 1.25em 1.25em;
+      padding-right: 2.5rem;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-wca-blue/15 selection:text-wca-navy">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR FIJA · WISDOM CORNER ACADEMY                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-wca-gold/40 shadow-sm">
+    <div class="h-1 w-full bg-gradient-to-r from-wca-navy via-wca-blue to-wca-gold"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-2.5 gap-3">
+        <!-- Identidad oficial Wisdom Corner Academy -->
+        <div class="flex items-center justify-between">
+          <button
+            type="button"
+            onclick="navigateTo('lesson')"
+            class="flex items-center gap-3 text-left group focus:outline-none"
+          >
+            <!-- Logo oficial Wisdom Corner Academy (imagen original incrustada) -->
+            <div id="header-wca-logo" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-wca-gold/60 p-1 flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:border-wca-blue transition-all shrink-0 overflow-hidden">
+              <!-- Insertado por JS -->
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-display text-[11px] font-extrabold uppercase tracking-widest text-wca-gold">
+                  Wisdom Corner Academy
+                </span>
+              </div>
+              <h1 class="font-display text-base sm:text-lg font-extrabold tracking-tight text-wca-navy leading-tight">
+                Análisis Morfológico Verbal
+              </h1>
+              <p class="text-[11px] text-slate-500 font-medium">
+                Lengua Castellana · Indicativo, Subjuntivo e Imperativo
+              </p>
+            </div>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <!-- Botón discreto para vincular las imágenes locales si se abre en vista previa aislada -->
+            <label
+              for="wca-media-input"
+              id="btn-link-media"
+              title="Selecciona tus archivos logo.jpeg y las imágenes del cartoon para mostrarlas en la vista previa"
+              class="hidden cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-wca-goldSoft text-amber-950 border border-wca-gold/60 hover:bg-amber-100 transition-colors"
+            >
+              <span>📎 Cargar logo y cartoon</span>
+            </label>
+            <input type="file" id="wca-media-input" accept="image/*" multiple class="hidden" onchange="handleManualMediaUpload(event)" />
+
+            <!-- Botón rápido Lección en móvil -->
+            <button
+              type="button"
+              onclick="navigateTo('lesson')"
+              id="mobile-lesson-btn"
+              class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors"
+            >
+              <span>📖 La Lección</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navegación de Lección y los 4 Módulos con insignias de progreso -->
+        <nav aria-label="Navegación principal" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <button
+            type="button"
+            onclick="navigateTo('lesson')"
+            id="nav-lesson"
+            class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap"
+          >
+            <span>📖 La Lección</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('indicativo')"
+            id="nav-indicativo"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all whitespace-nowrap"
+          >
+            <span class="w-2 h-2 rounded-full bg-wca-blue"></span>
+            <span>M1: Indicativo</span>
+            <span id="badge-indicativo" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-md bg-wca-sky text-wca-blue font-extrabold">0/20</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('subjuntivo')"
+            id="nav-subjuntivo"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all whitespace-nowrap"
+          >
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+            <span>M2: Subjuntivo</span>
+            <span id="badge-subjuntivo" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-md bg-teal-50 text-teal-800 font-extrabold">0/20</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('imperativo')"
+            id="nav-imperativo"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all whitespace-nowrap"
+          >
+            <span class="w-2 h-2 rounded-full bg-wca-gold"></span>
+            <span>M3: Imperativo</span>
+            <span id="badge-imperativo" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-md bg-wca-goldSoft text-amber-900 font-extrabold">0/20</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('mixto')"
+            id="nav-mixto"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all whitespace-nowrap"
+          >
+            <span class="w-2 h-2 rounded-full bg-wca-navy"></span>
+            <span>M4: Mixto</span>
+            <span id="badge-mixto" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-100 text-wca-navy font-extrabold">0/20</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificación flotante no intrusiva (Toast) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL DE VISTAS                                        -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- VISTA 1: PANTALLA INICIAL - "LA LECCIÓN" (ESTILO WISDOM CORNER)     -->
+    <!-- =================================================================== -->
+    <section id="view-lesson" class="space-y-8 animate-fade-in">
+
+      <!-- Cabecera / Hero Oficial Wisdom Corner Academy -->
+      <div class="bg-white rounded-3xl border-2 border-wca-gold/40 shadow-md p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+        <!-- Decoración geométrica azul y oro -->
+        <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-wca-sky via-wca-goldSoft/60 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1.5 bg-gradient-to-r from-wca-blue via-wca-hoodie to-wca-gold"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-wca-sky text-wca-blue border border-wca-blue/20 mb-4">
+              <span class="w-2 h-2 rounded-full bg-wca-gold"></span>
+              <span>Guía Oficial · Wisdom Corner Academy</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-wca-navy leading-tight mb-4">
+              Domina el Análisis Morfológico del Verbo
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+              ¡Bienvenido a tu clase interactiva en <strong>Wisdom Corner Academy</strong>! Repasa las tres conjugaciones modelo (<em>cantar, temer, partir</em>) y todos los tiempos de <strong>Indicativo, Subjuntivo e Imperativo</strong> antes de resolver los <strong>80 ejercicios prácticos</strong>.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <a href="#bloque-rasgos" class="px-4 py-2.5 rounded-xl bg-wca-navy text-white text-xs sm:text-sm font-bold hover:bg-wca-blue transition-colors shadow-xs">
+                A. Fundamentos y 3 conjugaciones
+              </a>
+              <a href="#bloque-esquema" class="px-4 py-2.5 rounded-xl bg-wca-sky text-wca-blue border border-wca-blue/20 text-xs sm:text-sm font-bold hover:bg-blue-100/70 transition-colors">
+                B. Esquema completo de tiempos
+              </a>
+              <a href="#bloque-claves" class="px-4 py-2.5 rounded-xl bg-wca-goldSoft text-amber-950 border border-wca-gold/40 text-xs sm:text-sm font-bold hover:bg-amber-100/70 transition-colors">
+                C. Claves del Profe
+              </a>
+              <button type="button" onclick="navigateTo('indicativo')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-wca-blue to-wca-hoodie text-white text-xs sm:text-sm font-extrabold hover:opacity-95 transition-all shadow-sm">
+                Ir al Módulo 1: Indicativo &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta del Profe de Wisdom Corner Academy + Escudo -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center">
+            <div class="w-full max-w-xs rounded-2xl bg-gradient-to-b from-wca-sky/80 to-white border-2 border-wca-blue/20 p-4 text-center shadow-sm relative">
+              <div id="hero-logo-badge" class="w-12 h-12 rounded-xl bg-white border border-wca-gold/60 p-0.5 shadow-sm absolute top-3 right-3 overflow-hidden">
+                <!-- Mini logo oficial -->
+              </div>
+              <div id="hero-mascot-slot" class="w-40 h-40 mx-auto mascot-float rounded-2xl overflow-hidden border-2 border-wca-gold/50 bg-white shadow-xs">
+                <!-- Cartoon original con sonrisa de bienvenida -->
+              </div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wca-goldSoft border border-wca-gold/40 text-[11px] font-extrabold text-wca-navy">
+                <span>🎓 Tu Tutor Wisdom Corner</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                «¡Hola! Te acompañaré en cada ejercicio con pistas y explicaciones paso a paso.»
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN A: Fundamentos del Análisis Morfológico Verbal -->
+      <div id="bloque-rasgos" class="scroll-mt-24 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-wca-blue to-wca-navy text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">A</span>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Fundamentos del Análisis Morfológico Verbal</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Estructura interna del verbo, las tres conjugaciones modelo y sus rasgos gramaticales.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Tarjeta 1: Estructura interna y Las 3 Conjugaciones -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-7 h-7 rounded-lg bg-wca-sky text-wca-blue font-extrabold text-xs flex items-center justify-center">1</span>
+              <h4 class="font-display font-bold text-lg text-wca-navy">Estructura del Verbo y las 3 Conjugaciones</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              Toda forma verbal simple consta de: <strong>lexema o raíz</strong> (significado léxico) + <strong>vocal temática</strong> (indica la conjugación) + <strong>desinencias</strong> (morfemas de tiempo, modo, aspecto, número y persona). Ejemplo: <em>cant-á-ba-mos</em>.
+            </p>
+            <p class="text-xs text-slate-600 mb-3">
+              La <strong>conjugación</strong> se identifica por la terminación del <strong>infinitivo</strong>:
+            </p>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="p-3 rounded-xl bg-wca-sky/80 border border-wca-blue/25">
+                <div class="text-[11px] font-extrabold uppercase text-wca-navy">1.ª Conjugación</div>
+                <div class="text-lg font-extrabold text-wca-blue mt-0.5">-ar</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1">Modelo: <em>cantar</em></div>
+                <div class="text-[11px] text-slate-500"><em>amar, andar, dar</em></div>
+              </div>
+              <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200">
+                <div class="text-[11px] font-extrabold uppercase text-teal-900">2.ª Conjugación</div>
+                <div class="text-lg font-extrabold text-teal-700 mt-0.5">-er</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1">Modelo: <em>temer</em></div>
+                <div class="text-[11px] text-slate-500"><em>comer, ser, ver</em></div>
+              </div>
+              <div class="p-3 rounded-xl bg-wca-goldSoft border border-wca-gold/40">
+                <div class="text-[11px] font-extrabold uppercase text-amber-950">3.ª Conjugación</div>
+                <div class="text-lg font-extrabold text-wca-gold mt-0.5">-ir</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1">Modelo: <em>partir</em></div>
+                <div class="text-[11px] text-slate-500"><em>vivir, ir, venir</em></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Persona y Número -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-7 h-7 rounded-lg bg-wca-sky text-wca-blue font-extrabold text-xs flex items-center justify-center">2</span>
+              <h4 class="font-display font-bold text-lg text-wca-navy">Persona y Número</h4>
+            </div>
+            <ul class="text-sm text-slate-600 space-y-2 mb-4">
+              <li><strong class="text-wca-navy">1.ª persona:</strong> emisor o hablante (<em>yo</em> / <em>nosotros, nosotras</em>).</li>
+              <li><strong class="text-wca-navy">2.ª persona:</strong> receptor u oyente (<em>tú, vos</em> / <em>vosotros, vosotras</em>).</li>
+              <li><strong class="text-wca-navy">3.ª persona:</strong> referente externo al diálogo (<em>él, ella, ello</em> / <em>ellos, ellas</em>).</li>
+              <li><strong class="text-wca-navy">Número:</strong> <strong>Singular</strong> (un solo sujeto) o <strong>Plural</strong> (dos o más sujetos).</li>
+            </ul>
+            <div class="p-3 rounded-xl bg-wca-goldSoft border border-wca-gold/40 text-xs text-amber-950 leading-relaxed">
+              <strong>Tratamiento de cortesía (<em>usted / ustedes</em>):</strong> Semánticamente designan al oyente (2.ª persona del discurso), pero <strong>su concordancia gramatical con el verbo es siempre en 3.ª persona</strong> (<em>Usted teme</em> &rarr; 3.ª pers. sg.; <em>¡Partan ustedes!</em> &rarr; 3.ª pers. pl.).
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Los tres Modos Verbales -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-7 h-7 rounded-lg bg-wca-sky text-wca-blue font-extrabold text-xs flex items-center justify-center">3</span>
+              <h4 class="font-display font-bold text-lg text-wca-navy">El Modo Verbal (actitud del hablante)</h4>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-wca-sky/80 border border-wca-blue/25">
+                <div class="font-bold text-wca-navy">Modo Indicativo (10 tiempos)</div>
+                <p class="text-slate-700 text-xs mt-0.5">Presenta los hechos como reales, objetivos o ciertos (<em>Ellos <strong>cantan</strong>, <strong>temen</strong> y <strong>parten</strong></em>).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200">
+                <div class="font-bold text-teal-950">Modo Subjuntivo (6 tiempos)</div>
+                <p class="text-teal-900/90 text-xs mt-0.5">Expresa deseo, duda, posibilidad, hipótesis o subjetividad (<em>Ojalá <strong>canten</strong>, <strong>teman</strong> o <strong>partan</strong></em>).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-wca-goldSoft border border-wca-gold/40">
+                <div class="font-bold text-amber-950">Modo Imperativo (1 tiempo: Presente)</div>
+                <p class="text-amber-950/90 text-xs mt-0.5">Formula órdenes, ruegos, consejos o exhortaciones afirmativas (<em>¡<strong>Canta</strong>, <strong>teme</strong>, <strong>parte</strong>!</em>).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta 4: Tiempo, Estructura y Aspecto -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-7 h-7 rounded-lg bg-wca-sky text-wca-blue font-extrabold text-xs flex items-center justify-center">4</span>
+              <h4 class="font-display font-bold text-lg text-wca-navy">Tiempo, Estructura y Aspecto</h4>
+            </div>
+            <div class="space-y-3 text-sm text-slate-600">
+              <div>
+                <p class="font-semibold text-wca-navy">1. Estructura (Simple vs. Compuesta):</p>
+                <p class="text-xs mt-0.5 leading-relaxed">
+                  Las <strong>formas simples</strong> constan de una sola palabra (<em>canté, temí, partí</em>). Las <strong>formas compuestas</strong> se construyen con el verbo auxiliar <em>haber</em> conjugado + el <strong>participio</strong> invariable (<em>he cantado, había temido, habré partido</em>).
+                </p>
+              </div>
+              <div class="border-t border-slate-100 pt-2.5">
+                <p class="font-semibold text-wca-navy">2. Aspecto verbal (acción inacabada o acabada):</p>
+                <ul class="text-xs mt-1 space-y-1.5">
+                  <li class="flex items-start gap-2">
+                    <span class="px-1.5 py-0.5 rounded bg-wca-sky text-wca-blue font-bold shrink-0">Imperfectivo</span>
+                    <span>Acción en desarrollo o no concluida: <strong>todos los tiempos simples excepto el pretérito perfecto simple</strong> (<em>canto, temía, partiré, cante, temiera...</em>).</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="px-1.5 py-0.5 rounded bg-wca-goldSoft text-amber-900 border border-wca-gold/30 font-bold shrink-0">Perfectivo</span>
+                    <span>Acción terminada o cerrada: el <strong>pretérito perfecto simple</strong> (<em>canté, temí, partí</em>) y <strong>todos los tiempos compuestos</strong> (<em>he cantado, haya temido, hube partido...</em>).</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN B: Esquema Interactivo Completo de Tiempos y Conjugaciones -->
+      <div id="bloque-esquema" class="scroll-mt-24 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-wca-blue to-wca-navy text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">B</span>
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Esquema Interactivo Completo de Tiempos y Conjugaciones</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Compara en paralelo las 3 conjugaciones (<em>cantar</em>, <em>temer</em>, <em>partir</em>) en cada modo y persona.</p>
+            </div>
+          </div>
+
+          <!-- Pestañas interactivas de Modo -->
+          <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 self-start">
+            <button
+              type="button"
+              onclick="switchTheoryTab('indicativo')"
+              id="tab-btn-indicativo"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-wca-blue text-white shadow-sm"
+            >
+              Indicativo (10 tiempos)
+            </button>
+            <button
+              type="button"
+              onclick="switchTheoryTab('subjuntivo')"
+              id="tab-btn-subjuntivo"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-700 hover:text-wca-navy"
+            >
+              Subjuntivo (6 tiempos)
+            </button>
+            <button
+              type="button"
+              onclick="switchTheoryTab('imperativo')"
+              id="tab-btn-imperativo"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-700 hover:text-wca-navy"
+            >
+              Imperativo (1 tiempo)
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector interactivo de Persona Gramatical con mascota guiñando y señalando hacia abajo -->
+        <div id="person-selector-bar" class="bg-white rounded-2xl border border-wca-blue/20 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs">
+          <div class="flex items-center gap-3">
+            <div id="table-mascot-slot" class="w-14 h-14 rounded-xl overflow-hidden border border-wca-gold/50 bg-slate-100 shrink-0 shadow-xs"></div>
+            <div>
+              <span class="block text-xs font-extrabold uppercase tracking-wider text-wca-blue">Elige la persona gramatical:</span>
+              <span class="text-[11px] text-slate-500">Las tablas de abajo se actualizan al instante</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Selector de persona gramatical">
+            <button type="button" onclick="selectTheoryPerson('yo')" id="person-btn-yo" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-wca-navy text-white border-wca-navy">1.ª sg. (yo)</button>
+            <button type="button" onclick="selectTheoryPerson('tu')" id="person-btn-tu" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-wca-sky">2.ª sg. (tú)</button>
+            <button type="button" onclick="selectTheoryPerson('el')" id="person-btn-el" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-wca-sky">3.ª sg. (él/ella/usted)</button>
+            <button type="button" onclick="selectTheoryPerson('nosotros')" id="person-btn-nosotros" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-wca-sky">1.ª pl. (nosotros/as)</button>
+            <button type="button" onclick="selectTheoryPerson('vosotros')" id="person-btn-vosotros" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-wca-sky">2.ª pl. (vosotros/as)</button>
+            <button type="button" onclick="selectTheoryPerson('ellos')" id="person-btn-ellos" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-wca-sky">3.ª pl. (ellos/ellas/ustedes)</button>
+          </div>
+        </div>
+
+        <!-- Panel Pestaña 1: INDICATIVO (10 tiempos x 3 conjugaciones) -->
+        <div id="tab-panel-indicativo" class="bg-white rounded-2xl border border-wca-blue/25 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-wca-sky to-white px-6 py-4 border-b border-wca-blue/15 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-display font-bold text-wca-navy text-base sm:text-lg">Modo Indicativo · Los 10 Tiempos en las 3 Conjugaciones</h4>
+              <p class="text-xs text-slate-600">5 tiempos simples y 5 tiempos compuestos correlativos (<em>cantar</em>, <em>temer</em>, <em>partir</em>).</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-wca-blue text-white text-xs font-bold">Realidad · Objetividad</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+                  <th class="py-3 px-4 sm:px-5 font-bold">Tiempo Verbal (NGLE / Tradicional)</th>
+                  <th class="py-3 px-4 font-bold text-wca-navy bg-wca-sky/50">1.ª Conj. (-ar)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>cantar</em></span></th>
+                  <th class="py-3 px-4 font-bold text-teal-900 bg-teal-50/40">2.ª Conj. (-er)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>temer</em></span></th>
+                  <th class="py-3 px-4 font-bold text-amber-950 bg-wca-goldSoft/60">3.ª Conj. (-ir)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>partir</em></span></th>
+                  <th class="py-3 px-4 font-bold">Estructura y Aspecto</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-indicativo" class="divide-y divide-slate-100">
+                <!-- Rellenado dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel Pestaña 2: SUBJUNTIVO (6 tiempos x 3 conjugaciones) -->
+        <div id="tab-panel-subjuntivo" class="hidden bg-white rounded-2xl border border-teal-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-teal-50 to-white px-6 py-4 border-b border-teal-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-display font-bold text-teal-950 text-base sm:text-lg">Modo Subjuntivo · Los 6 Tiempos Completos (RAE / NGLE)</h4>
+              <p class="text-xs text-teal-900">3 tiempos simples y 3 tiempos compuestos en las 3 conjugaciones (<em>cantar</em>, <em>temer</em>, <em>partir</em>).</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-bold">Deseo · Duda · Hipótesis</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+                  <th class="py-3 px-4 sm:px-5 font-bold">Tiempo Verbal (NGLE / Tradicional)</th>
+                  <th class="py-3 px-4 font-bold text-wca-navy bg-wca-sky/50">1.ª Conj. (-ar)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>cantar</em></span></th>
+                  <th class="py-3 px-4 font-bold text-teal-900 bg-teal-50/40">2.ª Conj. (-er)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>temer</em></span></th>
+                  <th class="py-3 px-4 font-bold text-amber-950 bg-wca-goldSoft/60">3.ª Conj. (-ir)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>partir</em></span></th>
+                  <th class="py-3 px-4 font-bold">Estructura y Aspecto</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-subjuntivo" class="divide-y divide-slate-100">
+                <!-- Rellenado dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-teal-50/40 px-6 py-4 border-t border-teal-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-teal-950">
+            <div class="p-3 rounded-xl bg-white/90 border border-teal-200/80">
+              <strong>Variantes en <em>-ra</em> y <em>-se</em>:</strong> Tanto el <em>pretérito imperfecto</em> (<em>cantara / cantase, temiera / temiese, partiera / partiese</em>) como el <em>pretérito pluscuamperfecto</em> (<em>hubiera / hubiese cantado...</em>) admiten indistintamente ambas terminaciones.
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 border border-teal-200/80">
+              <strong>Futuro simple y compuesto de subjuntivo:</strong> Se emplean en textos jurídicos, administrativos, literarios y refranes para expresar acciones venideras hipotéticas (ej.: <em>«Adonde <strong>fueres</strong>, haz lo que <strong>vieres</strong>»</em>; <em>«Quien <strong>hubiere incumplido</strong>...»</em>).
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Pestaña 3: IMPERATIVO -->
+        <div id="tab-panel-imperativo" class="hidden bg-white rounded-2xl border border-wca-gold/50 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-wca-goldSoft to-white px-6 py-4 border-b border-wca-gold/25 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-display font-bold text-amber-950 text-base sm:text-lg">Modo Imperativo · Presente (Tiempo Único) en las 3 Conjugaciones</h4>
+              <p class="text-xs text-amber-900">Forma simple de aspecto <strong>imperfectivo</strong>. Carece de 1.ª persona del singular y de formas compuestas.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-wca-gold text-white text-xs font-bold">Orden · Ruego · Exhortación</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+                  <th class="py-3 px-4 sm:px-5 font-bold">Persona y Número</th>
+                  <th class="py-3 px-4 font-bold text-wca-navy bg-wca-sky/50">1.ª Conj. (-ar)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>cantar</em></span></th>
+                  <th class="py-3 px-4 font-bold text-teal-900 bg-teal-50/40">2.ª Conj. (-er)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>temer</em></span></th>
+                  <th class="py-3 px-4 font-bold text-amber-950 bg-wca-goldSoft/60">3.ª Conj. (-ir)<br /><span class="font-normal normal-case text-slate-500">Modelo: <em>partir</em></span></th>
+                  <th class="py-3 px-4 font-bold">Origen Morfológico</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-wca-goldSoft/30">
+                  <td class="py-3 px-4 sm:px-5 font-semibold text-wca-navy">1.ª pers. singular (<em>yo</em>)</td>
+                  <td class="py-3 px-4 text-slate-400 italic" colspan="3">No existe (nadie se da una orden directa a sí mismo en 1.ª sg.)</td>
+                  <td class="py-3 px-4 text-xs text-slate-500">—</td>
+                </tr>
+                <tr class="hover:bg-wca-goldSoft/30">
+                  <td class="py-3 px-4 sm:px-5 font-semibold text-wca-navy">2.ª pers. singular (<em>tú</em> / <em>vos</em>)</td>
+                  <td class="py-3 px-4 font-bold text-wca-blue">canta <span class="text-xs font-normal text-slate-500">(vos: cantá)</span></td>
+                  <td class="py-3 px-4 font-bold text-teal-700">teme <span class="text-xs font-normal text-slate-500">(vos: temé)</span></td>
+                  <td class="py-3 px-4 font-bold text-amber-800">parte <span class="text-xs font-normal text-slate-500">(vos: partí)</span></td>
+                  <td class="py-3 px-4 text-xs font-semibold text-slate-700">Forma propia del imperativo</td>
+                </tr>
+                <tr class="hover:bg-wca-goldSoft/30">
+                  <td class="py-3 px-4 sm:px-5 font-semibold text-wca-navy">3.ª pers. singular gramatical (<em>usted</em>)</td>
+                  <td class="py-3 px-4 font-bold text-wca-blue">cante <span class="text-xs font-normal text-slate-500">(usted)</span></td>
+                  <td class="py-3 px-4 font-bold text-teal-700">tema <span class="text-xs font-normal text-slate-500">(usted)</span></td>
+                  <td class="py-3 px-4 font-bold text-amber-800">parta <span class="text-xs font-normal text-slate-500">(usted)</span></td>
+                  <td class="py-3 px-4 text-xs text-slate-600">Tomada del presente de subjuntivo</td>
+                </tr>
+                <tr class="hover:bg-wca-goldSoft/30">
+                  <td class="py-3 px-4 sm:px-5 font-semibold text-wca-navy">1.ª pers. plural (<em>nosotros/as</em>)</td>
+                  <td class="py-3 px-4 font-bold text-wca-blue">cantemos</td>
+                  <td class="py-3 px-4 font-bold text-teal-700">temamos</td>
+                  <td class="py-3 px-4 font-bold text-amber-800">partamos</td>
+                  <td class="py-3 px-4 text-xs text-slate-600">Tomada del presente de subjuntivo</td>
+                </tr>
+                <tr class="hover:bg-wca-goldSoft/30">
+                  <td class="py-3 px-4 sm:px-5 font-semibold text-wca-navy">2.ª pers. plural (<em>vosotros/as</em>)</td>
+                  <td class="py-3 px-4 font-bold text-wca-blue">cantad</td>
+                  <td class="py-3 px-4 font-bold text-teal-700">temed</td>
+                  <td class="py-3 px-4 font-bold text-amber-800">partid</td>
+                  <td class="py-3 px-4 text-xs font-semibold text-slate-700">Forma propia acabada en <em>-d</em></td>
+                </tr>
+                <tr class="hover:bg-wca-goldSoft/30">
+                  <td class="py-3 px-4 sm:px-5 font-semibold text-wca-navy">3.ª pers. plural gramatical (<em>ustedes</em>)</td>
+                  <td class="py-3 px-4 font-bold text-wca-blue">canten <span class="text-xs font-normal text-slate-500">(ustedes)</span></td>
+                  <td class="py-3 px-4 font-bold text-teal-700">teman <span class="text-xs font-normal text-slate-500">(ustedes)</span></td>
+                  <td class="py-3 px-4 font-bold text-amber-800">partan <span class="text-xs font-normal text-slate-500">(ustedes)</span></td>
+                  <td class="py-3 px-4 text-xs text-slate-600">Tomada del presente de subjuntivo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-6 bg-slate-50/70 border-t border-wca-gold/25 grid grid-cols-1 lg:grid-cols-3 gap-5 text-sm">
+            <div class="p-4 rounded-xl bg-white border border-slate-200/90">
+              <h5 class="font-bold text-wca-navy mb-2">1. Solo afirmativo (negación = Subjuntivo)</h5>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                El imperativo <strong>solo admite enunciados afirmativos</strong>. Cuando la orden es negativa, empleamos el <strong>presente de subjuntivo</strong>:
+              </p>
+              <ul class="mt-2 space-y-1 text-xs text-slate-700">
+                <li>• Afirmativo (Imperativo): <em>¡<strong>Canta</strong>! / ¡<strong>Teme</strong>! / ¡<strong>Parte</strong>!</em></li>
+                <li>• Negativo (Subjuntivo): <em>¡No <strong>cantes</strong>! / ¡No <strong>temas</strong>! / ¡No <strong>partas</strong>!</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-wca-goldSoft/80 border border-wca-gold/40">
+              <h5 class="font-bold text-amber-950 mb-2">2. Los 8 imperativos irregulares (2.ª sg.)</h5>
+              <p class="text-xs text-amber-900 mb-2">Formas monosilábicas apocopadas de la 2.ª y 3.ª conjugación:</p>
+              <div class="grid grid-cols-2 gap-1.5 text-xs">
+                <div class="px-2.5 py-1 rounded bg-white border border-wca-gold/30"><strong>di</strong> (<em>decir</em>, 3.ª)</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-wca-gold/30"><strong>haz</strong> (<em>hacer</em>, 2.ª)</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-wca-gold/30"><strong>ve</strong> (<em>ir</em>, 3.ª)</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-wca-gold/30"><strong>pon</strong> (<em>poner</em>, 2.ª)</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-wca-gold/30"><strong>sal</strong> (<em>salir</em>, 3.ª)</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-wca-gold/30"><strong>sé</strong> (<em>ser</em>, 2.ª)</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-wca-gold/30"><strong>ten</strong> (<em>tener</em>, 2.ª)</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-wca-gold/30"><strong>ven</strong> (<em>venir</em>, 3.ª)</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white border border-slate-200/90">
+              <h5 class="font-bold text-wca-navy mb-2">3. Pronombres enclíticos soldados</h5>
+              <p class="text-xs text-slate-700 leading-relaxed mb-2">
+                Los pronombres átonos van pospuestos y unidos al verbo: <em><strong>cántamelo</strong>, <strong>témele</strong>, <strong>pártelo</strong></em>.
+              </p>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li>• <strong>Pérdida de <em>-d</em> ante <em>-os</em>:</strong> <em>cantad + os</em> &rarr; <strong>cantaos</strong>; <em>temed + os</em> &rarr; <strong>temeos</strong>; <em>partid + os</em> &rarr; <strong>partíos</strong> (excepción: <em>idos</em>).</li>
+                <li>• <strong>Pérdida de <em>-s</em> ante <em>-nos</em>:</strong> <em>vamos + nos</em> &rarr; <strong>vámonos</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN C: Claves Rápidas de Desambiguación (Con el Profe susurrando secretos) -->
+      <div id="bloque-claves" class="scroll-mt-24 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-wca-blue to-wca-navy text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">C</span>
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Claves Secretas de Desambiguación</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Trucos de Wisdom Corner Academy para no caer en las trampas típicas de examen.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-white border border-wca-gold/40 shadow-xs">
+            <div id="clues-mascot-slot" class="w-13 h-13 rounded-xl overflow-hidden border border-wca-gold/40 bg-slate-100 shrink-0"></div>
+            <span class="text-xs font-bold text-wca-navy">«¡Ojo con estas 6 claves!»</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-gold/60 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-wca-sky text-wca-blue text-xs font-extrabold mb-2">Clave 1: Tilde y terminación</span>
+            <h4 class="font-bold text-wca-navy text-sm mb-1.5"><em>cantaré</em> / <em>cantare</em> / <em>cantara</em></h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              • <strong>cantaré</strong> (aguda): Futuro simple de <strong>Indicativo</strong> (1.ª sg.).<br />
+              • <strong>cantare</strong> (llana, <em>-re</em>): Futuro simple de <strong>Subjuntivo</strong> (1.ª/3.ª sg.).<br />
+              • <strong>cantara</strong> (llana, <em>-ra</em>): Pretérito imperfecto de <strong>Subjuntivo</strong>.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-gold/60 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-wca-sky text-wca-blue text-xs font-extrabold mb-2">Clave 2: Pretérito imperfecto</span>
+            <h4 class="font-bold text-wca-navy text-sm mb-1.5"><em>-aba</em> (1.ª) vs. <em>-ía</em> (2.ª y 3.ª)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              En el pretérito imperfecto de indicativo, la 1.ª conjugación (<em>-ar</em>) usa <strong>-aba</strong> (<em>cantaba</em>), mientras que la 2.ª (<em>-er</em>) y la 3.ª (<em>-ir</em>) comparten <strong>-ía</strong> (<em>temía, partía</em>).
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-gold/60 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-wca-goldSoft text-amber-900 text-xs font-extrabold mb-2">Clave 3: Homónimos</span>
+            <h4 class="font-bold text-wca-navy text-sm mb-1.5"><em>sé</em> (<em>ser</em> vs. <em>saber</em>)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              • <em>«¡<strong>Sé</strong> valiente!»</em> &rarr; 2.ª sg. Presente de <strong>Imperativo</strong> de <strong>ser</strong> (2.ª conj.).<br />
+              • <em>«Yo <strong>sé</strong> la respuesta»</em> &rarr; 1.ª sg. Presente de <strong>Indicativo</strong> de <strong>saber</strong> (2.ª conj.).
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-gold/60 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-extrabold mb-2">Clave 4: Homónimos</span>
+            <h4 class="font-bold text-wca-navy text-sm mb-1.5"><em>ven</em> (<em>venir</em> vs. <em>ver</em>)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              • <em>«¡<strong>Ven</strong> aquí!»</em> &rarr; 2.ª sg. Presente de <strong>Imperativo</strong> de <strong>venir</strong> (3.ª conj.).<br />
+              • <em>«Ellos <strong>ven</strong> la tele»</em> &rarr; 3.ª pl. Presente de <strong>Indicativo</strong> de <strong>ver</strong> (2.ª conj.).
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-gold/60 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-wca-sky text-wca-blue text-xs font-extrabold mb-2">Clave 5: 1.ª persona plural</span>
+            <h4 class="font-bold text-wca-navy text-sm mb-1.5"><em>cantamos / partimos</em> (Presente vs. Pasado)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              En 1.ª y 3.ª conjugación, la 1.ª pers. pl. coincide en <strong>Presente</strong> (<em>Hoy partimos</em>, imperfectivo) y <strong>Pretérito perfecto simple</strong> (<em>Ayer partimos</em>, perfectivo). ¡Mira el adverbio!
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-gold/60 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-wca-goldSoft text-amber-900 text-xs font-extrabold mb-2">Clave 6: 1.ª / 3.ª singular</span>
+            <h4 class="font-bold text-wca-navy text-sm mb-1.5">Desambigua mirando el sujeto</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Formas como <em>cantaba, temería, partiera, haya cantado</em> o <em>hubiera temido</em> son iguales en 1.ª y 3.ª pers. sg. Observa el sujeto de la oración para acertar la persona.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE D: Módulos de Práctica Wisdom Corner Academy -->
+      <div id="bloque-modulos" class="scroll-mt-24 pt-2 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-wca-gold to-amber-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">D</span>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Módulos de Entrenamiento (80 ejercicios en total)</h3>
+            <p class="text-sm text-slate-600">Cada bloque contiene 20 ejercicios contextualizados con verbos de las tres conjugaciones (<em>-ar</em>, <em>-er</em>, <em>-ir</em>).</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Tarjeta Módulo 1: Indicativo -->
+          <div class="bg-white rounded-2xl border-2 border-wca-blue/25 p-6 shadow-sm hover:shadow-md hover:border-wca-blue transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-wca-sky text-wca-blue text-xs font-extrabold uppercase">Módulo 1</span>
+                <span id="card-status-indicativo" class="text-xs font-extrabold text-wca-blue">0 / 20</span>
+              </div>
+              <h4 class="font-display text-lg font-extrabold text-wca-navy mb-1.5">Modo Indicativo</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                20 ejercicios equilibrados (2 por cada uno de los 10 tiempos del indicativo) con verbos de las 3 conjugaciones (<em>-ar, -er, -ir</em>).
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('indicativo')"
+              class="w-full py-3 px-4 rounded-xl bg-wca-blue hover:bg-wca-navy text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <span id="card-btn-indicativo">Comenzar Módulo 1</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+
+          <!-- Tarjeta Módulo 2: Subjuntivo -->
+          <div class="bg-white rounded-2xl border-2 border-teal-200 p-6 shadow-sm hover:shadow-md hover:border-teal-500 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-extrabold uppercase">Módulo 2</span>
+                <span id="card-status-subjuntivo" class="text-xs font-extrabold text-teal-700">0 / 20</span>
+              </div>
+              <h4 class="font-display text-lg font-extrabold text-wca-navy mb-1.5">Modo Subjuntivo</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                20 ejercicios que recorren los 6 tiempos completos del subjuntivo (incluyendo <em>-ra/-se</em>, futuros <em>-re</em> y compuestos con <em>hubiere</em>).
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('subjuntivo')"
+              class="w-full py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <span id="card-btn-subjuntivo">Comenzar Módulo 2</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+
+          <!-- Tarjeta Módulo 3: Imperativo -->
+          <div class="bg-white rounded-2xl border-2 border-wca-gold/45 p-6 shadow-sm hover:shadow-md hover:border-wca-gold transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-wca-goldSoft text-amber-950 text-xs font-extrabold uppercase">Módulo 3</span>
+                <span id="card-status-imperativo" class="text-xs font-extrabold text-amber-800">0 / 20</span>
+              </div>
+              <h4 class="font-display text-lg font-extrabold text-wca-navy mb-1.5">Modo Imperativo</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                20 ejercicios de las 3 conjugaciones con todas las personas, los 8 irregulares apocopados (<em>di, haz, pon, sal...</em>) y pronombres enclíticos.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('imperativo')"
+              class="w-full py-3 px-4 rounded-xl bg-wca-gold hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <span id="card-btn-imperativo">Comenzar Módulo 3</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+
+          <!-- Tarjeta Módulo 4: Mixto -->
+          <div class="bg-white rounded-2xl border-2 border-wca-navy/25 p-6 shadow-sm hover:shadow-md hover:border-wca-navy transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-wca-navy text-xs font-extrabold uppercase">Módulo 4</span>
+                <span id="card-status-mixto" class="text-xs font-extrabold text-wca-navy">0 / 20</span>
+              </div>
+              <h4 class="font-display text-lg font-extrabold text-wca-navy mb-1.5">Módulo Mixto</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                20 ejercicios avanzados combinando los 3 modos y las 3 conjugaciones con pares mínimos (<em>cantara/cantará, temiere/temiera, partimos, ven, sé</em>).
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('mixto')"
+              class="w-full py-3 px-4 rounded-xl bg-wca-navy hover:bg-wca-blue text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <span id="card-btn-mixto">Comenzar Módulo 4</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botón grande al final de la lección para comenzar directamente el Módulo 1 -->
+        <div class="pt-3 flex justify-center">
+          <button
+            type="button"
+            onclick="navigateTo('indicativo')"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-wca-navy via-wca-blue to-wca-hoodie hover:opacity-95 text-white font-display font-extrabold text-base sm:text-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-3 border-b-4 border-wca-gold"
+          >
+            <span>🚀 Comenzar ahora el Módulo 1: Indicativo (20 ejercicios)</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 2: ACTIVIDAD INTERACTIVA (MÓDULOS 1, 2, 3 Y 4)                -->
+    <!-- =================================================================== -->
+    <section id="view-activity" class="hidden space-y-6 animate-fade-in">
+
+      <!-- Cabecera del módulo activo y barra de progreso -->
+      <div id="activity-header-card" class="bg-white rounded-2xl border-2 border-wca-blue/15 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="act-module-tag" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold uppercase tracking-wide">Módulo 1</span>
+              <span id="act-progress-text" class="text-xs font-bold text-slate-500">Ejercicio 1 de 20</span>
+            </div>
+            <h2 id="act-module-title" class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Modo Indicativo</h2>
+          </div>
+
+          <div class="flex items-center gap-3 self-start sm:self-center">
+            <div class="px-3.5 py-2 rounded-xl bg-wca-sky/70 border border-wca-blue/20 text-right">
+              <div class="text-[11px] font-bold uppercase text-wca-blue">Aciertos</div>
+              <div id="act-score-counter" class="text-base font-extrabold text-wca-navy">0 <span class="text-xs font-normal text-slate-400">/ 20</span></div>
+            </div>
+            <button
+              type="button"
+              onclick="showSummaryScreen()"
+              id="btn-view-summary-top"
+              class="hidden px-3.5 py-2.5 rounded-xl bg-wca-navy text-white text-xs font-bold hover:bg-wca-blue transition-colors"
+            >
+              Ver resumen
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra visual de progreso -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+          <div id="act-progress-bar" class="h-full bg-wca-blue transition-all duration-300 rounded-full" style="width: 5%"></div>
+        </div>
+
+        <!-- Selector rápido de preguntas (1 al 20) -->
+        <div id="question-dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" aria-label="Selector de ejercicios">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+
+      <!-- Tarjeta Principal del Ejercicio Actual -->
+      <div id="exercise-workspace" class="space-y-6">
+
+        <!-- Oración Contextual con Mascota Interactiva -->
+        <div class="bg-white rounded-2xl border-2 border-slate-200/90 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-wca-blue">Analiza morfológicamente la forma verbal destacada:</span>
+                <button
+                  type="button"
+                  onclick="toggleHint()"
+                  id="btn-hint"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-wca-goldSoft hover:bg-amber-100 text-amber-950 border border-wca-gold/40 text-xs font-bold transition-colors"
+                >
+                  <span>💡 Pista del Profe</span>
+                </button>
+              </div>
+
+              <p id="exercise-sentence" class="font-academic text-xl sm:text-2xl lg:text-[26px] text-wca-navy leading-relaxed">
+                <!-- Oración insertada dinámicamente -->
+              </p>
+            </div>
+
+            <!-- Compañero visual dinámico (cambia de expresión: pensativo, susurrando pista, celebrando o preocupado) -->
+            <div class="shrink-0 flex md:flex-col items-center gap-2.5 bg-wca-sky/60 border border-wca-blue/15 rounded-2xl px-3.5 py-2.5 self-start md:self-center">
+              <div id="activity-mascot-slot" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-wca-gold/50 bg-white shadow-xs"></div>
+              <span id="activity-mascot-caption" class="text-[11px] font-bold text-wca-navy text-center max-w-[120px] leading-tight">
+                Analizando...
+              </span>
+            </div>
+          </div>
+
+          <!-- Caja de Pista con el Profe susurrando -->
+          <div id="exercise-hint-box" class="hidden mt-4 p-3.5 rounded-xl bg-wca-goldSoft border border-wca-gold/50 text-xs sm:text-sm text-amber-950 flex items-center gap-3">
+            <div id="hint-mascot-slot" class="w-14 h-14 rounded-xl overflow-hidden border border-wca-gold/50 bg-white shrink-0"></div>
+            <div id="exercise-hint-text"></div>
+          </div>
+        </div>
+
+        <!-- Panel de Selectores Morfológicos -->
+        <div class="bg-white rounded-2xl border-2 border-slate-200/90 p-6 sm:p-8 shadow-sm">
+          <h3 class="font-display text-base font-extrabold text-wca-navy mb-4 flex items-center gap-2">
+            <span>Completa las seis categorías morfológicas</span>
+          </h3>
+
+          <!-- Aviso inline si faltan campos por seleccionar -->
+          <div id="validation-warning" class="hidden mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-medium flex items-center gap-2">
+            <span>⚠️</span>
+            <span>Por favor, selecciona una opción en los <strong>6 desplegables</strong> antes de comprobar tu análisis.</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- 1. Persona -->
+            <div class="flex flex-col">
+              <label for="select-persona" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center justify-between">
+                <span>1. Persona</span>
+                <span id="icon-persona" class="text-sm"></span>
+              </label>
+              <select id="select-persona" class="custom-select w-full p-3 rounded-xl border-2 border-slate-200 bg-slate-50/60 text-wca-navy text-sm font-semibold focus:outline-none focus:border-wca-blue transition-colors">
+                <option value="">Selecciona...</option>
+                <option value="1.ª persona">1.ª persona</option>
+                <option value="2.ª persona">2.ª persona</option>
+                <option value="3.ª persona">3.ª persona</option>
+              </select>
+            </div>
+
+            <!-- 2. Número -->
+            <div class="flex flex-col">
+              <label for="select-numero" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center justify-between">
+                <span>2. Número</span>
+                <span id="icon-numero" class="text-sm"></span>
+              </label>
+              <select id="select-numero" class="custom-select w-full p-3 rounded-xl border-2 border-slate-200 bg-slate-50/60 text-wca-navy text-sm font-semibold focus:outline-none focus:border-wca-blue transition-colors">
+                <option value="">Selecciona...</option>
+                <option value="Singular">Singular</option>
+                <option value="Plural">Plural</option>
+              </select>
+            </div>
+
+            <!-- 3. Tiempo verbal -->
+            <div class="flex flex-col">
+              <label for="select-tiempo" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center justify-between">
+                <span>3. Tiempo verbal</span>
+                <span id="icon-tiempo" class="text-sm"></span>
+              </label>
+              <select id="select-tiempo" class="custom-select w-full p-3 rounded-xl border-2 border-slate-200 bg-slate-50/60 text-wca-navy text-sm font-semibold focus:outline-none focus:border-wca-blue transition-colors">
+                <option value="">Selecciona...</option>
+                <optgroup label="Modo Indicativo (10 tiempos)">
+                  <option value="Presente">Presente (Indicativo)</option>
+                  <option value="Pretérito imperfecto">Pretérito imperfecto (Indicativo)</option>
+                  <option value="Pretérito perfecto simple">Pretérito perfecto simple (Indicativo)</option>
+                  <option value="Futuro simple">Futuro simple (Indicativo)</option>
+                  <option value="Condicional simple">Condicional simple (Indicativo)</option>
+                  <option value="Pretérito perfecto compuesto">Pretérito perfecto compuesto (Indicativo)</option>
+                  <option value="Pretérito pluscuamperfecto">Pretérito pluscuamperfecto (Indicativo)</option>
+                  <option value="Pretérito anterior">Pretérito anterior (Indicativo)</option>
+                  <option value="Futuro compuesto">Futuro compuesto (Indicativo)</option>
+                  <option value="Condicional compuesto">Condicional compuesto (Indicativo)</option>
+                </optgroup>
+                <optgroup label="Modo Subjuntivo (6 tiempos)">
+                  <option value="Presente">Presente (Subjuntivo)</option>
+                  <option value="Pretérito imperfecto">Pretérito imperfecto (-ra / -se)</option>
+                  <option value="Futuro simple">Futuro simple (-re)</option>
+                  <option value="Pretérito perfecto compuesto">Pretérito perfecto compuesto (Subjuntivo)</option>
+                  <option value="Pretérito pluscuamperfecto">Pretérito pluscuamperfecto (Subjuntivo)</option>
+                  <option value="Futuro compuesto">Futuro compuesto (Subjuntivo)</option>
+                </optgroup>
+                <optgroup label="Modo Imperativo (1 tiempo)">
+                  <option value="Presente">Presente (Imperativo)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- 4. Modo -->
+            <div class="flex flex-col">
+              <label for="select-modo" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center justify-between">
+                <span>4. Modo</span>
+                <span id="icon-modo" class="text-sm"></span>
+              </label>
+              <select id="select-modo" class="custom-select w-full p-3 rounded-xl border-2 border-slate-200 bg-slate-50/60 text-wca-navy text-sm font-semibold focus:outline-none focus:border-wca-blue transition-colors">
+                <option value="">Selecciona...</option>
+                <option value="Indicativo">Indicativo</option>
+                <option value="Subjuntivo">Subjuntivo</option>
+                <option value="Imperativo">Imperativo</option>
+              </select>
+            </div>
+
+            <!-- 5. Conjugación -->
+            <div class="flex flex-col">
+              <label for="select-conjugacion" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center justify-between">
+                <span>5. Conjugación</span>
+                <span id="icon-conjugacion" class="text-sm"></span>
+              </label>
+              <select id="select-conjugacion" class="custom-select w-full p-3 rounded-xl border-2 border-slate-200 bg-slate-50/60 text-wca-navy text-sm font-semibold focus:outline-none focus:border-wca-blue transition-colors">
+                <option value="">Selecciona...</option>
+                <option value="1.ª conjugación (-ar)">1.ª conjugación (-ar)</option>
+                <option value="2.ª conjugación (-er)">2.ª conjugación (-er)</option>
+                <option value="3.ª conjugación (-ir)">3.ª conjugación (-ir)</option>
+              </select>
+            </div>
+
+            <!-- 6. Estructura y Aspecto -->
+            <div class="flex flex-col">
+              <label for="select-aspecto" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center justify-between">
+                <span>6. Estructura y Aspecto</span>
+                <span id="icon-aspecto" class="text-sm"></span>
+              </label>
+              <select id="select-aspecto" class="custom-select w-full p-3 rounded-xl border-2 border-slate-200 bg-slate-50/60 text-wca-navy text-sm font-semibold focus:outline-none focus:border-wca-blue transition-colors">
+                <option value="">Selecciona...</option>
+                <option value="Simple - Imperfectivo">Simple - Imperfectivo</option>
+                <option value="Simple - Perfectivo">Simple - Perfectivo</option>
+                <option value="Compuesta - Perfectivo">Compuesta - Perfectivo</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Botones de acción del ejercicio -->
+          <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="prevExercise()"
+              id="btn-prev-exercise"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold transition-colors disabled:opacity-40 disabled:pointer-events-none"
+            >
+              &larr; Anterior
+            </button>
+
+            <div class="flex items-center gap-3 ml-auto">
+              <button
+                type="button"
+                onclick="checkAnswer()"
+                id="btn-check-answer"
+                class="px-6 py-3 rounded-xl bg-wca-blue hover:bg-wca-navy text-white font-bold text-sm shadow-sm transition-all"
+              >
+                Comprobar análisis
+              </button>
+
+              <button
+                type="button"
+                onclick="nextExercise()"
+                id="btn-next-exercise"
+                class="hidden px-6 py-3 rounded-xl bg-wca-navy hover:bg-wca-blue text-white font-bold text-sm shadow-sm transition-all"
+              >
+                Siguiente ejercicio &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Solución Completa y Retroalimentación Didáctica -->
+        <div id="feedback-card" class="hidden rounded-2xl border-2 p-6 sm:p-8 shadow-sm animate-fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-200/80">
+            <div class="flex items-center gap-3">
+              <div id="feedback-badge-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold"></div>
+              <div>
+                <h4 id="feedback-title" class="font-display text-lg font-extrabold text-wca-navy"></h4>
+                <p id="feedback-subtitle" class="text-xs sm:text-sm text-slate-600"></p>
+              </div>
+            </div>
+            <span id="feedback-verb-pill" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-sm font-extrabold text-wca-navy shadow-xs"></span>
+          </div>
+
+          <!-- Desglose morfológico completo -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
+            <div class="p-3 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Persona y Número</div>
+              <div id="sol-persona-numero" class="text-xs sm:text-sm font-bold text-wca-navy mt-0.5"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Tiempo y Modo</div>
+              <div id="sol-tiempo-modo" class="text-xs sm:text-sm font-bold text-wca-navy mt-0.5"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Estructura y Aspecto</div>
+              <div id="sol-aspecto" class="text-xs sm:text-sm font-bold text-wca-navy mt-0.5"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Infinitivo y Conj.</div>
+              <div id="sol-infinitivo-conj" class="text-xs sm:text-sm font-bold text-wca-navy mt-0.5"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Estructura</div>
+              <div id="sol-estructura" class="text-xs sm:text-sm font-bold text-wca-navy mt-0.5"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Paradigma</div>
+              <div id="sol-regularidad" class="text-xs sm:text-sm font-bold text-wca-navy mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Explicación gramatical -->
+          <div class="p-4 rounded-xl bg-white/95 border border-slate-200/80 text-sm text-slate-700 leading-relaxed">
+            <span class="font-bold text-wca-navy">Explicación de Wisdom Corner Academy: </span>
+            <span id="sol-explicacion"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- PANTALLA DE RESUMEN DEL MÓDULO (AL COMPLETAR LOS 20 EJERCICIOS)   -->
+      <!-- ================================================================= -->
+      <div id="module-summary" class="hidden space-y-6 animate-fade-in">
+        <div class="bg-white rounded-3xl border-2 border-wca-gold/45 p-6 sm:p-10 shadow-md text-center relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-wca-blue via-wca-hoodie to-wca-gold"></div>
+
+          <!-- Mascota celebrando o animando según la nota -->
+          <div id="summary-mascot-slot" class="w-36 h-36 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-wca-gold/60 bg-white shadow-sm"></div>
+
+          <span id="summary-module-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+            Módulo Completado
+          </span>
+          <h3 id="summary-title" class="font-display text-2xl sm:text-3xl font-extrabold text-wca-navy mb-2">
+            Resultados del Módulo
+          </h3>
+          <p id="summary-message" class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-8">
+            Has completado los 20 ejercicios de este bloque. Revisa tus calificaciones y repasa los puntos clave.
+          </p>
+
+          <!-- Indicadores numéricos: Nota sobre 10, Porcentaje y Aciertos -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+            <div class="p-5 rounded-2xl bg-wca-sky/60 border border-wca-blue/20">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-wca-blue">Calificación</div>
+              <div id="summary-grade" class="text-3xl sm:text-4xl font-extrabold text-wca-navy mt-1">8,5 <span class="text-base font-semibold text-slate-400">/ 10</span></div>
+            </div>
+            <div class="p-5 rounded-2xl bg-wca-goldSoft/70 border border-wca-gold/30">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Porcentaje</div>
+              <div id="summary-percent" class="text-3xl sm:text-4xl font-extrabold text-wca-blue mt-1">85%</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Aciertos</div>
+              <div id="summary-hits" class="text-3xl sm:text-4xl font-extrabold text-teal-700 mt-1">17 <span class="text-base font-semibold text-slate-400">/ 20</span></div>
+            </div>
+          </div>
+
+          <!-- Botones de acción del resumen -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="repeatCurrentModule()"
+              class="px-5 py-3 rounded-xl border-2 border-slate-300 hover:border-wca-blue bg-white text-wca-navy font-bold text-sm transition-colors"
+            >
+              🔄 Repetir módulo
+            </button>
+            <button
+              type="button"
+              onclick="goToNextModule()"
+              id="btn-summary-next-module"
+              class="px-6 py-3 rounded-xl bg-wca-blue hover:bg-wca-navy text-white font-bold text-sm shadow-sm transition-colors"
+            >
+              Ir al siguiente módulo &rarr;
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('lesson')"
+              class="px-5 py-3 rounded-xl bg-wca-goldSoft hover:bg-amber-100 text-amber-950 border border-wca-gold/40 font-bold text-sm transition-colors"
+            >
+              📖 Volver a la lección
+            </button>
+          </div>
+        </div>
+
+        <!-- Listado desplegable de ejercicios fallados -->
+        <div id="failed-exercises-wrapper" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleFailedList()"
+            class="w-full px-6 py-4 flex items-center justify-between text-left bg-slate-50 hover:bg-slate-100/80 transition-colors"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">📋</span>
+              <span id="failed-list-header" class="font-bold text-wca-navy text-sm sm:text-base">
+                Revisar ejercicios fallados (0)
+              </span>
+            </div>
+            <span id="failed-chevron" class="text-slate-500 font-bold text-sm transition-transform">▼</span>
+          </button>
+
+          <div id="failed-exercises-list" class="divide-y divide-slate-200 p-6 space-y-4">
+            <!-- Rellenado dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Pie de página oficial Wisdom Corner Academy -->
+  <footer class="border-t-2 border-wca-gold/30 bg-white py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-wca-gold"></span>
+        <p><strong class="text-wca-navy">Wisdom Corner Academy</strong> · Taller Interactivo de Análisis Morfológico Verbal</p>
+      </div>
+      <p>Basado en la <em>Nueva gramática de la lengua española</em> (RAE / ASALE)</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- IMÁGENES ORIGINALES INCRUSTADAS (LOGO Y CARTOON WISDOM CORNER)        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Rutas exactas de tus imágenes originales de Wisdom Corner Academy.
+     * Se incrustan directamente mediante etiquetas <img> sin modificar el diseño
+     * del logotipo ni las ilustraciones del cartoon.
+     */
+    const WCA_MEDIA_ASSETS = {
+      logo: {
+        sources: ['logo.jpeg', 'logo_3.jpeg', 'logo_2.jpeg'],
+        label: 'WCA Logo',
+        fit: 'object-contain bg-white',
+      },
+      welcome: {
+        sources: ['alegre.jpeg'],
+        label: 'Alegre',
+        fit: 'object-cover object-top',
+      },
+      winkPoint: {
+        sources: ['consejo 2.jpeg', 'consejo.jpeg'],
+        label: 'Consejo',
+        fit: 'object-cover object-center',
+      },
+      atencion: {
+        sources: ['atencion.jpeg', 'consejo.jpeg', 'consejo 2.jpeg'],
+        label: 'Atención',
+        fit: 'object-cover object-center',
+      },
+      whisper: {
+        sources: ['secreto.jpeg'],
+        label: 'Secreto',
+        fit: 'object-cover object-top',
+      },
+      thinking: {
+        sources: ['pensativo.jpeg'],
+        label: 'Pensativo',
+        fit: 'object-cover object-top',
+      },
+      celebrate: {
+        sources: ['conseguido.jpeg'],
+        label: 'Conseguido',
+        fit: 'object-cover object-top',
+      },
+      panic: {
+        sources: ['estresado.jpeg'],
+        label: 'Estresado',
+        fit: 'object-cover object-center',
+      },
+      sad: {
+        sources: ['triste.jpeg'],
+        label: 'Triste',
+        fit: 'object-cover object-top',
+      },
+    };
+
+    // URLs de objeto en memoria si el usuario carga manualmente los archivos en la vista previa
+    const uploadedMediaOverrides = {};
+
+    function handleWcaImgError(imgEl, assetKey) {
+      const asset = WCA_MEDIA_ASSETS[assetKey];
+      if (!asset) return;
+
+      const nextIndex = parseInt(imgEl.dataset.fallbackIndex || '0', 10) + 1;
+      if (asset.sources && nextIndex < asset.sources.length) {
+        imgEl.dataset.fallbackIndex = String(nextIndex);
+        imgEl.src = asset.sources[nextIndex];
+        return;
+      }
+
+      // Mostrar el botón de carga manual por si se visualiza en un iframe aislado
+      const linkBtn = document.getElementById('btn-link-media');
+      if (linkBtn) {
+        linkBtn.classList.remove('hidden');
+      }
+
+      imgEl.onerror = null;
+      const text = encodeURIComponent(asset.label);
+      imgEl.src = `https://placehold.co/240x240/EBF3FC/124899?text=${text}`;
+    }
+
+    function buildWcaImageTag(assetKey, altText) {
+      const asset = WCA_MEDIA_ASSETS[assetKey] || WCA_MEDIA_ASSETS.welcome;
+      const src = uploadedMediaOverrides[assetKey] || asset.sources[0];
+      return `<img src="${src}" alt="${escapeHtml(altText)}" data-asset-key="${assetKey}" data-fallback-index="0" onerror="handleWcaImgError(this, '${assetKey}')" class="w-full h-full ${asset.fit} block" />`;
+    }
+
+    function getWcaLogoSVG() {
+      return buildWcaImageTag('logo', 'Logo oficial Wisdom Corner Academy');
+    }
+
+    function getWcaMascotSVG(mood = 'welcome') {
+      const key = WCA_MEDIA_ASSETS[mood] ? mood : 'welcome';
+      return buildWcaImageTag(key, `Tutor Wisdom Corner Academy (${key})`);
+    }
+
+    function handleManualMediaUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      let matchedCount = 0;
+      files.forEach((file) => {
+        const name = file.name.toLowerCase();
+        const objectUrl = URL.createObjectURL(file);
+
+        if (name.includes('logo')) {
+          uploadedMediaOverrides.logo = objectUrl;
+          matchedCount++;
+        } else if (name.includes('alegre')) {
+          uploadedMediaOverrides.welcome = objectUrl;
+          matchedCount++;
+        } else if (name.includes('atencion') || name.includes('atención')) {
+          uploadedMediaOverrides.atencion = objectUrl;
+          matchedCount++;
+        } else if (name.includes('consejo')) {
+          uploadedMediaOverrides.winkPoint = objectUrl;
+          matchedCount++;
+        } else if (name.includes('conseguido')) {
+          uploadedMediaOverrides.celebrate = objectUrl;
+          matchedCount++;
+        } else if (name.includes('estresado')) {
+          uploadedMediaOverrides.panic = objectUrl;
+          matchedCount++;
+        } else if (name.includes('pensativo')) {
+          uploadedMediaOverrides.thinking = objectUrl;
+          matchedCount++;
+        } else if (name.includes('secreto')) {
+          uploadedMediaOverrides.whisper = objectUrl;
+          matchedCount++;
+        } else if (name.includes('triste')) {
+          uploadedMediaOverrides.sad = objectUrl;
+          matchedCount++;
+        }
+      });
+
+      if (matchedCount > 0) {
+        refreshAllWcaMediaSlots();
+        showToast(`¡${matchedCount} imagen(es) de Wisdom Corner Academy incrustadas!`);
+      }
+    }
+
+    function refreshAllWcaMediaSlots() {
+      const headerLogo = document.getElementById('header-wca-logo');
+      if (headerLogo) headerLogo.innerHTML = getWcaLogoSVG();
+
+      const heroLogo = document.getElementById('hero-logo-badge');
+      if (heroLogo) heroLogo.innerHTML = getWcaLogoSVG();
+
+      const heroMascot = document.getElementById('hero-mascot-slot');
+      if (heroMascot) heroMascot.innerHTML = getWcaMascotSVG('welcome');
+
+      const tableMascot = document.getElementById('table-mascot-slot');
+      if (tableMascot) tableMascot.innerHTML = getWcaMascotSVG('winkPoint');
+
+      const cluesMascot = document.getElementById('clues-mascot-slot');
+      if (cluesMascot) cluesMascot.innerHTML = getWcaMascotSVG('whisper');
+
+      if (appState.currentView !== 'lesson') {
+        renderActivityModule(appState.currentView);
+      }
+    }
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE DATOS (80 EJERCICIOS) Y CONTROLADOR DE LA APLICACIÓN        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Datos completos de conjugación para las tablas interactivas de la lección
+     * (1.ª Conj. -ar: cantar | 2.ª Conj. -er: temer | 3.ª Conj. -ir: partir)
+     */
+    const CONJUGATION_TABLES = {
+      indicativo: [
+        {
+          tiempo: 'Presente',
+          aspecto: 'Simple · Imperfectivo',
+          aspectoClass: 'text-slate-600',
+          forms: {
+            yo: ['canto', 'temo', 'parto'],
+            tu: ['cantas', 'temes', 'partes'],
+            el: ['canta', 'teme', 'parte'],
+            nosotros: ['cantamos', 'tememos', 'partimos'],
+            vosotros: ['cantáis', 'teméis', 'partís'],
+            ellos: ['cantan', 'temen', 'parten'],
+          },
+        },
+        {
+          tiempo: 'Pretérito imperfecto',
+          subtiempo: 'o copretérito',
+          aspecto: 'Simple · Imperfectivo',
+          aspectoClass: 'text-slate-600',
+          forms: {
+            yo: ['cantaba', 'temía', 'partía'],
+            tu: ['cantabas', 'temías', 'partías'],
+            el: ['cantaba', 'temía', 'partía'],
+            nosotros: ['cantábamos', 'temíamos', 'partíamos'],
+            vosotros: ['cantabais', 'temíais', 'partíais'],
+            ellos: ['cantaban', 'temían', 'partían'],
+          },
+        },
+        {
+          tiempo: 'Pretérito perfecto simple',
+          subtiempo: 'o pretérito indefinido',
+          aspecto: 'Simple · ¡Perfectivo!',
+          aspectoClass: 'text-amber-800 font-bold',
+          forms: {
+            yo: ['canté', 'temí', 'partí'],
+            tu: ['cantaste', 'temiste', 'partiste'],
+            el: ['cantó', 'temió', 'partió'],
+            nosotros: ['cantamos', 'temimos', 'partimos'],
+            vosotros: ['cantasteis', 'temisteis', 'partisteis'],
+            ellos: ['cantaron', 'temieron', 'partieron'],
+          },
+        },
+        {
+          tiempo: 'Futuro simple',
+          subtiempo: 'o futuro imperfecto',
+          aspecto: 'Simple · Imperfectivo',
+          aspectoClass: 'text-slate-600',
+          forms: {
+            yo: ['cantaré', 'temeré', 'partiré'],
+            tu: ['cantarás', 'temerás', 'partirás'],
+            el: ['cantará', 'temerá', 'partirá'],
+            nosotros: ['cantaremos', 'temeremos', 'partiremos'],
+            vosotros: ['cantaréis', 'temeréis', 'partiréis'],
+            ellos: ['cantarán', 'temerán', 'partirán'],
+          },
+        },
+        {
+          tiempo: 'Condicional simple',
+          subtiempo: 'o pospretérito',
+          aspecto: 'Simple · Imperfectivo',
+          aspectoClass: 'text-slate-600',
+          forms: {
+            yo: ['cantaría', 'temería', 'partiría'],
+            tu: ['cantarías', 'temerías', 'partirías'],
+            el: ['cantaría', 'temería', 'partiría'],
+            nosotros: ['cantaríamos', 'temeríamos', 'partiríamos'],
+            vosotros: ['cantaríais', 'temeríais', 'partiríais'],
+            ellos: ['cantarían', 'temerían', 'partirían'],
+          },
+        },
+        {
+          tiempo: 'Pretérito perfecto compuesto',
+          subtiempo: 'o antepresente',
+          aspecto: 'Compuesta · Perfectivo',
+          aspectoClass: 'text-amber-800 font-semibold',
+          forms: {
+            yo: ['he cantado', 'he temido', 'he partido'],
+            tu: ['has cantado', 'has temido', 'has partido'],
+            el: ['ha cantado', 'ha temido', 'ha partido'],
+            nosotros: ['hemos cantado', 'hemos temido', 'hemos partido'],
+            vosotros: ['habéis cantado', 'habéis temido', 'habéis partido'],
+            ellos: ['han cantado', 'han temido', 'han partido'],
+          },
+        },
+        {
+          tiempo: 'Pretérito pluscuamperfecto',
+          subtiempo: 'o antecopretérito',
+          aspecto: 'Compuesta · Perfectivo',
+          aspectoClass: 'text-amber-800 font-semibold',
+          forms: {
+            yo: ['había cantado', 'había temido', 'había partido'],
+            tu: ['habías cantado', 'habías temido', 'habías partido'],
+            el: ['había cantado', 'había temido', 'había partido'],
+            nosotros: ['habíamos cantado', 'habíamos temido', 'habíamos partido'],
+            vosotros: ['habíais cantado', 'habíais temido', 'habíais partido'],
+            ellos: ['habían cantado', 'habían temido', 'habían partido'],
+          },
+        },
+        {
+          tiempo: 'Pretérito anterior',
+          subtiempo: 'o antepretérito',
+          aspecto: 'Compuesta · Perfectivo',
+          aspectoClass: 'text-amber-800 font-semibold',
+          forms: {
+            yo: ['hube cantado', 'hube temido', 'hube partido'],
+            tu: ['hubiste cantado', 'hubiste temido', 'hubiste partido'],
+            el: ['hubo cantado', 'hubo temido', 'hubo partido'],
+            nosotros: ['hubimos cantado', 'hubimos temido', 'hubimos partido'],
+            vosotros: ['hubisteis cantado', 'hubisteis temido', 'hubisteis partido'],
+            ellos: ['hubieron cantado', 'hubieron temido', 'hubieron partido'],
+          },
+        },
+        {
+          tiempo: 'Futuro compuesto',
+          subtiempo: 'o futuro perfecto',
+          aspecto: 'Compuesta · Perfectivo',
+          aspectoClass: 'text-amber-800 font-semibold',
+          forms: {
+            yo: ['habré cantado', 'habré temido', 'habré partido'],
+            tu: ['habrás cantado', 'habrás temido', 'habrás partido'],
+            el: ['habrá cantado', 'habrá temido', 'habrá partido'],
+            nosotros: ['habremos cantado', 'habremos temido', 'habremos partido'],
+            vosotros: ['habréis cantado', 'habréis temido', 'habréis partido'],
+            ellos: ['habrán cantado', 'habrán temido', 'habrán partido'],
+          },
+        },
+        {
+          tiempo: 'Condicional compuesto',
+          subtiempo: 'o antepospretérito',
+          aspecto: 'Compuesta · Perfectivo',
+          aspectoClass: 'text-amber-800 font-semibold',
+          forms: {
+            yo: ['habría cantado', 'habría temido', 'habría partido'],
+            tu: ['habrías cantado', 'habrías temido', 'habrías partido'],
+            el: ['habría cantado', 'habría temido', 'habría partido'],
+            nosotros: ['habríamos cantado', 'habríamos temido', 'habríamos partido'],
+            vosotros: ['habríais cantado', 'habríais temido', 'habríais partido'],
+            ellos: ['habrían cantado', 'habrían temido', 'habrían partido'],
+          },
+        },
+      ],
+      subjuntivo: [
+        {
+          tiempo: 'Presente',
+          aspecto: 'Simple · Imperfectivo',
+          aspectoClass: 'text-slate-600',
+          forms: {
+            yo: ['cante', 'tema', 'parta'],
+            tu: ['cantes', 'temas', 'partas'],
+            el: ['cante', 'tema', 'parta'],
+            nosotros: ['cantemos', 'temamos', 'partamos'],
+            vosotros: ['cantéis', 'temáis', 'partáis'],
+            ellos: ['canten', 'teman', 'partan'],
+          },
+        },
+        {
+          tiempo: 'Pretérito imperfecto',
+          subtiempo: 'variantes en -ra / -se',
+          aspecto: 'Simple · Imperfectivo',
+          aspectoClass: 'text-slate-600',
+          forms: {
+            yo: ['cantara o cantase', 'temiera o temiese', 'partiera o partiese'],
+            tu: ['cantaras o cantases', 'temieras o temieses', 'partieras o partieses'],
+            el: ['cantara o cantase', 'temiera o temiese', 'partiera o partiese'],
+            nosotros: ['cantáramos o cantásemos', 'temiéramos o temiésemos', 'partiéramos o partiésemos'],
+            vosotros: ['cantarais o cantaseis', 'temierais o temieseis', 'partierais o partieseis'],
+            ellos: ['cantaran o cantasen', 'temieran o temiesen', 'partieran o partiesen'],
+          },
+        },
+        {
+          tiempo: 'Futuro simple',
+          subtiempo: 'o futuro imperfecto (-re)',
+          aspecto: 'Simple · Imperfectivo',
+          aspectoClass: 'text-slate-600',
+          forms: {
+            yo: ['cantare', 'temiere', 'partiere'],
+            tu: ['cantares', 'temieres', 'partieres'],
+            el: ['cantare', 'temiere', 'partiere'],
+            nosotros: ['cantáremos', 'temiéremos', 'partiéremos'],
+            vosotros: ['cantareis', 'temiereis', 'partiereis'],
+            ellos: ['cantaren', 'temieren', 'partieren'],
+          },
+        },
+        {
+          tiempo: 'Pretérito perfecto compuesto',
+          subtiempo: 'o antepresente',
+          aspecto: 'Compuesta · Perfectivo',
+          aspectoClass: 'text-amber-800 font-semibold',
+          forms: {
+            yo: ['haya cantado', 'haya temido', 'haya partido'],
+            tu: ['hayas cantado', 'hayas temido', 'hayas partido'],
+            el: ['haya cantado', 'haya temido', 'haya partido'],
+            nosotros: ['hayamos cantado', 'hayamos temido', 'hayamos partido'],
+            vosotros: ['hayáis cantado', 'hayáis temido', 'hayáis partido'],
+            ellos: ['hayan cantado', 'hayan temido', 'hayan partido'],
+          },
+        },
+        {
+          tiempo: 'Pretérito pluscuamperfecto',
+          subtiempo: 'o antepretérito',
+          aspecto: 'Compuesta · Perfectivo',
+          aspectoClass: 'text-amber-800 font-semibold',
+          forms: {
+            yo: ['hubiera o hubiese cantado', 'hubiera o hubiese temido', 'hubiera o hubiese partido'],
+            tu: ['hubieras o hubieses cantado', 'hubieras o hubieses temido', 'hubieras o hubieses partido'],
+            el: ['hubiera o hubiese cantado', 'hubiera o hubiese temido', 'hubiera o hubiese partido'],
+            nosotros: ['hubiéramos o hubiésemos cantado', 'hubiéramos o hubiésemos temido', 'hubiéramos o hubiésemos partido'],
+            vosotros: ['hubierais o hubieseis cantado', 'hubierais o hubieseis temido', 'hubierais o hubieseis partido'],
+            ellos: ['hubieran o hubiesen cantado', 'hubieran o hubiesen temido', 'hubieran o hubiesen partido'],
+          },
+        },
+        {
+          tiempo: 'Futuro compuesto',
+          subtiempo: 'o futuro perfecto',
+          aspecto: 'Compuesta · Perfectivo',
+          aspectoClass: 'text-amber-800 font-semibold',
+          forms: {
+            yo: ['hubiere cantado', 'hubiere temido', 'hubiere partido'],
+            tu: ['hubieres cantado', 'hubieres temido', 'hubieres partido'],
+            el: ['hubiere cantado', 'hubiere temido', 'hubiere partido'],
+            nosotros: ['hubiéremos cantado', 'hubiéremos temido', 'hubiéremos partido'],
+            vosotros: ['hubiereis cantado', 'hubiereis temido', 'hubiereis partido'],
+            ellos: ['hubieren cantado', 'hubieren temido', 'hubieren partido'],
+          },
+        },
+      ],
+    };
+
+    let selectedTheoryPerson = 'yo';
+
+    function renderTheoryConjugationTables() {
+      const tbodyInd = document.getElementById('tbody-indicativo');
+      const tbodySub = document.getElementById('tbody-subjuntivo');
+      if (!tbodyInd || !tbodySub) return;
+
+      tbodyInd.innerHTML = CONJUGATION_TABLES.indicativo
+        .map((row) => {
+          const [f1, f2, f3] = row.forms[selectedTheoryPerson];
+          return `
+            <tr class="hover:bg-wca-sky/35 transition-colors">
+              <td class="py-3 px-4 sm:px-5 font-semibold text-wca-navy">
+                ${escapeHtml(row.tiempo)}
+                ${row.subtiempo ? `<span class="block text-[11px] font-normal text-slate-500">${escapeHtml(row.subtiempo)}</span>` : ''}
+              </td>
+              <td class="py-3 px-4 font-bold text-wca-blue bg-wca-sky/20">${escapeHtml(f1)}</td>
+              <td class="py-3 px-4 font-bold text-teal-700 bg-teal-50/15">${escapeHtml(f2)}</td>
+              <td class="py-3 px-4 font-bold text-amber-800 bg-wca-goldSoft/25">${escapeHtml(f3)}</td>
+              <td class="py-3 px-4 text-xs ${row.aspectoClass}">${escapeHtml(row.aspecto)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      tbodySub.innerHTML = CONJUGATION_TABLES.subjuntivo
+        .map((row) => {
+          const [f1, f2, f3] = row.forms[selectedTheoryPerson];
+          return `
+            <tr class="hover:bg-teal-50/35 transition-colors">
+              <td class="py-3 px-4 sm:px-5 font-semibold text-wca-navy">
+                ${escapeHtml(row.tiempo)}
+                ${row.subtiempo ? `<span class="block text-[11px] font-normal text-slate-500">${escapeHtml(row.subtiempo)}</span>` : ''}
+              </td>
+              <td class="py-3 px-4 font-bold text-wca-blue bg-wca-sky/20">${escapeHtml(f1)}</td>
+              <td class="py-3 px-4 font-bold text-teal-700 bg-teal-50/15">${escapeHtml(f2)}</td>
+              <td class="py-3 px-4 font-bold text-amber-800 bg-wca-goldSoft/25">${escapeHtml(f3)}</td>
+              <td class="py-3 px-4 text-xs ${row.aspectoClass}">${escapeHtml(row.aspecto)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function selectTheoryPerson(personKey) {
+      selectedTheoryPerson = personKey;
+      const persons = ['yo', 'tu', 'el', 'nosotros', 'vosotros', 'ellos'];
+      persons.forEach((p) => {
+        const btn = document.getElementById(`person-btn-${p}`);
+        if (!btn) return;
+        if (p === personKey) {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-wca-navy text-white border-wca-navy shadow-xs';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-wca-sky';
+        }
+      });
+      renderTheoryConjugationTables();
+    }
+
+    /**
+     * Banco completo de 80 ejercicios (20 por cada uno de los 4 módulos).
+     */
+    const EXERCISES_DB = {
+      /* =================================================================== */
+      /* MÓDULO 1: INDICATIVO (20 ejercicios — 2 por cada uno de los 10 tiempos) */
+      /* =================================================================== */
+      indicativo: [
+        {
+          before: 'Nosotros ',
+          verb: 'escribimos',
+          after: ' una carta al director del instituto cada trimestre.',
+          hint: 'La expresión «cada trimestre» indica una acción habitual en la actualidad (3.ª conjugación).',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'escribir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular (en presente)',
+          explicacion: 'El contexto habitual («cada trimestre») indica presente de indicativo (aspecto imperfectivo). Procede de «escribir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'Tú ',
+          verb: 'temes',
+          after: ' hablar en público aunque preparas muy bien tus exposiciones.',
+          hint: 'Acción real y habitual en el presente de un verbo modelo de la 2.ª conjugación (-er).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Forma simple regular de 2.ª persona del singular del presente de indicativo del verbo «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'De pequeños, mis abuelos ',
+          verb: 'partían',
+          after: ' cada verano hacia el pueblo de la sierra.',
+          hint: 'Desinencia «-ían» característica del pretérito imperfecto en la 2.ª y 3.ª conjugación.',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'La terminación «-ían» marca el pretérito imperfecto de indicativo (aspecto imperfectivo: acción pasada durativa) de «partir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'Yo ',
+          verb: 'cantaba',
+          after: ' en el coro juvenil cuando cursaba segundo de ESO.',
+          hint: 'Desinencia «-aba» propia de la 1.ª conjugación (-ar) en pretérito imperfecto de indicativo.',
+          persona: '1.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Indicativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'El sujeto «Yo» deshace la ambigüedad con la 3.ª persona. «Cantaba» es pretérito imperfecto de indicativo regular de «cantar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Los espectadores ',
+          verb: 'temieron',
+          after: ' por la seguridad del equilibrista durante el salto.',
+          hint: 'Acción pasada puntual y acabada (aspecto perfectivo) en forma simple de la 2.ª conjugación.',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito perfecto simple',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Simple - Perfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'El pretérito perfecto simple es el único tiempo simple con aspecto perfectivo (acción concluida). Procede de «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Ayer tú ',
+          verb: 'anduviste',
+          after: ' más de doce kilómetros por el sendero del río.',
+          hint: 'Pretérito fuerte irregular de un verbo de la 1.ª conjugación (-ar).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito perfecto simple',
+          modo: 'Indicativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Simple - Perfectivo',
+          infinitivo: 'andar',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '«Anduviste» es 2.ª persona del singular del pretérito perfecto simple de indicativo de «andar» (1.ª conjugación, -ar), con raíz irregular «anduv-» y aspecto perfectivo.'
+        },
+        {
+          before: 'Mañana ',
+          verb: 'partiré',
+          after: ' muy temprano para evitar los atascos de salida.',
+          hint: 'Acción venidera enunciada como segura en 1.ª persona del singular de la 3.ª conjugación.',
+          persona: '1.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro simple',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Futuro simple de indicativo regular (1.ª persona del singular, aspecto imperfectivo) del verbo «partir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'Vosotros ',
+          verb: 'aprobaréis',
+          after: ' el examen sin dificultad si repasáis los esquemas.',
+          hint: 'Tiempo simple posterior al momento del habla en 2.ª persona del plural (-ar).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Futuro simple',
+          modo: 'Indicativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'aprobar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Forma regular de 2.ª persona del plural del futuro simple de indicativo del verbo «aprobar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'En tu situación, yo no ',
+          verb: 'temería',
+          after: ' enfrentarme a ese nuevo reto profesional.',
+          hint: 'Terminación «-ía» unida al infinitivo de un verbo de la 2.ª conjugación (-er).',
+          persona: '1.ª persona',
+          numero: 'Singular',
+          tiempo: 'Condicional simple',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'El sujeto «yo» aclara la 1.ª persona del singular. La desinencia «-ía» sobre el infinitivo marca el condicional simple de indicativo de «temer» (2.ª conj.).'
+        },
+        {
+          before: 'Mis primos ',
+          verb: 'vendrían',
+          after: ' a la cena familiar si no trabajaran de noche.',
+          hint: 'Forma simple con desinencia «-ían» sobre la raíz irregular de «venir» (3.ª conj.).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Condicional simple',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'venir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'Condicional simple de indicativo, 3.ª persona del plural, del verbo «venir» (3.ª conjugación, -ir), con raíz irregular «vendr-».'
+        },
+        {
+          before: 'Vosotros ',
+          verb: 'habéis cantado',
+          after: ' con una afinación extraordinaria durante todo el recital.',
+          hint: 'Auxiliar «habéis» en presente de indicativo + participio de un verbo en -ar.',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito perfecto compuesto',
+          modo: 'Indicativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'El auxiliar en presente de indicativo («habéis») + participio («cantado») forma el pretérito perfecto compuesto de indicativo de «cantar» (1.ª conj.).'
+        },
+        {
+          before: 'Esta mañana el jurado ',
+          verb: 'ha resuelto',
+          after: ' el certamen de relatos breves.',
+          hint: 'Auxiliar «ha» (presente de indicativo) seguido de un participio irregular (-er).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito perfecto compuesto',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'resolver',
+          estructura: 'Forma compuesta',
+          regularidad: 'Irregular',
+          explicacion: 'Forma compuesta (3.ª pers. sg.) del pretérito perfecto compuesto de indicativo de «resolver» (2.ª conj., -er), con participio irregular «resuelto».'
+        },
+        {
+          before: 'Cuando llegamos al andén, el tren ya ',
+          verb: 'había partido',
+          after: ' hacia el norte.',
+          hint: 'Auxiliar «había» en pretérito imperfecto de indicativo + participio de «partir».',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito pluscuamperfecto',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Auxiliar en pretérito imperfecto («había») + participio («partido») = pretérito pluscuamperfecto de indicativo de «partir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'Nosotros nunca ',
+          verb: 'habíamos temido',
+          after: ' tanto una tormenta en alta mar.',
+          hint: 'Auxiliar «habíamos» + participio de «temer» (2.ª conjugación).',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito pluscuamperfecto',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Pretérito pluscuamperfecto de indicativo regular (1.ª persona del plural) de «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Apenas ',
+          verb: 'hubo terminado',
+          after: ' el concierto, el público se puso en pie.',
+          hint: 'Auxiliar «hubo» (pretérito perfecto simple) + participio de un verbo en -ar.',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito anterior',
+          modo: 'Indicativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'terminar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'El auxiliar en pretérito perfecto simple («hubo») + participio («terminado») constituye el pretérito anterior de indicativo de «terminar» (1.ª conj.).'
+        },
+        {
+          before: 'Tan pronto como ',
+          verb: 'hubimos comido',
+          after: ', recogimos la mesa entre todos.',
+          hint: 'Auxiliar «hubimos» (1.ª pers. pl. del pretérito perfecto simple) + participio (-er).',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito anterior',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'comer',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Pretérito anterior de indicativo, 1.ª persona del plural, del verbo regular «comer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Para el viernes tú ya ',
+          verb: 'habrás recibido',
+          after: ' el paquete en tu domicilio.',
+          hint: 'Auxiliar «habrás» (futuro simple de indicativo) + participio (-ir).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro compuesto',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'recibir',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Auxiliar en futuro simple («habrás») + participio («recibido») = futuro compuesto de indicativo (2.ª pers. sg.) de «recibir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'A medianoche los invitados ya ',
+          verb: 'habrán cantado',
+          after: ' el cumpleaños feliz.',
+          hint: 'Auxiliar «habrán» (3.ª pers. pl. de futuro simple) + participio (-ar).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Futuro compuesto',
+          modo: 'Indicativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Futuro compuesto de indicativo (3.ª persona del plural) del verbo regular «cantar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Con un poco más de suerte, ellos ',
+          verb: 'habrían ganado',
+          after: ' la final del torneo.',
+          hint: 'Auxiliar «habrían» (condicional simple de indicativo) + participio (-ar).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Condicional compuesto',
+          modo: 'Indicativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'ganar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Auxiliar en condicional simple («habrían») + participio («ganado») = condicional compuesto de indicativo (3.ª pers. pl.) de «ganar» (1.ª conj.).'
+        },
+        {
+          before: 'Yo te ',
+          verb: 'habría dicho',
+          after: ' la verdad desde el primer instante.',
+          hint: 'Auxiliar «habría» en 1.ª pers. sg. + participio irregular de «decir» (-ir).',
+          persona: '1.ª persona',
+          numero: 'Singular',
+          tiempo: 'Condicional compuesto',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'decir',
+          estructura: 'Forma compuesta',
+          regularidad: 'Irregular',
+          explicacion: 'El sujeto «Yo» fija la 1.ª persona del singular. «Habría dicho» es condicional compuesto de indicativo de «decir» (3.ª conj., -ir), con participio irregular «dicho».'
+        }
+      ],
+
+      /* =================================================================== */
+      /* MÓDULO 2: SUBJUNTIVO (20 ejercicios — los 6 tiempos del subjuntivo) */
+      /* =================================================================== */
+      subjuntivo: [
+        {
+          before: 'No quiero que tú ',
+          verb: 'temas',
+          after: ' expresar tus propias ideas en el debate.',
+          hint: 'La expresión «No quiero que...» introduce subjuntivo (2.ª conjugación, -er).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Presente de subjuntivo regular (2.ª persona del singular, aspecto imperfectivo) del verbo «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Es necesario que nosotros ',
+          verb: 'partamos',
+          after: ' antes del amanecer para llegar a la cumbre.',
+          hint: 'Verbo de la 3.ª conjugación (-ir) en presente de subjuntivo.',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Subjuntivo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Presente de subjuntivo regular (1.ª persona del plural) de «partir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'Ojalá la soprano ',
+          verb: 'cante',
+          after: ' esa aria en el bis del concierto.',
+          hint: 'El adverbio «Ojalá» rige siempre modo subjuntivo (1.ª conjugación, -ar).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'El sujeto «la soprano» determina la 3.ª persona del singular. «Cante» es presente de subjuntivo de «cantar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Ojalá vosotros ',
+          verb: 'estudiéis',
+          after: ' juntos para preparar bien el examen final.',
+          hint: 'Forma simple de 2.ª persona del plural del presente de subjuntivo (-ar).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'estudiar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Presente de subjuntivo regular (2.ª persona del plural) del verbo «estudiar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Si yo ',
+          verb: 'supiera',
+          after: ' la solución del enigma, te la diría al instante.',
+          hint: 'Terminación «-ra» en oración condicional hipotética con sujeto «yo» (2.ª conj.).',
+          persona: '1.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'saber',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'El sujeto «yo» fija la 1.ª persona del singular. «Supiera» es pretérito imperfecto de subjuntivo del verbo irregular «saber» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Nos encantaría que vosotros ',
+          verb: 'partieseis',
+          after: ' con nosotros en la expedición botánica.',
+          hint: 'Desinencia «-ieseis», variante del pretérito imperfecto de subjuntivo (3.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Pretérito imperfecto de subjuntivo (variante en «-se»), 2.ª persona del plural, del verbo regular «partir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'La directora pidió que los alumnos ',
+          verb: 'cantaran',
+          after: ' el himno institucional en la ceremonia.',
+          hint: 'Terminación «-ran» en 3.ª persona del plural tras un verbo de petición en pasado.',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Pretérito imperfecto de subjuntivo regular (3.ª persona del plural) de «cantar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Aunque ',
+          verb: 'temiese',
+          after: ' el resultado, el científico publicó todos los datos.',
+          hint: 'Forma en «-se» de 3.ª persona del singular del pretérito imperfecto de subjuntivo (-er).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'El sujeto «el científico» indica 3.ª persona del singular. «Temiese» es pretérito imperfecto de subjuntivo de «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'El ciudadano que ',
+          verb: 'cantare',
+          after: ' en la vía pública sin autorización será apercibido.',
+          hint: 'Terminación «-are» sin tilde: futuro simple de subjuntivo (1.ª conj.).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro simple',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Futuro simple de subjuntivo (3.ª persona del singular) de «cantar» (1.ª conjugación, -ar), propio del lenguaje jurídico y administrativo.'
+        },
+        {
+          before: 'Si tú ',
+          verb: 'temieres',
+          after: ' algún perjuicio, podrás recurrir la resolución.',
+          hint: 'Terminación «-ieres» en 2.ª persona del singular: futuro simple de subjuntivo (-er).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro simple',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Futuro simple de subjuntivo regular (2.ª persona del singular) del verbo «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Si algún viajero ',
+          verb: 'partiere',
+          after: ' sin billete validado, deberá abonar el suplemento.',
+          hint: 'Terminación «-iere» sin tilde: futuro simple de subjuntivo (3.ª conj.).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro simple',
+          modo: 'Subjuntivo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Futuro simple de subjuntivo regular (3.ª persona del singular) del verbo «partir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'Me alegra mucho que nosotros ',
+          verb: 'hayamos decidido',
+          after: ' colaborar en el proyecto solidario.',
+          hint: 'Auxiliar «hayamos» (presente de subjuntivo) + participio (-ir).',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito perfecto compuesto',
+          modo: 'Subjuntivo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'decidir',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Auxiliar en presente de subjuntivo («hayamos») + participio («decidido») = pretérito perfecto compuesto de subjuntivo (1.ª pers. pl.) de «decidir» (3.ª conj.).'
+        },
+        {
+          before: 'Quizá tus tíos aún no ',
+          verb: 'hayan cantado',
+          after: ' la pieza final del repertorio.',
+          hint: '«Quizá» + auxiliar «hayan» (3.ª persona del plural del presente de subjuntivo).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito perfecto compuesto',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Pretérito perfecto compuesto de subjuntivo (3.ª persona del plural) del verbo «cantar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Dudo que tú ',
+          verb: 'hayas temido',
+          after: ' alguna vez decir lo que piensas.',
+          hint: 'Verbo de duda («Dudo que...») + auxiliar «hayas» + participio (-er).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito perfecto compuesto',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Pretérito perfecto compuesto de subjuntivo (2.ª persona del singular) del verbo regular «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Ojalá ellos ',
+          verb: 'hubieran partido',
+          after: ' antes de que comenzara la nevada.',
+          hint: 'Auxiliar «hubieran» (pretérito imperfecto de subjuntivo) + participio (-ir).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito pluscuamperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Auxiliar en pretérito imperfecto de subjuntivo («hubieran») + participio («partido») = pretérito pluscuamperfecto de subjuntivo de «partir» (3.ª conj.).'
+        },
+        {
+          before: 'Si tú ',
+          verb: 'hubieses visto',
+          after: ' su cara de asombro, te habrías reído.',
+          hint: 'Auxiliar «hubieses» en 2.ª pers. sg. + participio irregular de «ver» (-er).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito pluscuamperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'ver',
+          estructura: 'Forma compuesta',
+          regularidad: 'Irregular',
+          explicacion: 'Pretérito pluscuamperfecto de subjuntivo (2.ª persona del singular) del verbo irregular «ver» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'No imaginé que vosotros ',
+          verb: 'hubierais cantado',
+          after: ' tan bien sin apenas ensayar.',
+          hint: 'Auxiliar «hubierais» (2.ª pers. pl.) + participio de «cantar» (-ar).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito pluscuamperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Pretérito pluscuamperfecto de subjuntivo (2.ª persona del plural) del verbo regular «cantar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Quien ',
+          verb: 'hubiere cometido',
+          after: ' una infracción grave recibirá la sanción prevista.',
+          hint: 'Auxiliar «hubiere» (futuro simple de subjuntivo) + participio (-er).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro compuesto',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'cometer',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Auxiliar en futuro simple de subjuntivo («hubiere») + participio («cometido») = futuro compuesto de subjuntivo (3.ª pers. sg.) de «cometer» (2.ª conj.).'
+        },
+        {
+          before: 'Si para el lunes no ',
+          verb: 'hubieren presentado',
+          after: ' la solicitud, decaerá su derecho.',
+          hint: 'Auxiliar «hubieren» en 3.ª persona del plural + participio (-ar).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Futuro compuesto',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'presentar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Futuro compuesto de subjuntivo (3.ª persona del plural) del verbo regular «presentar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Cuando tú ',
+          verb: 'hubieres partido',
+          after: ' hacia tu destino, notificaremos tu salida.',
+          hint: 'Auxiliar «hubieres» (2.ª persona del singular) + participio (-ir).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro compuesto',
+          modo: 'Subjuntivo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: 'Futuro compuesto de subjuntivo (2.ª persona del singular) del verbo regular «partir» (3.ª conjugación, -ir).'
+        }
+      ],
+
+      /* =================================================================== */
+      /* MÓDULO 3: IMPERATIVO (20 ejercicios — 3 conjugaciones + irregulares) */
+      /* =================================================================== */
+      imperativo: [
+        {
+          before: '¡',
+          verb: 'Ven',
+          after: ' aquí ahora mismo que necesito enseñarte algo!',
+          hint: 'Mandato directo dirigido a «tú» del verbo «venir» (3.ª conjugación).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'venir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'El modo imperativo solo posee el tiempo presente (aspecto imperfectivo). «Ven» es la forma apocopada irregular de 2.ª pers. sg. de «venir» (3.ª conj.).'
+        },
+        {
+          before: 'Por favor, ',
+          verb: 'di',
+          after: ' toda la verdad ante el tribunal.',
+          hint: 'Imperativo monosilábico apocopado de «decir» (dirigido a «tú»).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'decir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'Forma irregular de 2.ª persona del singular del presente de imperativo del verbo «decir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: '',
+          verb: 'Haz',
+          after: ' los ejercicios de sintaxis antes de salir a jugar.',
+          hint: 'Imperativo irregular de «hacer» en 2.ª persona del singular (2.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'hacer',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '«Haz» es la forma irregular apocopada de 2.ª persona del singular del presente de imperativo de «hacer» (2.ª conjugación, -er).'
+        },
+        {
+          before: '',
+          verb: 'Sal',
+          after: ' de casa bien abrigado porque ha bajado la temperatura.',
+          hint: 'Imperativo apocopado de «salir» en 2.ª persona del singular (3.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'salir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '2.ª persona del singular del presente de imperativo del verbo irregular «salir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: '',
+          verb: 'Ten',
+          after: ' mucho cuidado al cruzar esa avenida tan concurrida.',
+          hint: 'Mandato dirigido a «tú» del verbo «tener» (2.ª conjugación).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'tener',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'Forma irregular apocopada «ten» (2.ª persona del singular, presente de imperativo) del verbo «tener» (2.ª conjugación, -er).'
+        },
+        {
+          before: '',
+          verb: 'Pon',
+          after: ' los cuadernos ordenados encima de la mesa.',
+          hint: 'Imperativo apocopado del verbo «poner» en 2.ª persona del singular (2.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'poner',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '2.ª persona del singular del presente de imperativo del verbo irregular «poner» (2.ª conjugación, -er).'
+        },
+        {
+          before: '',
+          verb: 'Ve',
+          after: ' tú delante para ir pidiendo turno en la panadería.',
+          hint: 'El sujeto «tú» confirma que es el imperativo de «ir» (3.ª conjugación).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'ir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'El pronombre «tú» y el sentido de desplazamiento muestran que «ve» es el imperativo de «ir» (3.ª conjugación, -ir), 2.ª persona del singular.'
+        },
+        {
+          before: '¡',
+          verb: 'Sé',
+          after: ' paciente y verás cómo todo se resuelve bien!',
+          hint: 'Exhortación dirigida a «tú» con el verbo «ser» (2.ª conjugación).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'ser',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '«Sé» es el presente de imperativo (2.ª persona del singular) del verbo irregular «ser» (2.ª conjugación, -er).'
+        },
+        {
+          before: '¡',
+          verb: 'Cállate',
+          after: ' un momento para que podamos escuchar la radio!',
+          hint: 'Imperativo «calla» (tú) + pronombre enclítico «-te» (1.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'callar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Presente de imperativo (2.ª persona del singular) de «callar» (1.ª conjugación, -ar) con el pronombre átono enclítico «-te».'
+        },
+        {
+          before: 'Alumnos, ',
+          verb: 'escribidle',
+          after: ' una postal de agradecimiento a vuestra tutora.',
+          hint: 'Imperativo plural «escribid» (vosotros) + pronombre enclítico «-le» (3.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'escribir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular (en imperativo)',
+          explicacion: '2.ª persona del plural del presente de imperativo de «escribir» (3.ª conjugación, -ir), formado por «escribid» + enclítico «-le».'
+        },
+        {
+          before: 'Chicos, ',
+          verb: 'sentaos',
+          after: ' en las primeras butacas del salón de actos.',
+          hint: 'Procede de «sentad + os»: pierde la «-d» final ante el enclítico «-os» (1.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'sentar',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular (diptongación en presente)',
+          explicacion: '2.ª persona del plural del presente de imperativo de «sentar» (1.ª conj., -ar). Ante el enclítico «-os», «sentad» pierde la «-d» final.'
+        },
+        {
+          before: '¡',
+          verb: 'Vámonos',
+          after: ' ya mismo o perderemos el último tren!',
+          hint: 'Exhortación en 1.ª persona del plural («vamos + nos») de «ir» (3.ª conj.).',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'ir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '1.ª persona del plural del presente de imperativo del verbo irregular «ir» (3.ª conj.). «Vamos» pierde la «-s» final ante el enclítico «-nos».'
+        },
+        {
+          before: '',
+          verb: 'Temedlo',
+          after: ' solo si no habéis preparado la lección con rigor.',
+          hint: 'Imperativo «temed» (vosotros) + enclítico «-lo» de la 2.ª conjugación (-er).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: '2.ª persona del plural del presente de imperativo regular de «temer» (2.ª conjugación, -er) con el pronombre enclítico «-lo».'
+        },
+        {
+          before: '',
+          verb: 'Pártelo',
+          after: ' en cuatro trozos iguales para repartirlo entre todos.',
+          hint: 'Imperativo «parte» (tú) + enclítico «-lo» de la 3.ª conjugación (-ir).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: '2.ª persona del singular del presente de imperativo regular de «partir» (3.ª conjugación, -ir) + pronombre enclítico «-lo».'
+        },
+        {
+          before: '',
+          verb: 'Escúchame',
+          after: ' con atención antes de sacar conclusiones.',
+          hint: 'Imperativo «escucha» (tú) + pronombre enclítico «-me» (1.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'escuchar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: '2.ª persona del singular del presente de imperativo del verbo regular «escuchar» (1.ª conjugación, -ar) con enclítico «-me».'
+        },
+        {
+          before: 'Señores, ',
+          verb: 'díganme',
+          after: ' cuál es el motivo de su reclamación.',
+          hint: 'Tratamiento de cortesía «ustedes»: concuerda gramaticalmente en 3.ª persona del plural.',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'decir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'El tratamiento «ustedes» exige concordancia en 3.ª persona del plural. «Díganme» toma la forma del presente de subjuntivo («digan») + enclítico «-me».'
+        },
+        {
+          before: '',
+          verb: 'Abríos',
+          after: ' paso entre el público sin empujar a nadie.',
+          hint: 'Procede de «abrid + os» (vosotros): pierde la «-d» y lleva tilde por hiato (3.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'abrir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular (en imperativo)',
+          explicacion: '2.ª persona del plural del presente de imperativo de «abrir» (3.ª conj., -ir). «Abrid» pierde la «-d» ante el enclítico «-os» y lleva tilde por hiato.'
+        },
+        {
+          before: '',
+          verb: 'Tráemelo',
+          after: ' en cuanto hayas terminado de corregirlo.',
+          hint: 'Imperativo «trae» (tú) + dos pronombres enclíticos («-me-lo») (2.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'traer',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '2.ª persona del singular del presente de imperativo del verbo irregular «traer» (2.ª conjugación, -er) con los enclíticos «-me» y «-lo».'
+        },
+        {
+          before: '',
+          verb: 'Pase',
+          after: ' usted a la consulta, el doctor le atenderá enseguida.',
+          hint: 'El pronombre «usted» concuerda gramaticalmente en 3.ª persona del singular.',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'pasar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Aunque «usted» se refiere al oyente, gramaticalmente concuerda en 3.ª persona del singular. El imperativo toma aquí la forma del presente de subjuntivo («pase»).'
+        },
+        {
+          before: '',
+          verb: 'Cantemos',
+          after: ' todos juntos esta canción tradicional.',
+          hint: 'Exhortación colectiva en 1.ª persona del plural (nosotros) de la 1.ª conjugación.',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: '1.ª persona del plural del presente de imperativo (exhortación) del verbo regular «cantar» (1.ª conjugación, -ar), tomada del presente de subjuntivo.'
+        }
+      ],
+
+      /* =================================================================== */
+      /* MÓDULO 4: MIXTO (20 ejercicios — pares mínimos y repaso global)     */
+      /* =================================================================== */
+      mixto: [
+        {
+          before: 'Si la solista ',
+          verb: 'cantara',
+          after: ' esa pieza, emocionaría a todo el auditorio.',
+          hint: 'Observa que «cantara» NO lleva tilde y aparece en una oración condicional hipotética con «si».',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Palabra llana sin tilde («cantara»): pretérito imperfecto de subjuntivo (3.ª persona del singular) de «cantar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'Mañana la solista ',
+          verb: 'cantará',
+          after: ' esa pieza en el teatro municipal.',
+          hint: 'La tilde en la última sílaba («cantará») marca una acción futura segura.',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro simple',
+          modo: 'Indicativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Palabra aguda con tilde («cantará»): futuro simple de indicativo (3.ª persona del singular) de «cantar» (1.ª conjugación, -ar).'
+        },
+        {
+          before: 'El testigo que ',
+          verb: 'temiere',
+          after: ' represalias podrá solicitar protección oficial.',
+          hint: 'Terminación «-iere» sin tilde: futuro simple de subjuntivo (2.ª conjugación).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro simple',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'La terminación «-iere» corresponde al futuro simple de subjuntivo (3.ª pers. sg.) de «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Si el testigo ',
+          verb: 'temiera',
+          after: ' represalias, no declararía en sala abierta.',
+          hint: 'Terminación «-iera» en subordinada condicional: pretérito imperfecto de subjuntivo.',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'A diferencia de «temiere», «temiera» es pretérito imperfecto de subjuntivo (3.ª pers. sg.) de «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Todos los sábados por la mañana nosotros ',
+          verb: 'partimos',
+          after: ' hacia la sierra en bicicleta.',
+          hint: 'El marcador «Todos los sábados» indica una acción habitual en la actualidad (imperfectiva).',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'En la 3.ª conjugación, «partimos» coincide en presente y pretérito perfecto simple. Aquí «Todos los sábados» indica presente de indicativo (aspecto imperfectivo).'
+        },
+        {
+          before: 'Ayer por la tarde nosotros ',
+          verb: 'partimos',
+          after: ' hacia la sierra en bicicleta.',
+          hint: 'El adverbio «Ayer» sitúa la acción en un pasado puntual y acabado (perfectivo).',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito perfecto simple',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Simple - Perfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'El adverbio «Ayer» desambigua la forma «partimos»: se trata del pretérito perfecto simple de indicativo (aspecto perfectivo) de «partir» (3.ª conj.).'
+        },
+        {
+          before: '¡',
+          verb: 'Ven',
+          after: ' conmigo al laboratorio para observar la muestra!',
+          hint: 'Mandato dirigido a «tú» del verbo de movimiento «venir» (3.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'venir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'Imperativo apocopado (2.ª persona del singular) del verbo irregular «venir» (3.ª conjugación, -ir). No debe confundirse con «ellos ven» (verbo ver).'
+        },
+        {
+          before: 'Los espectadores ',
+          verb: 'ven',
+          after: ' el estreno de la obra con gran expectación.',
+          hint: 'El sujeto plural «Los espectadores» realiza la acción del verbo «ver» (2.ª conj.).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'ver',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '3.ª persona del plural del presente de indicativo del verbo «ver» (2.ª conjugación, -er).'
+        },
+        {
+          before: '¡',
+          verb: 'Sé',
+          after: ' valiente y defiende tu postura con respeto!',
+          hint: 'Mandato dirigido a «tú» con el verbo atributivo «ser» (2.ª conj.).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'ser',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: 'Forma irregular de 2.ª persona del singular del presente de imperativo del verbo «ser» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Yo ',
+          verb: 'sé',
+          after: ' perfectamente dónde guardaste el cuaderno azul.',
+          hint: 'Sujeto «Yo» + verbo «saber» enunciando un hecho cierto en el presente (2.ª conj.).',
+          persona: '1.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'saber',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '1.ª persona del singular del presente de indicativo del verbo irregular «saber» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'Quien no ',
+          verb: 'hubiere llegado',
+          after: ' antes del cierre de puertas perderá su turno.',
+          hint: 'Auxiliar «hubiere» (futuro simple de subjuntivo) + participio de «llegar» (-ar).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Futuro compuesto',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'llegar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: '«Hubiere» (futuro simple de subjuntivo) + «llegado» forma el futuro compuesto de subjuntivo (3.ª pers. sg.) de «llegar» (1.ª conj., -ar).'
+        },
+        {
+          before: 'Ojalá ',
+          verb: 'hubiera llegado',
+          after: ' a tiempo para despedirse de sus amigos.',
+          hint: '«Ojalá» + auxiliar «hubiera» (pretérito imperfecto de subjuntivo) + participio.',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito pluscuamperfecto',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'llegar',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: '«Hubiera» (pretérito imperfecto de subjuntivo) + «llegado» forma el pretérito pluscuamperfecto de subjuntivo (3.ª pers. sg.) de «llegar» (1.ª conj.).'
+        },
+        {
+          before: '¡',
+          verb: 'Canten',
+          after: ' ustedes con alegría en el festival de fin de curso!',
+          hint: 'Exhortación directa dirigida a «ustedes» (3.ª persona del plural gramatical).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Oración imperativa dirigida a «ustedes» (3.ª persona del plural gramatical). El imperativo toma la forma «canten» del presente de subjuntivo.'
+        },
+        {
+          before: 'El profesor desea que todos los alumnos ',
+          verb: 'canten',
+          after: ' en el coro.',
+          hint: 'Aquí «canten» depende de un verbo de deseo («desea que...»).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Subjuntivo',
+          conjugacion: '1.ª conjugación (-ar)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'cantar',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Introduce una oración subordinada tras un verbo de deseo («desea que»), por lo que es presente de subjuntivo de «cantar» (1.ª conj.).'
+        },
+        {
+          before: 'Si tienes el número de teléfono, ',
+          verb: 'díselo',
+          after: ' a tu hermano.',
+          hint: 'Imperativo apocopado «di» (tú) + dos pronombres enclíticos («-se-lo») (-ir).',
+          persona: '2.ª persona',
+          numero: 'Singular',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'decir',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '2.ª persona del singular del presente de imperativo del verbo irregular «decir» (3.ª conj.) con los enclíticos «-se» y «-lo».'
+        },
+        {
+          before: 'Sin vuestra insistencia, ellos nunca ',
+          verb: 'habrían dicho',
+          after: ' ni una palabra.',
+          hint: 'Auxiliar «habrían» (condicional simple) + participio irregular de «decir» (-ir).',
+          persona: '3.ª persona',
+          numero: 'Plural',
+          tiempo: 'Condicional compuesto',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'decir',
+          estructura: 'Forma compuesta',
+          regularidad: 'Irregular',
+          explicacion: 'Condicional compuesto de indicativo (3.ª persona del plural) del verbo irregular «decir» (3.ª conjugación, -ir).'
+        },
+        {
+          before: 'De niños, nosotros nunca ',
+          verb: 'temíamos',
+          after: ' la oscuridad del desván.',
+          hint: 'Acción habitual en el pasado en 1.ª pers. pl. de la 2.ª conjugación (-er).',
+          persona: '1.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito imperfecto',
+          modo: 'Indicativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'temer',
+          estructura: 'Forma simple',
+          regularidad: 'Regular',
+          explicacion: 'Pretérito imperfecto de indicativo regular (1.ª persona del plural) del verbo «temer» (2.ª conjugación, -er).'
+        },
+        {
+          before: 'En cuanto ',
+          verb: 'hubo partido',
+          after: ' el barco, comenzó a despejarse la niebla.',
+          hint: 'Auxiliar «hubo» (pretérito perfecto simple de indicativo) + participio (-ir).',
+          persona: '3.ª persona',
+          numero: 'Singular',
+          tiempo: 'Pretérito anterior',
+          modo: 'Indicativo',
+          conjugacion: '3.ª conjugación (-ir)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'partir',
+          estructura: 'Forma compuesta',
+          regularidad: 'Regular',
+          explicacion: '«Hubo» (pretérito perfecto simple de indicativo) + «partido» forma el pretérito anterior de indicativo (3.ª pers. sg.) de «partir» (3.ª conj.).'
+        },
+        {
+          before: 'Por favor, ',
+          verb: 'poneos',
+          after: ' los abrigos antes de salir al jardín.',
+          hint: 'Imperativo «poned» (vosotros) + enclítico «-os» (pierde la «-d» final) (-er).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Presente',
+          modo: 'Imperativo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Imperfectivo',
+          estructuraAspecto: 'Simple - Imperfectivo',
+          infinitivo: 'poner',
+          estructura: 'Forma simple',
+          regularidad: 'Irregular',
+          explicacion: '2.ª persona del plural del presente de imperativo del verbo irregular «poner» (2.ª conj.). «Poned» pierde la «-d» ante el enclítico «-os».'
+        },
+        {
+          before: 'Espero que vosotros ',
+          verb: 'hayáis traído',
+          after: ' los compases para la clase de dibujo técnico.',
+          hint: 'Auxiliar «hayáis» (2.ª pers. pl. del presente de subjuntivo) + participio (-er).',
+          persona: '2.ª persona',
+          numero: 'Plural',
+          tiempo: 'Pretérito perfecto compuesto',
+          modo: 'Subjuntivo',
+          conjugacion: '2.ª conjugación (-er)',
+          aspecto: 'Perfectivo',
+          estructuraAspecto: 'Compuesta - Perfectivo',
+          infinitivo: 'traer',
+          estructura: 'Forma compuesta',
+          regularidad: 'Irregular',
+          explicacion: 'Pretérito perfecto compuesto de subjuntivo (2.ª persona del plural) de «traer» (2.ª conjugación, -er).'
+        }
+      ]
+    };
+
+    /* ===================================================================== */
+    /* ESTADO DE LA APLICACIÓN Y PERSISTENCIA SEGURA                         */
+    /* ===================================================================== */
+    const STORAGE_KEY = 'wca_taller_morfologia_v1';
+
+    const MODULE_META = {
+      indicativo: {
+        tag: 'Módulo 1 · WCA',
+        title: 'Modo Indicativo',
+        badgeBg: 'bg-wca-sky text-wca-blue border border-wca-blue/20',
+        barBg: 'bg-wca-blue',
+        highlightBg: 'bg-wca-sky text-wca-navy underline decoration-wca-blue decoration-2 underline-offset-4',
+        primaryBtn: 'bg-wca-blue hover:bg-wca-navy text-white',
+        next: 'subjuntivo',
+      },
+      subjuntivo: {
+        tag: 'Módulo 2 · WCA',
+        title: 'Modo Subjuntivo',
+        badgeBg: 'bg-teal-50 text-teal-800 border border-teal-200',
+        barBg: 'bg-teal-600',
+        highlightBg: 'bg-teal-50 text-teal-950 underline decoration-teal-600 decoration-2 underline-offset-4',
+        primaryBtn: 'bg-teal-600 hover:bg-teal-700 text-white',
+        next: 'imperativo',
+      },
+      imperativo: {
+        tag: 'Módulo 3 · WCA',
+        title: 'Modo Imperativo',
+        badgeBg: 'bg-wca-goldSoft text-amber-950 border border-wca-gold/40',
+        barBg: 'bg-wca-gold',
+        highlightBg: 'bg-wca-goldSoft text-amber-950 underline decoration-wca-gold decoration-2 underline-offset-4',
+        primaryBtn: 'bg-wca-gold hover:bg-amber-600 text-white',
+        next: 'mixto',
+      },
+      mixto: {
+        tag: 'Módulo 4 · WCA',
+        title: 'Módulo Mixto',
+        badgeBg: 'bg-slate-100 text-wca-navy border border-wca-navy/20',
+        barBg: 'bg-wca-navy',
+        highlightBg: 'bg-wca-sky text-wca-navy underline decoration-wca-gold decoration-2 underline-offset-4',
+        primaryBtn: 'bg-wca-navy hover:bg-wca-blue text-white',
+        next: 'lesson',
+      },
+    };
+
+    function createEmptyModuleState() {
+      return {
+        currentIndex: 0,
+        answers: new Array(20).fill(null),
+        showingSummary: false,
+      };
+    }
+
+    const appState = {
+      currentView: 'lesson',
+      modules: {
+        indicativo: createEmptyModuleState(),
+        subjuntivo: createEmptyModuleState(),
+        imperativo: createEmptyModuleState(),
+        mixto: createEmptyModuleState(),
+      },
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.modules) return;
+
+        ['indicativo', 'subjuntivo', 'imperativo', 'mixto'].forEach((key) => {
+          const savedMod = parsed.modules[key];
+          if (savedMod && Array.isArray(savedMod.answers) && savedMod.answers.length === 20) {
+            appState.modules[key] = {
+              currentIndex:
+                typeof savedMod.currentIndex === 'number' &&
+                savedMod.currentIndex >= 0 &&
+                savedMod.currentIndex < 20
+                  ? savedMod.currentIndex
+                  : 0,
+              answers: savedMod.answers,
+              showingSummary: Boolean(savedMod.showingSummary),
+            };
+          }
+        });
+      } catch (e) {
+        // Ignorar errores de almacenamiento en entornos restringidos
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            modules: appState.modules,
+          })
+        );
+      } catch (e) {
+        // Ignorar errores de almacenamiento
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className =
+        'px-4 py-3 rounded-xl bg-wca-navy text-white text-xs sm:text-sm font-semibold shadow-lg border-2 border-wca-gold/60 animate-fade-in';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => {
+          if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+          }
+        }, 260);
+      }, 2800);
+    }
+
+    function switchTheoryTab(mode) {
+      const modes = ['indicativo', 'subjuntivo', 'imperativo'];
+      const activeClasses = {
+        indicativo: 'bg-wca-blue text-white shadow-sm',
+        subjuntivo: 'bg-teal-600 text-white shadow-sm',
+        imperativo: 'bg-wca-gold text-white shadow-sm',
+      };
+
+      const personBar = document.getElementById('person-selector-bar');
+      if (personBar) {
+        if (mode === 'imperativo') {
+          personBar.classList.add('hidden');
+        } else {
+          personBar.classList.remove('hidden');
+        }
+      }
+
+      modes.forEach((m) => {
+        const btn = document.getElementById(`tab-btn-${m}`);
+        const panel = document.getElementById(`tab-panel-${m}`);
+        if (m === mode) {
+          btn.className = `px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${activeClasses[m]}`;
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-700 hover:text-wca-navy';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function updateGlobalBadges() {
+      const keys = ['indicativo', 'subjuntivo', 'imperativo', 'mixto'];
+      keys.forEach((key) => {
+        const mod = appState.modules[key];
+        const hits = mod.answers.filter((a) => a && a.isCorrect).length;
+        const answeredCount = mod.answers.filter((a) => a !== null).length;
+
+        const headerBadge = document.getElementById(`badge-${key}`);
+        if (headerBadge) {
+          headerBadge.textContent = `${hits}/20`;
+        }
+
+        const cardStatus = document.getElementById(`card-status-${key}`);
+        const cardBtn = document.getElementById(`card-btn-${key}`);
+        if (cardStatus && cardBtn) {
+          if (answeredCount === 0) {
+            cardStatus.textContent = '0 / 20';
+            cardBtn.textContent = `Comenzar ${MODULE_META[key].tag.split(' · ')[0]}`;
+          } else if (answeredCount < 20) {
+            cardStatus.textContent = `${hits} aciertos (${answeredCount}/20)`;
+            cardBtn.textContent = `Continuar (${answeredCount}/20)`;
+          } else {
+            cardStatus.textContent = `Completado: ${hits}/20`;
+            cardBtn.textContent = `Revisar / Repetir`;
+          }
+        }
+      });
+
+      const navLesson = document.getElementById('nav-lesson');
+      const mobileLesson = document.getElementById('mobile-lesson-btn');
+      if (appState.currentView === 'lesson') {
+        navLesson.className = 'hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-wca-navy bg-wca-navy text-white transition-all whitespace-nowrap';
+        mobileLesson.className = 'lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-wca-navy bg-wca-navy text-white transition-colors';
+      } else {
+        navLesson.className = 'hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-wca-sky transition-all whitespace-nowrap';
+        mobileLesson.className = 'lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-wca-sky transition-colors';
+      }
+
+      const activeRing = {
+        indicativo: 'border-wca-blue bg-wca-sky text-wca-navy ring-2 ring-wca-blue/20',
+        subjuntivo: 'border-teal-600 bg-teal-50/90 text-teal-950 ring-2 ring-teal-600/20',
+        imperativo: 'border-wca-gold bg-wca-goldSoft text-amber-950 ring-2 ring-wca-gold/25',
+        mixto: 'border-wca-navy bg-slate-100 text-wca-navy ring-2 ring-wca-navy/20',
+      };
+
+      keys.forEach((key) => {
+        const navBtn = document.getElementById(`nav-${key}`);
+        if (appState.currentView === key) {
+          navBtn.className = `inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap ${activeRing[key]}`;
+        } else {
+          navBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-wca-sky transition-all whitespace-nowrap';
+        }
+      });
+    }
+
+    /* ===================================================================== */
+    /* NAVEGACIÓN ENTRE LECCIÓN Y MÓDULOS DE ACTIVIDAD                       */
+    /* ===================================================================== */
+    function navigateTo(target) {
+      appState.currentView = target;
+      const lessonView = document.getElementById('view-lesson');
+      const activityView = document.getElementById('view-activity');
+
+      if (target === 'lesson') {
+        lessonView.classList.remove('hidden');
+        activityView.classList.add('hidden');
+      } else {
+        lessonView.classList.add('hidden');
+        activityView.classList.remove('hidden');
+        renderActivityModule(target);
+      }
+
+      updateGlobalBadges();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ===================================================================== */
+    /* RENDERIZADO Y LÓGICA DE LOS EJERCICIOS                                */
+    /* ===================================================================== */
+    const FIELD_IDS = ['persona', 'numero', 'tiempo', 'modo', 'conjugacion', 'aspecto'];
+
+    function getExpectedValue(ex, field) {
+      if (field === 'aspecto') {
+        return ex.estructuraAspecto;
+      }
+      return ex[field];
+    }
+
+    function setActivityMascotMood(mood, captionText) {
+      const slot = document.getElementById('activity-mascot-slot');
+      const cap = document.getElementById('activity-mascot-caption');
+      if (slot) slot.innerHTML = getWcaMascotSVG(mood);
+      if (cap) cap.textContent = captionText;
+    }
+
+    function renderActivityModule(moduleId) {
+      const meta = MODULE_META[moduleId];
+      const modState = appState.modules[moduleId];
+      const exercises = EXERCISES_DB[moduleId];
+
+      if (modState.showingSummary) {
+        renderSummaryView(moduleId);
+        return;
+      }
+
+      document.getElementById('module-summary').classList.add('hidden');
+      document.getElementById('exercise-workspace').classList.remove('hidden');
+
+      const idx = modState.currentIndex;
+      const ex = exercises[idx];
+      const hits = modState.answers.filter((a) => a && a.isCorrect).length;
+      const answeredCount = modState.answers.filter((a) => a !== null).length;
+
+      const tagEl = document.getElementById('act-module-tag');
+      tagEl.textContent = meta.tag;
+      tagEl.className = `px-2.5 py-0.5 rounded-lg text-xs font-extrabold uppercase tracking-wide ${meta.badgeBg}`;
+
+      document.getElementById('act-module-title').textContent = meta.title;
+      document.getElementById('act-progress-text').textContent = `Ejercicio ${idx + 1} de 20`;
+      document.getElementById('act-score-counter').innerHTML = `${hits} <span class="text-xs font-normal text-slate-400">/ 20</span>`;
+
+      const progressBar = document.getElementById('act-progress-bar');
+      progressBar.style.width = `${((idx + 1) / 20) * 100}%`;
+      progressBar.className = `h-full transition-all duration-300 rounded-full ${meta.barBg}`;
+
+      const summaryTopBtn = document.getElementById('btn-view-summary-top');
+      if (answeredCount === 20) {
+        summaryTopBtn.classList.remove('hidden');
+      } else {
+        summaryTopBtn.classList.add('hidden');
+      }
+
+      renderQuestionDots(moduleId);
+
+      // Renderizar oración contextual con el verbo destacado
+      const sentenceEl = document.getElementById('exercise-sentence');
+      sentenceEl.innerHTML = `${escapeHtml(ex.before)}<mark class="px-1.5 py-0.5 rounded-lg font-extrabold ${meta.highlightBg}">${escapeHtml(ex.verb)}</mark>${escapeHtml(ex.after)}`;
+
+      // Reiniciar pista y aviso de validación
+      const hintBox = document.getElementById('exercise-hint-box');
+      hintBox.classList.add('hidden');
+      document.getElementById('hint-mascot-slot').innerHTML = getWcaMascotSVG('whisper');
+      document.getElementById('exercise-hint-text').innerHTML = `<strong>Pista secreta del Profe:</strong> ${escapeHtml(ex.hint)}`;
+      document.getElementById('validation-warning').classList.add('hidden');
+
+      const prevBtn = document.getElementById('btn-prev-exercise');
+      prevBtn.disabled = idx === 0;
+
+      const checkBtn = document.getElementById('btn-check-answer');
+      checkBtn.className = `px-6 py-3 rounded-xl font-bold text-sm shadow-sm transition-all ${meta.primaryBtn}`;
+
+      const nextBtn = document.getElementById('btn-next-exercise');
+      nextBtn.textContent = idx === 19 ? 'Ver resumen del módulo →' : 'Siguiente ejercicio →';
+
+      const existingAnswer = modState.answers[idx];
+
+      if (existingAnswer) {
+        FIELD_IDS.forEach((field) => {
+          const sel = document.getElementById(`select-${field}`);
+          const icon = document.getElementById(`icon-${field}`);
+          sel.value = existingAnswer.selected[field] || '';
+          sel.disabled = true;
+
+          const isFieldOk = existingAnswer.selected[field] === getExpectedValue(ex, field);
+          if (isFieldOk) {
+            sel.className = 'custom-select w-full p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 text-emerald-950 text-sm font-bold transition-colors';
+            icon.textContent = '✓';
+            icon.className = 'text-sm font-extrabold text-emerald-600';
+          } else {
+            sel.className = 'custom-select w-full p-3 rounded-xl border-2 border-rose-500 bg-rose-50/70 text-rose-950 text-sm font-bold transition-colors';
+            icon.textContent = '✗';
+            icon.className = 'text-sm font-extrabold text-rose-600';
+          }
+        });
+
+        checkBtn.classList.add('hidden');
+        nextBtn.classList.remove('hidden');
+        renderFeedbackCard(ex, existingAnswer.isCorrect);
+
+        if (existingAnswer.isCorrect) {
+          setActivityMascotMood('celebrate', '¡Genial, lo clavaste!');
+        } else {
+          setActivityMascotMood('panic', '¡Ups! Mira la corrección');
+        }
+      } else {
+        FIELD_IDS.forEach((field) => {
+          const sel = document.getElementById(`select-${field}`);
+          const icon = document.getElementById(`icon-${field}`);
+          sel.value = '';
+          sel.disabled = false;
+          sel.className = 'custom-select w-full p-3 rounded-xl border-2 border-slate-200 bg-slate-50/60 text-wca-navy text-sm font-semibold focus:outline-none focus:border-wca-blue transition-colors';
+          icon.textContent = '';
+        });
+
+        checkBtn.classList.remove('hidden');
+        nextBtn.classList.add('hidden');
+        document.getElementById('feedback-card').classList.add('hidden');
+        setActivityMascotMood('thinking', '¿Cuál es su análisis?');
+      }
+    }
+
+    function renderQuestionDots(moduleId) {
+      const container = document.getElementById('question-dots');
+      const modState = appState.modules[moduleId];
+      container.innerHTML = '';
+
+      for (let i = 0; i < 20; i++) {
+        const ans = modState.answers[i];
+        const isCurrent = !modState.showingSummary && modState.currentIndex === i;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = i + 1;
+        btn.title = `Ejercicio ${i + 1}`;
+        btn.onclick = () => {
+          modState.showingSummary = false;
+          modState.currentIndex = i;
+          saveState();
+          renderActivityModule(moduleId);
+        };
+
+        let classes = 'w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition-all flex items-center justify-center border ';
+        if (ans === null) {
+          classes += isCurrent
+            ? 'border-wca-navy bg-wca-navy text-white shadow-xs'
+            : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-wca-sky';
+        } else if (ans.isCorrect) {
+          classes += isCurrent
+            ? 'border-emerald-700 bg-emerald-600 text-white ring-2 ring-emerald-600/30'
+            : 'border-emerald-300 bg-emerald-100 text-emerald-900 hover:bg-emerald-200/80';
+        } else {
+          classes += isCurrent
+            ? 'border-rose-700 bg-rose-600 text-white ring-2 ring-rose-600/30'
+            : 'border-rose-300 bg-rose-100 text-rose-900 hover:bg-rose-200/80';
+        }
+
+        btn.className = classes;
+        container.appendChild(btn);
+      }
+    }
+
+    function toggleHint() {
+      const hintBox = document.getElementById('exercise-hint-box');
+      hintBox.classList.toggle('hidden');
+      const moduleId = appState.currentView;
+      if (moduleId !== 'lesson') {
+        const modState = appState.modules[moduleId];
+        if (!modState.answers[modState.currentIndex]) {
+          if (!hintBox.classList.contains('hidden')) {
+            setActivityMascotMood('whisper', '¡Pista desbloqueada!');
+          } else {
+            setActivityMascotMood('thinking', '¿Cuál es su análisis?');
+          }
+        }
+      }
+    }
+
+    function checkAnswer() {
+      const moduleId = appState.currentView;
+      if (moduleId === 'lesson') return;
+
+      const modState = appState.modules[moduleId];
+      const idx = modState.currentIndex;
+      const ex = EXERCISES_DB[moduleId][idx];
+
+      const selected = {};
+      let hasEmpty = false;
+
+      FIELD_IDS.forEach((field) => {
+        const val = document.getElementById(`select-${field}`).value;
+        selected[field] = val;
+        if (!val) hasEmpty = true;
+      });
+
+      const warningEl = document.getElementById('validation-warning');
+      if (hasEmpty) {
+        warningEl.classList.remove('hidden');
+        setActivityMascotMood('atencion', '¡Completa los 6 campos!');
+        return;
+      }
+      warningEl.classList.add('hidden');
+
+      const isCorrect = FIELD_IDS.every((field) => selected[field] === getExpectedValue(ex, field));
+
+      modState.answers[idx] = {
+        selected,
+        isCorrect,
+      };
+
+      saveState();
+      updateGlobalBadges();
+      renderActivityModule(moduleId);
+    }
+
+    function renderFeedbackCard(ex, isCorrect) {
+      const card = document.getElementById('feedback-card');
+      const iconBox = document.getElementById('feedback-badge-icon');
+      const titleEl = document.getElementById('feedback-title');
+      const subEl = document.getElementById('feedback-subtitle');
+
+      card.classList.remove('hidden');
+
+      if (isCorrect) {
+        card.className = 'rounded-2xl border-2 border-emerald-300 bg-emerald-50/80 p-6 sm:p-8 shadow-sm animate-fade-in';
+        iconBox.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg font-extrabold shrink-0';
+        iconBox.textContent = '✓';
+        titleEl.textContent = '¡Análisis morfológico perfecto!';
+        subEl.textContent = 'Has identificado con exactitud los seis rasgos de la forma verbal.';
+      } else {
+        card.className = 'rounded-2xl border-2 border-rose-300 bg-rose-50/80 p-6 sm:p-8 shadow-sm animate-fade-in';
+        iconBox.className = 'w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-lg font-extrabold shrink-0';
+        iconBox.textContent = '!';
+        titleEl.textContent = 'Revisa los campos marcados en rojo';
+        subEl.textContent = 'Compara tu selección con la solución completa de Wisdom Corner Academy.';
+      }
+
+      document.getElementById('feedback-verb-pill').textContent = `Forma: «${ex.verb}»`;
+      document.getElementById('sol-persona-numero').textContent = `${ex.persona}, ${ex.numero.toLowerCase()}`;
+      document.getElementById('sol-tiempo-modo').textContent = `${ex.tiempo} de ${ex.modo.toLowerCase()}`;
+      document.getElementById('sol-aspecto').textContent = ex.estructuraAspecto;
+      document.getElementById('sol-infinitivo-conj').textContent = `«${ex.infinitivo}» (${ex.conjugacion})`;
+      document.getElementById('sol-estructura').textContent = ex.estructura;
+      document.getElementById('sol-regularidad').textContent = ex.regularidad;
+      document.getElementById('sol-explicacion').textContent = ex.explicacion;
+    }
+
+    function prevExercise() {
+      const moduleId = appState.currentView;
+      const modState = appState.modules[moduleId];
+      if (modState.currentIndex > 0) {
+        modState.currentIndex--;
+        saveState();
+        renderActivityModule(moduleId);
+      }
+    }
+
+    function nextExercise() {
+      const moduleId = appState.currentView;
+      const modState = appState.modules[moduleId];
+      if (modState.currentIndex < 19) {
+        modState.currentIndex++;
+        saveState();
+        renderActivityModule(moduleId);
+      } else {
+        const firstUnanswered = modState.answers.findIndex((a) => a === null);
+        if (firstUnanswered !== -1) {
+          modState.currentIndex = firstUnanswered;
+          saveState();
+          renderActivityModule(moduleId);
+          showToast(`Aún te queda por responder el ejercicio ${firstUnanswered + 1}.`);
+        } else {
+          modState.showingSummary = true;
+          saveState();
+          renderSummaryView(moduleId);
+        }
+      }
+    }
+
+    function showSummaryScreen() {
+      const moduleId = appState.currentView;
+      if (moduleId === 'lesson') return;
+      appState.modules[moduleId].showingSummary = true;
+      saveState();
+      renderSummaryView(moduleId);
+    }
+
+    /* ===================================================================== */
+    /* PANTALLA DE RESUMEN DEL MÓDULO                                        */
+    /* ===================================================================== */
+    function renderSummaryView(moduleId) {
+      const meta = MODULE_META[moduleId];
+      const modState = appState.modules[moduleId];
+      const exercises = EXERCISES_DB[moduleId];
+
+      document.getElementById('exercise-workspace').classList.add('hidden');
+      const summaryEl = document.getElementById('module-summary');
+      summaryEl.classList.remove('hidden');
+
+      renderQuestionDots(moduleId);
+
+      const hits = modState.answers.filter((a) => a && a.isCorrect).length;
+      const grade = ((hits / 20) * 10).toFixed(1).replace('.', ',');
+      const percent = Math.round((hits / 20) * 100);
+
+      // Mascota del resumen acorde al resultado
+      const summaryMascot = document.getElementById('summary-mascot-slot');
+      if (summaryMascot) {
+        if (hits >= 14) {
+          summaryMascot.innerHTML = getWcaMascotSVG('celebrate');
+        } else if (hits >= 10) {
+          summaryMascot.innerHTML = getWcaMascotSVG('welcome');
+        } else {
+          summaryMascot.innerHTML = getWcaMascotSVG('sad');
+        }
+      }
+
+      const badge = document.getElementById('summary-module-badge');
+      badge.textContent = `${meta.tag} · ${meta.title}`;
+      badge.className = `inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3 ${meta.badgeBg}`;
+
+      document.getElementById('summary-grade').innerHTML = `${grade} <span class="text-base font-semibold text-slate-400">/ 10</span>`;
+      document.getElementById('summary-percent').textContent = `${percent}%`;
+      document.getElementById('summary-hits').innerHTML = `${hits} <span class="text-base font-semibold text-slate-400">/ 20</span>`;
+
+      let msg = '';
+      if (hits === 20) {
+        msg = '¡Matrícula de honor en Wisdom Corner Academy! Has analizado a la perfección las veinte formas verbales.';
+      } else if (hits >= 16) {
+        msg = '¡Excelente dominio morfológico! Tienes muy claros los tiempos, modos y desinencias verbales.';
+      } else if (hits >= 10) {
+        msg = 'Buen trabajo. Has superado el módulo, aunque conviene repasar los ejercicios fallados para afianzar detalles.';
+      } else {
+        msg = 'Buen intento de práctica. Te recomendamos repasar la lección inicial con el Profe y volver a intentarlo.';
+      }
+      document.getElementById('summary-message').textContent = msg;
+
+      const nextModBtn = document.getElementById('btn-summary-next-module');
+      nextModBtn.className = `px-6 py-3 rounded-xl font-bold text-sm shadow-sm transition-colors ${meta.primaryBtn}`;
+      if (meta.next === 'lesson') {
+        nextModBtn.textContent = 'Finalizar y volver a la lección';
+      } else {
+        nextModBtn.textContent = `Ir al ${MODULE_META[meta.next].tag.split(' · ')[0]}: ${MODULE_META[meta.next].title} →`;
+      }
+
+      const failedItems = [];
+      exercises.forEach((ex, i) => {
+        const ans = modState.answers[i];
+        if (ans && !ans.isCorrect) {
+          failedItems.push({ index: i, ex, ans });
+        }
+      });
+
+      const failedWrapper = document.getElementById('failed-exercises-wrapper');
+      const failedHeader = document.getElementById('failed-list-header');
+      const failedList = document.getElementById('failed-exercises-list');
+
+      failedHeader.textContent = `Ejercicios fallados para repasar (${failedItems.length})`;
+
+      if (failedItems.length === 0) {
+        failedList.innerHTML = `
+          <div class="text-center py-4 text-sm text-emerald-800 font-semibold">
+            🎉 ¡No has cometido ningún error en este módulo!
+          </div>
+        `;
+      } else {
+        failedList.innerHTML = failedItems
+          .map(({ index, ex, ans }) => {
+            const userSummary = `${ans.selected.persona}, ${ans.selected.numero.toLowerCase()} · ${ans.selected.tiempo} de ${ans.selected.modo.toLowerCase()} · ${ans.selected.conjugacion} · ${ans.selected.aspecto || ''}`;
+            const rightSummary = `${ex.persona}, ${ex.numero.toLowerCase()} · ${ex.tiempo} de ${ex.modo.toLowerCase()} · ${ex.conjugacion} · ${ex.estructuraAspecto} (verbo «${ex.infinitivo}»)`;
+            return `
+              <div class="pt-4 first:pt-0 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-extrabold">Ejercicio ${index + 1}</span>
+                  <span class="text-xs font-bold text-slate-500">Infinitivo: «${escapeHtml(ex.infinitivo)}» (${escapeHtml(ex.conjugacion)})</span>
+                </div>
+                <p class="font-academic text-base text-wca-navy">
+                  «${escapeHtml(ex.before)}<strong class="underline decoration-rose-500 decoration-2">${escapeHtml(ex.verb)}</strong>${escapeHtml(ex.after)}»
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-rose-50/80 border border-rose-200 text-rose-900">
+                    <strong>Tu respuesta:</strong> ${escapeHtml(userSummary)}
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-950">
+                    <strong>Solución correcta:</strong> ${escapeHtml(rightSummary)}
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  <strong>Explicación:</strong> ${escapeHtml(ex.explicacion)}
+                </p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+      failedWrapper.classList.remove('hidden');
+    }
+
+    function toggleFailedList() {
+      const list = document.getElementById('failed-exercises-list');
+      const chevron = document.getElementById('failed-chevron');
+      list.classList.toggle('hidden');
+      chevron.textContent = list.classList.contains('hidden') ? '▶' : '▼';
+    }
+
+    function repeatCurrentModule() {
+      const moduleId = appState.currentView;
+      if (moduleId === 'lesson') return;
+      appState.modules[moduleId] = createEmptyModuleState();
+      saveState();
+      updateGlobalBadges();
+      renderActivityModule(moduleId);
+      showToast('Módulo reiniciado. ¡Mucho ánimo!');
+    }
+
+    function goToNextModule() {
+      const moduleId = appState.currentView;
+      if (moduleId === 'lesson') return;
+      const nextTarget = MODULE_META[moduleId].next;
+      navigateTo(nextTarget);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* ===================================================================== */
+    /* INICIALIZACIÓN                                                        */
+    /* ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Incrustar logo oficial y expresiones originales del Profe de Wisdom Corner Academy
+      refreshAllWcaMediaSlots();
+
+      loadState();
+      renderTheoryConjugationTables();
+      updateGlobalBadges();
+      navigateTo('lesson');
+    });
+  </script>
+</body>
+</html>
