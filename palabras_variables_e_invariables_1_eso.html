@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisdom Corner Academy · Palabras Variables e Invariables (1.º ESO)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            academic: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            wca: {
+              blue: '#124899',
+              royal: '#1A5BB8',
+              hoodie: '#2B78C5',
+              sky: '#EBF3FC',
+              gold: '#C79338',
+              goldLight: '#DFAF4B',
+              goldSoft: '#FBF5E8',
+              navy: '#0D2B5B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Estilos base Wisdom Corner Academy */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f4f7fc;
+      background-image: radial-gradient(#d5e2f5 0.85px, transparent 0.85px);
+      background-size: 22px 22px;
+      color: #0f2342;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-academic {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes mascotFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+    .mascot-float {
+      animation: mascotFloat 3.4s ease-in-out infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-wca-blue/15 selection:text-wca-navy">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR FIJA · WISDOM CORNER ACADEMY (1.º ESO)                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-wca-gold/40 shadow-sm">
+    <div class="h-1 w-full bg-gradient-to-r from-wca-navy via-wca-blue to-wca-gold"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2.5 gap-3">
+        <!-- Identidad oficial Wisdom Corner Academy -->
+        <div class="flex items-center justify-between">
+          <button
+            type="button"
+            onclick="navigateTo('lesson')"
+            class="flex items-center gap-3 text-left group focus:outline-none"
+          >
+            <!-- Logo oficial Wisdom Corner Academy incrustado -->
+            <div id="header-wca-logo" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-wca-gold/60 p-1 flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:border-wca-blue transition-all shrink-0 overflow-hidden">
+              <!-- Insertado por JS -->
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-display text-[11px] font-extrabold uppercase tracking-widest text-wca-gold">
+                  Wisdom Corner Academy · 1.º ESO
+                </span>
+              </div>
+              <h1 class="font-display text-base sm:text-lg font-extrabold tracking-tight text-wca-navy leading-tight">
+                Palabras Variables e Invariables
+              </h1>
+              <p class="text-[11px] text-slate-500 font-medium">
+                Lengua Castellana · Las 9 categorías gramaticales
+              </p>
+            </div>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <!-- Botón discreto para vincular las imágenes locales si se abre en vista previa aislada -->
+            <label
+              for="wca-media-input"
+              id="btn-link-media"
+              title="Selecciona tus archivos logo.jpeg y las imágenes del cartoon para mostrarlas en la vista previa"
+              class="hidden cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-wca-goldSoft text-amber-950 border border-wca-gold/60 hover:bg-amber-100 transition-colors"
+            >
+              <span>📎 Cargar logo y cartoon</span>
+            </label>
+            <input type="file" id="wca-media-input" accept="image/*" multiple class="hidden" onchange="handleManualMediaUpload(event)" />
+          </div>
+        </div>
+
+        <!-- Navegación principal: La Lección y los 30 Ejercicios -->
+        <nav aria-label="Navegación principal" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+          <button
+            type="button"
+            onclick="navigateTo('lesson')"
+            id="nav-lesson"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap"
+          >
+            <span>📖 La Lección</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('practice')"
+            id="nav-practice"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap"
+          >
+            <span class="w-2 h-2 rounded-full bg-wca-gold"></span>
+            <span>🎯 Práctica (30 Ejercicios)</span>
+            <span id="header-score-badge" class="px-2 py-0.5 text-[11px] rounded-md bg-wca-sky text-wca-blue font-extrabold">0/30</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificación flotante no intrusiva (Toast) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL DE VISTAS                                        -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- VISTA 1: PANTALLA INICIAL - "LA LECCIÓN" (BASADA EN TU PDF 1.º ESO) -->
+    <!-- =================================================================== -->
+    <section id="view-lesson" class="space-y-8 animate-fade-in">
+
+      <!-- Cabecera / Hero Oficial Wisdom Corner Academy -->
+      <div class="bg-white rounded-3xl border-2 border-wca-gold/40 shadow-md p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-wca-sky via-wca-goldSoft/60 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1.5 bg-gradient-to-r from-wca-blue via-wca-hoodie to-wca-gold"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-wca-sky text-wca-blue border border-wca-blue/20 mb-4">
+              <span class="w-2 h-2 rounded-full bg-wca-gold"></span>
+              <span>Lengua Castellana 1.º ESO · Wisdom Corner Academy</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-wca-navy leading-tight mb-4">
+              Dos Grandes Equipos de Palabras
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+              En español existen <strong>9 tipos de palabras</strong>. Para estudiarlas fácil, las dividimos en dos equipos según si pueden cambiar su terminación o no: las <strong>5 Palabras Variables</strong> y las <strong>4 Palabras Invariables</strong>.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <a href="#seccion-equipos" class="px-4 py-2.5 rounded-xl bg-wca-navy text-white text-xs sm:text-sm font-bold hover:bg-wca-blue transition-colors shadow-xs">
+                1. Los 2 Equipos
+              </a>
+              <a href="#seccion-variables" class="px-4 py-2.5 rounded-xl bg-wca-sky text-wca-blue border border-wca-blue/25 text-xs sm:text-sm font-bold hover:bg-blue-100/70 transition-colors">
+                2. Las 5 Variables
+              </a>
+              <a href="#seccion-invariables" class="px-4 py-2.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200 text-xs sm:text-sm font-bold hover:bg-teal-100/70 transition-colors">
+                3. Las 4 Invariables
+              </a>
+              <a href="#seccion-trucos" class="px-4 py-2.5 rounded-xl bg-wca-goldSoft text-amber-950 border border-wca-gold/40 text-xs sm:text-sm font-bold hover:bg-amber-100/70 transition-colors">
+                4. Trucos Infalibles
+              </a>
+              <button type="button" onclick="navigateTo('practice')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-wca-blue to-wca-hoodie text-white text-xs sm:text-sm font-extrabold hover:opacity-95 transition-all shadow-sm">
+                Ir a los 30 Ejercicios &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta del Profe de Wisdom Corner Academy -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center">
+            <div class="w-full max-w-xs rounded-2xl bg-gradient-to-b from-wca-sky/80 to-white border-2 border-wca-blue/20 p-4 text-center shadow-sm relative">
+              <div id="hero-logo-badge" class="w-12 h-12 rounded-xl bg-white border border-wca-gold/60 p-0.5 shadow-sm absolute top-3 right-3 overflow-hidden">
+                <!-- Mini logo oficial -->
+              </div>
+              <div id="hero-mascot-slot" class="w-40 h-40 mx-auto mascot-float rounded-2xl overflow-hidden border-2 border-wca-gold/50 bg-white shadow-xs">
+                <!-- Cartoon original alegre -->
+              </div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wca-goldSoft border border-wca-gold/40 text-[11px] font-extrabold text-wca-navy">
+                <span>🎓 Tu Profe de 1.º ESO</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                «Repasa los dos equipos, aprende mis trucos infalibles y supera el reto de 30 ejercicios.»
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1: DOS GRANDES EQUIPOS DE PALABRAS -->
+      <div id="seccion-equipos" class="scroll-mt-24 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-wca-blue to-wca-navy text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">1</span>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Dos Grandes Equipos de Palabras</h3>
+            <p class="text-xs sm:text-sm text-slate-600">El resumen visual esencial de las 9 categorías gramaticales del español.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Tarjeta Equipo 1: VARIABLES -->
+          <div class="bg-white rounded-3xl border-2 border-wca-blue/30 p-6 sm:p-7 shadow-sm relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-wca-blue text-white text-xs font-extrabold uppercase tracking-wider">Equipo 1 · Cambian</span>
+              <span class="text-xs font-extrabold text-wca-blue">Son 5 clases</span>
+            </div>
+            <h4 class="font-display text-xl font-extrabold text-wca-navy mb-2">Palabras VARIABLES</h4>
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+              <strong>¿Qué hacen?</strong> Cambian su terminación para expresar <strong>género</strong> (masculino/femenino), <strong>número</strong> (singular/plural), <strong>persona</strong> o <strong>tiempo</strong>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-wca-sky/80 border border-wca-blue/20 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-wca-blue text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <div class="font-bold text-wca-navy">Sustantivos</div>
+                  <div class="text-[11px] text-slate-500">gato / gata / gatos</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-wca-sky/80 border border-wca-blue/20 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-wca-blue text-white text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <div class="font-bold text-wca-navy">Adjetivos</div>
+                  <div class="text-[11px] text-slate-500">alto / alta / altos</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-wca-sky/80 border border-wca-blue/20 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-wca-blue text-white text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <div class="font-bold text-wca-navy">Determinantes</div>
+                  <div class="text-[11px] text-slate-500">el / la / este / tres</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-wca-sky/80 border border-wca-blue/20 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-wca-blue text-white text-xs font-extrabold flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <div class="font-bold text-wca-navy">Pronombres</div>
+                  <div class="text-[11px] text-slate-500">yo / ella / lo / nadie</div>
+                </div>
+              </div>
+              <div class="sm:col-span-2 p-3 rounded-xl bg-wca-sky/80 border border-wca-blue/20 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-wca-blue text-white text-xs font-extrabold flex items-center justify-center shrink-0">5</span>
+                <div>
+                  <div class="font-bold text-wca-navy">Verbos</div>
+                  <div class="text-[11px] text-slate-500">canto, cantas, cantábamos, cantarán...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta Equipo 2: INVARIABLES -->
+          <div class="bg-white rounded-3xl border-2 border-teal-500/35 p-6 sm:p-7 shadow-sm relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-extrabold uppercase tracking-wider">Equipo 2 · Nunca cambian</span>
+              <span class="text-xs font-extrabold text-teal-700">Son 4 clases</span>
+            </div>
+            <h4 class="font-display text-xl font-extrabold text-wca-navy mb-2">Palabras INVARIABLES</h4>
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+              <strong>¿Qué hacen?</strong> Se escriben <strong>siempre exactamente igual</strong>. No tienen género ni número ni tiempo verbal.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-teal-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">6</span>
+                <div>
+                  <div class="font-bold text-teal-950">Adverbios</div>
+                  <div class="text-[11px] text-teal-800">aquí, hoy, bien, muy, no</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-teal-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">7</span>
+                <div>
+                  <div class="font-bold text-teal-950">Preposiciones</div>
+                  <div class="text-[11px] text-teal-800">a, con, de, en, para, sin...</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-teal-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">8</span>
+                <div>
+                  <div class="font-bold text-teal-950">Conjunciones</div>
+                  <div class="text-[11px] text-teal-800">y, o, pero, porque, aunque</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-teal-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">9</span>
+                <div>
+                  <div class="font-bold text-teal-950">Interjecciones</div>
+                  <div class="text-[11px] text-teal-800">¡Ay!, ¡Hola!, ¡Bravo!, ¡Huy!</div>
+                </div>
+              </div>
+              <div class="sm:col-span-2 p-3 rounded-xl bg-wca-goldSoft/70 border border-wca-gold/40 text-xs text-amber-950 font-medium">
+                💡 <strong>Recuerda:</strong> 5 variables + 4 invariables = <strong>9 clases de palabras</strong> en total.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2: EQUIPO 1 - LAS 5 PALABRAS VARIABLES AL DETALLE -->
+      <div id="seccion-variables" class="scroll-mt-24 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-wca-blue to-wca-navy text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">2</span>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Equipo 1: Las 5 Palabras Variables</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Aprende qué hace cada una y cómo reconocerla dentro de una oración.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 1. Sustantivo -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-wca-blue text-white text-xs font-extrabold">1. Sustantivo (o Nombre)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Sirve para nombrar <strong>personas, animales, objetos, lugares o sentimientos</strong>.
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <li>• <strong>Sueltas:</strong> <em>perro, mesa, Madrid, alegría, profesora.</em></li>
+              <li>• <strong>En frase:</strong> Mi <strong>hermana</strong> tiene un <strong>gato</strong> negro en su <strong>casa</strong>.</li>
+              <li>• <strong>Variable:</strong> <em>gato / gata / gatos / gatas.</em></li>
+            </ul>
+          </div>
+
+          <!-- 2. Adjetivo -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-wca-blue text-white text-xs font-extrabold">2. Adjetivo</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Acompaña al sustantivo y dice <strong>cómo es o cómo está</strong> (cualidades o estados).
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <li>• <strong>Sueltas:</strong> <em>alto, rápida, divertido, azul, cansados.</em></li>
+              <li>• <strong>En frase:</strong> El coche <strong>rojo</strong> es muy <strong>veloz</strong>. Las niñas están <strong>contentas</strong>.</li>
+              <li>• <strong>Variable:</strong> <em>alto / alta / altos / altas.</em></li>
+            </ul>
+          </div>
+
+          <!-- 3. Determinante -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-wca-blue text-white text-xs font-extrabold">3. Determinante</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Va <strong>DELANTE del sustantivo</strong> para presentarlo o concretarlo.
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <li>• <strong>Artículos:</strong> <em>el, la, los, las, un, una.</em></li>
+              <li>• <strong>Otros:</strong> <em><strong>este</strong> libro, <strong>mi</strong> mochila, <strong>tres</strong> lápices, <strong>muchos</strong> amigos.</em></li>
+              <li>• <strong>Truco:</strong> Siempre lleva un sustantivo detrás (<em><strong>Esta</strong> camiseta es nueva</em>).</li>
+            </ul>
+          </div>
+
+          <!-- 4. Pronombre -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-wca-blue text-white text-xs font-extrabold">4. Pronombre</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              <strong>SUSTITUYE al sustantivo</strong> para no repetirlo (va solo, sin sustantivo detrás).
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <li>• <strong>Personales:</strong> <em>yo, tú, él, ella, nosotros, vosotros, ellos, me, te, lo, nos.</em></li>
+              <li>• <strong>Otros:</strong> <em><strong>Esta</strong> es nueva. <strong>Nadie</strong> vino. Quiero <strong>tres</strong>.</em></li>
+              <li>• <strong>En frase:</strong> <strong>Ella</strong> <strong>me</strong> dio el cuaderno y <strong>yo</strong> <strong>lo</strong> guardé.</li>
+            </ul>
+          </div>
+
+          <!-- 5. Verbo -->
+          <div class="md:col-span-2 lg:col-span-2 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:border-wca-blue/40 transition-colors">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-wca-blue text-white text-xs font-extrabold">5. Verbo</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Expresa una <strong>acción, un estado o un proceso</strong>. Es el núcleo de la oración y la palabra que más cambia de forma.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div><strong>Palabras sueltas:</strong><br /><em>correr, saltamos, estudió, comerán, es.</em></div>
+              <div><strong>En frases:</strong><br />Ayer <strong>jugué</strong> al fútbol y mañana <strong>iré</strong> al cine.</div>
+              <div><strong>¿Por qué es variable?</strong><br /><em>canto, cantas, cantábamos, cantarán...</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 3: EQUIPO 2 - LAS 4 PALABRAS INVARIABLES AL DETALLE -->
+      <div id="seccion-invariables" class="scroll-mt-24 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-teal-800 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">3</span>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Equipo 2: Las 4 Palabras Invariables</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Palabras que mantienen siempre la misma forma sin admitir género ni número.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 6. Adverbio -->
+          <div class="bg-white rounded-2xl border border-teal-200/80 p-5 shadow-sm">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-600 text-white text-xs font-extrabold">6. Adverbio</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Indica <strong>lugar, tiempo, modo, cantidad, afirmación, negación o duda</strong>. Nunca cambia.
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-teal-50/50 p-3 rounded-xl border border-teal-100">
+              <li>• <strong>Lugar:</strong> <em>aquí, allí, cerca, lejos, dentro.</em></li>
+              <li>• <strong>Tiempo:</strong> <em>hoy, ayer, mañana, pronto, siempre, tarde.</em></li>
+              <li>• <strong>Modo:</strong> <em>bien, mal, despacio, rápidamente, rápido.</em></li>
+              <li>• <strong>Cantidad, afirm., neg. y duda:</strong> <em>muy, mucho, poco, sí, no, quizás.</em></li>
+              <li>• <strong>En frase:</strong> <strong>Ayer</strong> corrí <strong>muy rápido</strong> y llegué <strong>pronto</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- 7. Preposición -->
+          <div class="bg-white rounded-2xl border border-teal-200/80 p-5 shadow-sm">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-600 text-white text-xs font-extrabold">7. Preposición</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Sirve para <strong>unir palabras relacionándolas entre sí</strong>. Es una lista cerrada que conviene memorizar:
+            </p>
+            <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-teal-950 font-semibold leading-relaxed mb-2.5">
+              a, ante, bajo, cabe, con, contra, de, desde, durante, en, entre, hacia, hasta, mediante, para, por, según, sin, so, sobre, tras, versus, vía.
+            </div>
+            <p class="text-xs text-slate-700">
+              • <strong>En frase:</strong> El estuche <strong>de</strong> Ana está <strong>sobre</strong> la mesa <strong>con</strong> sus lápices.
+            </p>
+          </div>
+
+          <!-- 8. Conjunción -->
+          <div class="bg-white rounded-2xl border border-teal-200/80 p-5 shadow-sm">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-600 text-white text-xs font-extrabold">8. Conjunción</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Sirve como <strong>pegamento para unir palabras u oraciones</strong> enteras.
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-teal-50/50 p-3 rounded-xl border border-teal-100">
+              <li>• <strong>Más frecuentes:</strong> <em>y, e, ni, o, u, pero, sino, aunque, porque, si, que.</em></li>
+              <li>• <strong>En frase:</strong> Me gusta leer <strong>y</strong> dibujar, <strong>pero</strong> hoy no tengo tiempo <strong>porque</strong> estudio.</li>
+            </ul>
+          </div>
+
+          <!-- 9. Interjección -->
+          <div class="bg-white rounded-2xl border border-teal-200/80 p-5 shadow-sm">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-600 text-white text-xs font-extrabold">9. Interjección</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Expresa <strong>emociones, sorpresas o saludos</strong>. Suele ir entre signos de exclamación (<strong>¡!</strong>).
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-teal-50/50 p-3 rounded-xl border border-teal-100">
+              <li>• <strong>Ejemplos:</strong> <em>¡Ay!, ¡Hola!, ¡Bravo!, ¡Uf!, ¡Guau!, ¡Vaya!, ¡Huy!</em></li>
+              <li>• <strong>En frase:</strong> <strong>¡Huy!</strong> Casi se me cae el vaso al suelo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 4: LOS DOS TRUCOS INFALIBLES DEL PROFE -->
+      <div id="seccion-trucos" class="scroll-mt-24 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-wca-gold to-amber-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">4</span>
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">Los 2 Trucos Infalibles de Wisdom Corner</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Domina las dos parejas que más suelen confundirse en 1.º de la ESO.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-white border border-wca-gold/40 shadow-xs">
+            <div id="clues-mascot-slot" class="w-13 h-13 rounded-xl overflow-hidden border border-wca-gold/40 bg-slate-100 shrink-0"></div>
+            <span class="text-xs font-bold text-wca-navy">«¡Con estos dos trucos no fallas ni una!»</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Truco 1: Determinante vs. Pronombre -->
+          <div class="bg-white rounded-3xl border-2 border-wca-gold/50 p-6 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-wca-goldSoft text-amber-950 text-xs font-extrabold uppercase mb-3">
+              ¡OJO! Truco 1: ¿Determinante o Pronombre?
+            </span>
+            <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+              Fíjate en si lleva un sustantivo detrás o si va completamente solo:
+            </p>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-wca-sky/80 border border-wca-blue/25">
+                <div class="font-extrabold text-wca-navy">Si acompaña a un sustantivo &rarr; Determinante</div>
+                <div class="text-slate-700 mt-1">«<strong>Este</strong> <u>perro</u> ladra.» / «<strong>Esta</strong> <u>camiseta</u> es nueva.»</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-wca-goldSoft/80 border border-wca-gold/40">
+                <div class="font-extrabold text-amber-950">Si va solo sustituyendo al sustantivo &rarr; Pronombre</div>
+                <div class="text-slate-800 mt-1">«<strong>Este</strong> ladra mucho.» / «<strong>Esta</strong> es nueva.»</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Truco 2: Adjetivo vs. Adverbio -->
+          <div class="bg-white rounded-3xl border-2 border-wca-blue/35 p-6 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-wca-sky text-wca-blue text-xs font-extrabold uppercase mb-3">
+              Truco Infalible 2: ¿Adjetivo o Adverbio?
+            </span>
+            <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+              <strong>Cambia la frase a plural</strong> y observa qué ocurre con la palabra:
+            </p>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-wca-sky/80 border border-wca-blue/25">
+                <div class="font-extrabold text-wca-navy">Si la palabra CAMBIA &rarr; es Adjetivo (Variable)</div>
+                <div class="text-slate-700 mt-1">«El niño es <strong>rápido</strong>» &rarr; «Los niños son <strong>rápidos</strong>».</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-teal-50/90 border border-teal-200">
+                <div class="font-extrabold text-teal-950">Si la palabra NO cambia &rarr; es Adverbio (Invariable)</div>
+                <div class="text-slate-800 mt-1">«El niño corre <strong>rápido</strong>» &rarr; «Los niños corren <strong>rápido</strong>».</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón grande al final de la lección para comenzar los 30 ejercicios -->
+        <div class="pt-4 flex justify-center">
+          <button
+            type="button"
+            onclick="navigateTo('practice')"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-wca-navy via-wca-blue to-wca-hoodie hover:opacity-95 text-white font-display font-extrabold text-base sm:text-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-3 border-b-4 border-wca-gold"
+          >
+            <span>🚀 Comenzar el Entrenamiento de 30 Ejercicios</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 2: ACTIVIDAD INTERACTIVA (30 EJERCICIOS PARA 1.º ESO)         -->
+    <!-- =================================================================== -->
+    <section id="view-practice" class="hidden space-y-6 animate-fade-in">
+
+      <!-- Cabecera de progreso de los 30 ejercicios -->
+      <div class="bg-white rounded-2xl border-2 border-wca-blue/15 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="act-block-tag" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold uppercase tracking-wide bg-wca-sky text-wca-blue border border-wca-blue/20">
+                Bloque 1 · Entrenamiento Base
+              </span>
+              <span id="act-progress-text" class="text-xs font-bold text-slate-500">Ejercicio 1 de 30</span>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy">
+              Identifica: ¿Variable o Invariable? y ¿Qué palabra es?
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-3 self-start sm:self-center">
+            <div class="px-3.5 py-2 rounded-xl bg-wca-sky/70 border border-wca-blue/20 text-right">
+              <div class="text-[11px] font-bold uppercase text-wca-blue">Aciertos</div>
+              <div id="act-score-counter" class="text-base font-extrabold text-wca-navy">0 <span class="text-xs font-normal text-slate-400">/ 30</span></div>
+            </div>
+            <button
+              type="button"
+              onclick="showSummaryScreen()"
+              id="btn-view-summary-top"
+              class="hidden px-3.5 py-2.5 rounded-xl bg-wca-navy text-white text-xs font-bold hover:bg-wca-blue transition-colors"
+            >
+              Ver nota final
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra visual de progreso -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+          <div id="act-progress-bar" class="h-full bg-wca-blue transition-all duration-300 rounded-full" style="width: 3.33%"></div>
+        </div>
+
+        <!-- Selector rápido de los 30 ejercicios (1 al 30) -->
+        <div id="question-dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" aria-label="Selector de ejercicios">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+
+      <!-- Espacio de Trabajo del Ejercicio Actual -->
+      <div id="exercise-workspace" class="space-y-6">
+
+        <!-- Tarjeta de la Oración con el Profe de Wisdom Corner Academy -->
+        <div class="bg-white rounded-2xl border-2 border-slate-200/90 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-wca-blue">
+                  Observa la palabra destacada en la oración:
+                </span>
+                <button
+                  type="button"
+                  onclick="toggleHint()"
+                  id="btn-hint"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-wca-goldSoft hover:bg-amber-100 text-amber-950 border border-wca-gold/40 text-xs font-bold transition-colors"
+                >
+                  <span>💡 Pista del Profe</span>
+                </button>
+              </div>
+
+              <p id="exercise-sentence" class="font-academic text-xl sm:text-2xl lg:text-[26px] text-wca-navy leading-relaxed">
+                <!-- Oración insertada dinámicamente -->
+              </p>
+            </div>
+
+            <!-- Mascota dinámica con expresión según estado -->
+            <div class="shrink-0 flex md:flex-col items-center gap-2.5 bg-wca-sky/60 border border-wca-blue/15 rounded-2xl px-3.5 py-2.5 self-start md:self-center">
+              <div id="activity-mascot-slot" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-wca-gold/50 bg-white shadow-xs"></div>
+              <span id="activity-mascot-caption" class="text-[11px] font-bold text-wca-navy text-center max-w-[125px] leading-tight">
+                ¿Variable o invariable?
+              </span>
+            </div>
+          </div>
+
+          <!-- Caja de Pista con el Profe susurrando -->
+          <div id="exercise-hint-box" class="hidden mt-4 p-3.5 rounded-xl bg-wca-goldSoft border border-wca-gold/50 text-xs sm:text-sm text-amber-950 flex items-center gap-3">
+            <div id="hint-mascot-slot" class="w-14 h-14 rounded-xl overflow-hidden border border-wca-gold/50 bg-white shrink-0"></div>
+            <div id="exercise-hint-text"></div>
+          </div>
+        </div>
+
+        <!-- Panel de Selección en 2 Pasos Claros (Ideal para 1.º ESO) -->
+        <div class="bg-white rounded-2xl border-2 border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
+
+          <!-- Aviso inline si falta alguno de los 2 pasos -->
+          <div id="validation-warning" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-medium flex items-center gap-2">
+            <span>⚠️</span>
+            <span>Por favor, elige primero si es <strong>Variable o Invariable</strong> y después <strong>qué tipo de palabra es</strong> antes de comprobar.</span>
+          </div>
+
+          <!-- PASO 1: ¿Variable o Invariable? -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-wca-navy flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-wca-navy text-white text-xs flex items-center justify-center">1</span>
+                <span>¿Es una palabra Variable o Invariable?</span>
+              </label>
+              <span id="step1-status-icon" class="text-sm font-extrabold"></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" role="group" aria-label="Selecciona Variable o Invariable">
+              <button
+                type="button"
+                id="btn-type-Variable"
+                onclick="selectWordType('Variable')"
+                class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-wca-blue text-left transition-all flex items-center justify-between gap-3"
+              >
+                <div>
+                  <div class="font-display font-extrabold text-base text-wca-navy">🔄 Palabra VARIABLE</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Cambia de género, número, persona o tiempo.</div>
+                </div>
+                <span id="check-type-Variable" class="w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-extrabold shrink-0"></span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-type-Invariable"
+                onclick="selectWordType('Invariable')"
+                class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-teal-600 text-left transition-all flex items-center justify-between gap-3"
+              >
+                <div>
+                  <div class="font-display font-extrabold text-base text-wca-navy">🔒 Palabra INVARIABLE</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Nunca cambia; se escribe siempre igual.</div>
+                </div>
+                <span id="check-type-Invariable" class="w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-extrabold shrink-0"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PASO 2: ¿Qué clase de palabra es? (Las 9 categorías) -->
+          <div class="pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-wca-navy flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-wca-navy text-white text-xs flex items-center justify-center">2</span>
+                <span>¿Qué tipo de palabra es? (Elige entre las 9 clases)</span>
+              </label>
+              <span id="step2-status-icon" class="text-sm font-extrabold"></span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Grupo Variables (5) -->
+              <div id="group-box-Variable" class="p-3.5 rounded-2xl bg-wca-sky/40 border border-wca-blue/15 transition-all">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-wca-blue mb-2.5">
+                  Equipo 1 · Las 5 Variables
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="selectWordCategory('Sustantivo')" id="btn-cat-Sustantivo" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-wca-blue transition-all">Sustantivo</button>
+                  <button type="button" onclick="selectWordCategory('Adjetivo')" id="btn-cat-Adjetivo" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-wca-blue transition-all">Adjetivo</button>
+                  <button type="button" onclick="selectWordCategory('Determinante')" id="btn-cat-Determinante" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-wca-blue transition-all">Determinante</button>
+                  <button type="button" onclick="selectWordCategory('Pronombre')" id="btn-cat-Pronombre" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-wca-blue transition-all">Pronombre</button>
+                  <button type="button" onclick="selectWordCategory('Verbo')" id="btn-cat-Verbo" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-wca-blue transition-all">Verbo</button>
+                </div>
+              </div>
+
+              <!-- Grupo Invariables (4) -->
+              <div id="group-box-Invariable" class="p-3.5 rounded-2xl bg-teal-50/50 border border-teal-200/70 transition-all">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800 mb-2.5">
+                  Equipo 2 · Las 4 Invariables
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="selectWordCategory('Adverbio')" id="btn-cat-Adverbio" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-teal-600 transition-all">Adverbio</button>
+                  <button type="button" onclick="selectWordCategory('Preposición')" id="btn-cat-Preposición" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-teal-600 transition-all">Preposición</button>
+                  <button type="button" onclick="selectWordCategory('Conjunción')" id="btn-cat-Conjunción" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-teal-600 transition-all">Conjunción</button>
+                  <button type="button" onclick="selectWordCategory('Interjección')" id="btn-cat-Interjección" class="cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-teal-600 transition-all">Interjección</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones de acción del ejercicio -->
+          <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="prevExercise()"
+              id="btn-prev-exercise"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold transition-colors disabled:opacity-40 disabled:pointer-events-none"
+            >
+              &larr; Anterior
+            </button>
+
+            <div class="flex items-center gap-3 ml-auto">
+              <button
+                type="button"
+                onclick="checkAnswer()"
+                id="btn-check-answer"
+                class="px-6 py-3 rounded-xl bg-wca-blue hover:bg-wca-navy text-white font-bold text-sm shadow-sm transition-all"
+              >
+                Comprobar respuesta
+              </button>
+
+              <button
+                type="button"
+                onclick="nextExercise()"
+                id="btn-next-exercise"
+                class="hidden px-6 py-3 rounded-xl bg-wca-navy hover:bg-wca-blue text-white font-bold text-sm shadow-sm transition-all"
+              >
+                Siguiente ejercicio &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Solución Completa y Retroalimentación Didáctica -->
+        <div id="feedback-card" class="hidden rounded-2xl border-2 p-6 sm:p-8 shadow-sm animate-fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-200/80">
+            <div class="flex items-center gap-3">
+              <div id="feedback-badge-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold"></div>
+              <div>
+                <h4 id="feedback-title" class="font-display text-lg font-extrabold text-wca-navy"></h4>
+                <p id="feedback-subtitle" class="text-xs sm:text-sm text-slate-600"></p>
+              </div>
+            </div>
+            <span id="feedback-word-pill" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-sm font-extrabold text-wca-navy shadow-xs"></span>
+          </div>
+
+          <!-- Ficha resumen de la palabra -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+            <div class="p-3.5 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Equipo</div>
+              <div id="sol-type" class="text-sm font-extrabold text-wca-navy mt-0.5"></div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Categoría Gramatical</div>
+              <div id="sol-category" class="text-sm font-extrabold text-wca-blue mt-0.5"></div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/95 border border-slate-200/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Prueba Morfológica</div>
+              <div id="sol-proof" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Explicación gramatical adaptada a 1.º ESO -->
+          <div class="p-4 rounded-xl bg-white/95 border border-slate-200/80 text-sm text-slate-700 leading-relaxed">
+            <span class="font-bold text-wca-navy">Explicación del Profe: </span>
+            <span id="sol-explanation"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- PANTALLA DE RESUMEN FINAL (AL COMPLETAR LOS 30 EJERCICIOS)        -->
+      <!-- ================================================================= -->
+      <div id="practice-summary" class="hidden space-y-6 animate-fade-in">
+        <div class="bg-white rounded-3xl border-2 border-wca-gold/45 p-6 sm:p-10 shadow-md text-center relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-wca-blue via-wca-hoodie to-wca-gold"></div>
+
+          <!-- Mascota celebrando o animando según la nota -->
+          <div id="summary-mascot-slot" class="w-36 h-36 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-wca-gold/60 bg-white shadow-sm"></div>
+
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3 bg-wca-sky text-wca-blue border border-wca-blue/20">
+            Entrenamiento 1.º ESO Completado
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-wca-navy mb-2">
+            Resultados de los 30 Ejercicios
+          </h3>
+          <p id="summary-message" class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-8">
+            Has terminado los 30 ejercicios de palabras variables e invariables. ¡Mira tu nota!
+          </p>
+
+          <!-- Indicadores numéricos: Nota sobre 10, Porcentaje y Aciertos -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+            <div class="p-5 rounded-2xl bg-wca-sky/60 border border-wca-blue/20">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-wca-blue">Nota (sobre 10)</div>
+              <div id="summary-grade" class="text-3xl sm:text-4xl font-extrabold text-wca-navy mt-1">8,7 <span class="text-base font-semibold text-slate-400">/ 10</span></div>
+            </div>
+            <div class="p-5 rounded-2xl bg-wca-goldSoft/70 border border-wca-gold/30">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Porcentaje</div>
+              <div id="summary-percent" class="text-3xl sm:text-4xl font-extrabold text-wca-blue mt-1">87%</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Aciertos</div>
+              <div id="summary-hits" class="text-3xl sm:text-4xl font-extrabold text-teal-700 mt-1">26 <span class="text-base font-semibold text-slate-400">/ 30</span></div>
+            </div>
+          </div>
+
+          <!-- Botones de acción del resumen -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="resetAllExercises()"
+              class="px-5 py-3 rounded-xl border-2 border-slate-300 hover:border-wca-blue bg-white text-wca-navy font-bold text-sm transition-colors"
+            >
+              🔄 Repetir los 30 ejercicios
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('lesson')"
+              class="px-6 py-3 rounded-xl bg-wca-blue hover:bg-wca-navy text-white font-bold text-sm shadow-sm transition-colors"
+            >
+              📖 Volver a la lección
+            </button>
+          </div>
+        </div>
+
+        <!-- Listado desplegable de ejercicios fallados -->
+        <div id="failed-exercises-wrapper" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleFailedList()"
+            class="w-full px-6 py-4 flex items-center justify-between text-left bg-slate-50 hover:bg-slate-100/80 transition-colors"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">📋</span>
+              <span id="failed-list-header" class="font-bold text-wca-navy text-sm sm:text-base">
+                Revisar ejercicios fallados (0)
+              </span>
+            </div>
+            <span id="failed-chevron" class="text-slate-500 font-bold text-sm transition-transform">▼</span>
+          </button>
+
+          <div id="failed-exercises-list" class="divide-y divide-slate-200 p-6 space-y-4">
+            <!-- Rellenado dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Pie de página oficial Wisdom Corner Academy -->
+  <footer class="border-t-2 border-wca-gold/30 bg-white py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-wca-gold"></span>
+        <p><strong class="text-wca-navy">Wisdom Corner Academy</strong> · Lengua Castellana 1.º ESO: Palabras Variables e Invariables</p>
+      </div>
+      <p>9 categorías gramaticales · 30 ejercicios interactivos</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- IMÁGENES ORIGINALES INCRUSTADAS (LOGO Y CARTOON WISDOM CORNER)        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Rutas exactas de las imágenes originales de Wisdom Corner Academy.
+     */
+    const WCA_MEDIA_ASSETS = {
+      logo: {
+        sources: ['logo.jpeg', 'logo_3.jpeg', 'logo_2.jpeg'],
+        label: 'WCA Logo',
+        fit: 'object-contain bg-white',
+      },
+      welcome: {
+        sources: ['alegre.jpeg'],
+        label: 'Alegre',
+        fit: 'object-cover object-top',
+      },
+      winkPoint: {
+        sources: ['consejo 2.jpeg', 'consejo.jpeg'],
+        label: 'Consejo',
+        fit: 'object-cover object-center',
+      },
+      atencion: {
+        sources: ['atencion.jpeg', 'consejo.jpeg', 'consejo 2.jpeg'],
+        label: 'Atención',
+        fit: 'object-cover object-center',
+      },
+      whisper: {
+        sources: ['secreto.jpeg'],
+        label: 'Secreto',
+        fit: 'object-cover object-top',
+      },
+      thinking: {
+        sources: ['pensativo.jpeg'],
+        label: 'Pensativo',
+        fit: 'object-cover object-top',
+      },
+      celebrate: {
+        sources: ['conseguido.jpeg'],
+        label: 'Conseguido',
+        fit: 'object-cover object-top',
+      },
+      panic: {
+        sources: ['estresado.jpeg'],
+        label: 'Estresado',
+        fit: 'object-cover object-center',
+      },
+      sad: {
+        sources: ['triste.jpeg'],
+        label: 'Triste',
+        fit: 'object-cover object-top',
+      },
+    };
+
+    const uploadedMediaOverrides = {};
+
+    function handleWcaImgError(imgEl, assetKey) {
+      const asset = WCA_MEDIA_ASSETS[assetKey];
+      if (!asset) return;
+
+      const nextIndex = parseInt(imgEl.dataset.fallbackIndex || '0', 10) + 1;
+      if (asset.sources && nextIndex < asset.sources.length) {
+        imgEl.dataset.fallbackIndex = String(nextIndex);
+        imgEl.src = asset.sources[nextIndex];
+        return;
+      }
+
+      const linkBtn = document.getElementById('btn-link-media');
+      if (linkBtn) {
+        linkBtn.classList.remove('hidden');
+      }
+
+      imgEl.onerror = null;
+      const text = encodeURIComponent(asset.label);
+      imgEl.src = `https://placehold.co/240x240/EBF3FC/124899?text=${text}`;
+    }
+
+    function buildWcaImageTag(assetKey, altText) {
+      const asset = WCA_MEDIA_ASSETS[assetKey] || WCA_MEDIA_ASSETS.welcome;
+      const src = uploadedMediaOverrides[assetKey] || asset.sources[0];
+      return `<img src="${src}" alt="${escapeHtml(altText)}" data-asset-key="${assetKey}" data-fallback-index="0" onerror="handleWcaImgError(this, '${assetKey}')" class="w-full h-full ${asset.fit} block" />`;
+    }
+
+    function getWcaLogoSVG() {
+      return buildWcaImageTag('logo', 'Logo oficial Wisdom Corner Academy');
+    }
+
+    function getWcaMascotSVG(mood = 'welcome') {
+      const key = WCA_MEDIA_ASSETS[mood] ? mood : 'welcome';
+      return buildWcaImageTag(key, `Tutor Wisdom Corner Academy (${key})`);
+    }
+
+    function handleManualMediaUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      let matchedCount = 0;
+      files.forEach((file) => {
+        const name = file.name.toLowerCase();
+        const objectUrl = URL.createObjectURL(file);
+
+        if (name.includes('logo')) {
+          uploadedMediaOverrides.logo = objectUrl;
+          matchedCount++;
+        } else if (name.includes('alegre')) {
+          uploadedMediaOverrides.welcome = objectUrl;
+          matchedCount++;
+        } else if (name.includes('atencion') || name.includes('atención')) {
+          uploadedMediaOverrides.atencion = objectUrl;
+          matchedCount++;
+        } else if (name.includes('consejo')) {
+          uploadedMediaOverrides.winkPoint = objectUrl;
+          matchedCount++;
+        } else if (name.includes('conseguido')) {
+          uploadedMediaOverrides.celebrate = objectUrl;
+          matchedCount++;
+        } else if (name.includes('estresado')) {
+          uploadedMediaOverrides.panic = objectUrl;
+          matchedCount++;
+        } else if (name.includes('pensativo')) {
+          uploadedMediaOverrides.thinking = objectUrl;
+          matchedCount++;
+        } else if (name.includes('secreto')) {
+          uploadedMediaOverrides.whisper = objectUrl;
+          matchedCount++;
+        } else if (name.includes('triste')) {
+          uploadedMediaOverrides.sad = objectUrl;
+          matchedCount++;
+        }
+      });
+
+      if (matchedCount > 0) {
+        refreshAllWcaMediaSlots();
+        showToast(`¡${matchedCount} imagen(es) de Wisdom Corner Academy incrustadas!`);
+      }
+    }
+
+    function refreshAllWcaMediaSlots() {
+      const headerLogo = document.getElementById('header-wca-logo');
+      if (headerLogo) headerLogo.innerHTML = getWcaLogoSVG();
+
+      const heroLogo = document.getElementById('hero-logo-badge');
+      if (heroLogo) heroLogo.innerHTML = getWcaLogoSVG();
+
+      const heroMascot = document.getElementById('hero-mascot-slot');
+      if (heroMascot) heroMascot.innerHTML = getWcaMascotSVG('welcome');
+
+      const cluesMascot = document.getElementById('clues-mascot-slot');
+      if (cluesMascot) cluesMascot.innerHTML = getWcaMascotSVG('whisper');
+
+      if (appState.currentView === 'practice') {
+        renderCurrentExercise();
+      }
+    }
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- BANCO DE 30 EJERCICIOS (1.º ESO) Y CONTROLADOR DE LA ACTIVIDAD        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 30 Ejercicios progresivos para 1.º de la ESO:
+     * - Ejercicios 1 al 10: Entrenamiento Rápido de la ficha oficial WCA.
+     * - Ejercicios 11 al 20: Trucos en contexto (Determinante vs. Pronombre, Adjetivo vs. Adverbio).
+     * - Ejercicios 21 al 30: Desafío completo con las 9 categorías gramaticales.
+     */
+    const EXERCISES_30 = [
+      // --- BLOQUE 1 (1-10): Entrenamiento Rápido ---
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: 'El perro ',
+        word: 'grande',
+        after: ' ladra en el parque.',
+        type: 'Variable',
+        category: 'Adjetivo',
+        hint: 'Acompaña al sustantivo «perro» y nos dice cómo es. Si pasamos la frase a plural, cambia a «grandes».',
+        proof: 'Cambia de número: grande / grandes',
+        explanation: '«Grande» es una palabra VARIABLE (Adjetivo) porque acompaña al sustantivo «perro» expresando una cualidad y cambia en plural (los perros grandes).'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: '',
+        word: 'Nosotros',
+        after: ' iremos al cine el sábado.',
+        type: 'Variable',
+        category: 'Pronombre',
+        hint: 'Sustituye a las personas que hablan y no lleva ningún sustantivo detrás.',
+        proof: 'Cambia de género: nosotros / nosotras',
+        explanation: '«Nosotros» es una palabra VARIABLE (Pronombre personal) porque sustituye a los nombres de quienes hablan y tiene forma femenina (nosotras).'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: '',
+        word: 'Ayer',
+        after: ' llegamos tarde a casa.',
+        type: 'Invariable',
+        category: 'Adverbio',
+        hint: 'Indica cuándo ocurrió la acción (tiempo) y jamás admite plural ni femenino.',
+        proof: 'Nunca cambia: siempre se escribe «ayer»',
+        explanation: '«Ayer» es una palabra INVARIABLE (Adverbio de tiempo). No tiene género ni número: se escribe exactamente igual en cualquier oración.'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: 'La mochila ',
+        word: 'de',
+        after: ' Lucas pesa mucho.',
+        type: 'Invariable',
+        category: 'Preposición',
+        hint: 'Es una palabra corta de la lista cerrada (a, ante, bajo, cabe, con, contra, de...) que une «mochila» con «Lucas».',
+        proof: 'Nunca cambia: pertenece a la lista de preposiciones',
+        explanation: '«De» es una palabra INVARIABLE (Preposición) que relaciona dos palabras («mochila» y «Lucas»). Nunca cambia su forma.'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: 'Compré ',
+        word: 'tres',
+        after: ' cuadernos azules.',
+        type: 'Variable',
+        category: 'Determinante',
+        hint: 'Va justo delante del sustantivo «cuadernos» indicando la cantidad exacta.',
+        proof: 'Equipo 1 (Determinante numeral): acompaña al sustantivo',
+        explanation: '«Tres» funciona aquí como Determinante numeral porque va delante del sustantivo «cuadernos» concretando cuántos son (pertenece al equipo de los determinantes, palabras variables).'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: 'Quiero ir a la playa, ',
+        word: 'pero',
+        after: ' está lloviendo.',
+        type: 'Invariable',
+        category: 'Conjunción',
+        hint: 'Funciona como pegamento entre dos oraciones completas oponiendo una idea a la otra.',
+        proof: 'Nunca cambia: siempre «pero»',
+        explanation: '«Pero» es una palabra INVARIABLE (Conjunción) que une dos oraciones («Quiero ir a la playa» + «está lloviendo»).'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: 'Mi hermana ',
+        word: 'estudia',
+        after: ' inglés todos los días.',
+        type: 'Variable',
+        category: 'Verbo',
+        hint: 'Es el núcleo de la oración y expresa la acción que realiza «mi hermana».',
+        proof: 'Cambia de persona y tiempo: estudio, estudias, estudiará...',
+        explanation: '«Estudia» es una palabra VARIABLE (Verbo, del infinitivo «estudiar»). Es la clase de palabra que más formas distintas tiene.'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: '',
+        word: '¡Ay!',
+        after: ' Me he pillado el dedo con la puerta.',
+        type: 'Invariable',
+        category: 'Interjección',
+        hint: 'Va entre signos de exclamación y expresa un sentimiento repentino de dolor.',
+        proof: 'Nunca cambia: siempre «¡Ay!»',
+        explanation: '«¡Ay!» es una palabra INVARIABLE (Interjección) porque expresa dolor o sorpresa entre signos de exclamación y nunca varía.'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: 'La ',
+        word: 'amistad',
+        after: ' es muy importante.',
+        type: 'Variable',
+        category: 'Sustantivo',
+        hint: 'Nombra un sentimiento o valor y lleva delante el artículo «La».',
+        proof: 'Cambia de número: amistad / amistades',
+        explanation: '«Amistad» es una palabra VARIABLE (Sustantivo abstracto) porque nombra un sentimiento y admite plural (amistades).'
+      },
+      {
+        blockLabel: 'Bloque 1 · Entrenamiento Rápido (1-10)',
+        before: 'Ellas viven ',
+        word: 'cerca',
+        after: ' del instituto.',
+        type: 'Invariable',
+        category: 'Adverbio',
+        hint: 'Indica el lugar donde viven («cerca»). Prueba a cambiar «Ellas» por «Ella»: ¿cambia la palabra?',
+        proof: 'Nunca cambia: Ella vive cerca / Ellas viven cerca',
+        explanation: '«Cerca» es una palabra INVARIABLE (Adverbio de lugar). Aunque el sujeto sea plural («Ellas»), «cerca» no cambia.'
+      },
+
+      // --- BLOQUE 2 (11-20): Trucos en Contexto ---
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: '',
+        word: 'Esta',
+        after: ' camiseta es nueva.',
+        type: 'Variable',
+        category: 'Determinante',
+        hint: 'Aplica el Truco 1: ¿lleva un sustantivo pegado justo detrás («camiseta»)?',
+        proof: 'Cambia: este / esta / estos / estas + sustantivo',
+        explanation: '«Esta» es VARIABLE (Determinante demostrativo) porque va delante del sustantivo «camiseta» concretándolo.'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'El coche rojo es muy ',
+        word: 'veloz',
+        after: '.',
+        type: 'Variable',
+        category: 'Adjetivo',
+        hint: 'Dice una cualidad del sustantivo «coche». Si fueran varios coches, diríamos «veloces».',
+        proof: 'Cambia de número: veloz / veloces',
+        explanation: '«Veloz» es una palabra VARIABLE (Adjetivo) porque expresa cómo es el coche y cambia en plural (los coches son veloces).'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'Los niños juegan al balón en el ',
+        word: 'parque',
+        after: '.',
+        type: 'Variable',
+        category: 'Sustantivo',
+        hint: 'Nombra un lugar y va acompañado del determinante artículo «el».',
+        proof: 'Cambia de número: parque / parques',
+        explanation: '«Parque» es una palabra VARIABLE (Sustantivo común) porque nombra un lugar y puede ir en singular o plural (parques).'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'Mira esas dos mochilas: ',
+        word: 'esta',
+        after: ' es nueva.',
+        type: 'Variable',
+        category: 'Pronombre',
+        hint: 'Aplica el Truco 1: aquí NO hay ningún sustantivo detrás; sustituye a «esta mochila».',
+        proof: 'Cambia: este / esta / estos / estas (sin sustantivo)',
+        explanation: '«Esta» es VARIABLE (Pronombre demostrativo) porque va sola sustituyendo al sustantivo «mochila» para no repetirlo.'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'Ayer ',
+        word: 'jugué',
+        after: ' un partido emocionante con mi equipo.',
+        type: 'Variable',
+        category: 'Verbo',
+        hint: 'Expresa la acción realizada en pasado por el sujeto «yo».',
+        proof: 'Cambia de tiempo y persona: juego, jugaste, jugaremos...',
+        explanation: '«Jugué» es una palabra VARIABLE (Verbo, del infinitivo «jugar») conjugada en pasado y en 1.ª persona del singular.'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'El atleta corre ',
+        word: 'rápido',
+        after: ' por la pista.',
+        type: 'Invariable',
+        category: 'Adverbio',
+        hint: 'Aplica el Truco Infalible 2: pasa la frase a plural («Los atletas corren...»). ¿Cambia «rápido»?',
+        proof: 'No cambia en plural: Los atletas corren rápido',
+        explanation: '«Rápido» es INVARIABLE (Adverbio de modo) porque indica cómo corre el atleta y no cambia al pasar la frase a plural.'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'El estuche de Ana está ',
+        word: 'sobre',
+        after: ' la mesa.',
+        type: 'Invariable',
+        category: 'Preposición',
+        hint: 'Indica posición relacionando «está» con «la mesa» y está en la lista de preposiciones.',
+        proof: 'Nunca cambia: preposición invariable',
+        explanation: '«Sobre» es una palabra INVARIABLE (Preposición) que relaciona dos elementos de la oración y jamás admite género ni número.'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'Las alumnas están muy ',
+        word: 'contentas',
+        after: ' con sus notas.',
+        type: 'Variable',
+        category: 'Adjetivo',
+        hint: 'Concuerda en femenino y plural con el sustantivo «alumnas».',
+        proof: 'Cambia: contento / contenta / contentos / contentas',
+        explanation: '«Contentas» es VARIABLE (Adjetivo) porque indica cómo están las alumnas y concuerda con ellas en femenino plural.'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'En el campamento hicimos ',
+        word: 'muchos',
+        after: ' amigos nuevos.',
+        type: 'Variable',
+        category: 'Determinante',
+        hint: 'Va delante del sustantivo «amigos» indicando una cantidad imprecisa y concuerda con él.',
+        proof: 'Cambia: mucho / mucha / muchos / muchas + sustantivo',
+        explanation: '«Muchos» es VARIABLE (Determinante indefinido) porque acompaña al sustantivo «amigos» en masculino plural.'
+      },
+      {
+        blockLabel: 'Bloque 2 · Trucos en Contexto (11-20)',
+        before: 'Ella me dio el cuaderno y yo ',
+        word: 'lo',
+        after: ' guardé.',
+        type: 'Variable',
+        category: 'Pronombre',
+        hint: 'Sustituye a «el cuaderno» delante del verbo «guardé». Si fuera «la libreta», diríamos «la guardé».',
+        proof: 'Cambia según el género/número: lo / la / los / las',
+        explanation: '«Lo» es VARIABLE (Pronombre personal átono) porque sustituye al sustantivo «cuaderno» y varía según el género y el número.'
+      },
+
+      // --- BLOQUE 3 (21-30): Desafío Final 1.º ESO ---
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: 'Sentimos una gran ',
+        word: 'alegría',
+        after: ' al ver llegar a nuestros abuelos.',
+        type: 'Variable',
+        category: 'Sustantivo',
+        hint: 'Nombra una emoción o sentimiento y lleva delante «una gran».',
+        proof: 'Cambia de número: alegría / alegrías',
+        explanation: '«Alegría» es una palabra VARIABLE (Sustantivo) porque nombra un sentimiento y puede ponerse en plural (alegrías).'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: 'Mañana ',
+        word: 'iremos',
+        after: ' de excursión al museo de ciencias.',
+        type: 'Variable',
+        category: 'Verbo',
+        hint: 'Indica la acción futura que realizaremos nosotros.',
+        proof: 'Cambia de tiempo y persona: voy, vas, fuimos, irán...',
+        explanation: '«Iremos» es una palabra VARIABLE (Verbo, del infinitivo «ir») en futuro y 1.ª persona del plural.'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: 'Hoy no puedo salir ',
+        word: 'porque',
+        after: ' tengo que estudiar Lengua.',
+        type: 'Invariable',
+        category: 'Conjunción',
+        hint: 'Une dos oraciones explicando la causa o el motivo y nunca cambia.',
+        proof: 'Nunca cambia: conjunción causal invariable',
+        explanation: '«Porque» es una palabra INVARIABLE (Conjunción) que sirve de enlace causal entre las dos oraciones.'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: 'Esa maleta azul pesa ',
+        word: 'mucho',
+        after: '.',
+        type: 'Invariable',
+        category: 'Adverbio',
+        hint: 'Acompaña al verbo «pesa» indicando cantidad. Si decimos «Esas maletas pesan...», ¿cambia «mucho»?',
+        proof: 'No cambia: Esa maleta pesa mucho / Esas maletas pesan mucho',
+        explanation: '«Mucho» es INVARIABLE (Adverbio de cantidad) porque complementa al verbo «pesa» y no varía en plural.'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: 'El guepardo es un animal muy ',
+        word: 'rápido',
+        after: '.',
+        type: 'Variable',
+        category: 'Adjetivo',
+        hint: 'Aplica el Truco Infalible 2: pasa a plural («Los guepardos son unos animales muy...»).',
+        proof: 'Cambia en plural: rápido / rápidos',
+        explanation: '«Rápido» es VARIABLE (Adjetivo) porque califica al sustantivo «animal» y cambia en plural a «rápidos».'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: '',
+        word: 'Mi',
+        after: ' mochila está guardada en la taquilla.',
+        type: 'Variable',
+        category: 'Determinante',
+        hint: 'Va delante del sustantivo «mochila» indicando a quién pertenece.',
+        proof: 'Cambia de número: mi mochila / mis mochilas',
+        explanation: '«Mi» es VARIABLE (Determinante posesivo) porque acompaña al sustantivo «mochila» y cambia a «mis» en plural.'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: '',
+        word: '¡Huy!',
+        after: ' Casi se me cae el vaso al suelo.',
+        type: 'Invariable',
+        category: 'Interjección',
+        hint: 'Expresa susto o sorpresa entre signos de exclamación.',
+        proof: 'Nunca cambia: siempre «¡Huy!»',
+        explanation: '«¡Huy!» es una palabra INVARIABLE (Interjección) que expresa sorpresa o susto y nunca admite variaciones.'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: 'La ',
+        word: 'profesora',
+        after: ' explicó muy bien el tema.',
+        type: 'Variable',
+        category: 'Sustantivo',
+        hint: 'Nombra a una persona y cambia de género y número.',
+        proof: 'Cambia: profesor / profesora / profesores / profesoras',
+        explanation: '«Profesora» es VARIABLE (Sustantivo) porque nombra a una persona y varía en género y número.'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: '',
+        word: 'Nadie',
+        after: ' faltó ayer a la excursión del colegio.',
+        type: 'Variable',
+        category: 'Pronombre',
+        hint: 'Va solo delante del verbo «faltó» sustituyendo a las personas (sin sustantivo detrás).',
+        proof: 'Equipo 1 (Pronombre indefinido): sustituye al sustantivo',
+        explanation: '«Nadie» es un Pronombre indefinido (pertenece al Equipo 1 de los pronombres, palabras variables) porque va solo sustituyendo a cualquier persona.'
+      },
+      {
+        blockLabel: 'Bloque 3 · Desafío Final 1.º ESO (21-30)',
+        before: 'Mis compañeros ',
+        word: 'son',
+        after: ' muy simpáticos y trabajadores.',
+        type: 'Variable',
+        category: 'Verbo',
+        hint: 'Es una forma conjugada del verbo «ser» en 3.ª persona del plural.',
+        proof: 'Cambia de persona y tiempo: soy, eres, es, somos, serán...',
+        explanation: '«Son» es una palabra VARIABLE (Verbo, del infinitivo «ser») conjugada en presente y 3.ª persona del plural.'
+      }
+    ];
+
+    /* ===================================================================== */
+    /* ESTADO DE LA APLICACIÓN Y PERSISTENCIA SEGURA                         */
+    /* ===================================================================== */
+    const STORAGE_KEY = 'wca_1eso_variables_invariables_v1';
+
+    const ALL_CATEGORIES = [
+      'Sustantivo',
+      'Adjetivo',
+      'Determinante',
+      'Pronombre',
+      'Verbo',
+      'Adverbio',
+      'Preposición',
+      'Conjunción',
+      'Interjección',
+    ];
+
+    const appState = {
+      currentView: 'lesson',
+      currentIndex: 0,
+      draftType: '',
+      draftCategory: '',
+      answers: new Array(30).fill(null),
+      showingSummary: false,
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.answers) && parsed.answers.length === 30) {
+          appState.answers = parsed.answers;
+          appState.currentIndex =
+            typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < 30
+              ? parsed.currentIndex
+              : 0;
+          appState.showingSummary = Boolean(parsed.showingSummary);
+        }
+      } catch (e) {
+        // Ignorar errores en entornos aislados
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            currentIndex: appState.currentIndex,
+            answers: appState.answers,
+            showingSummary: appState.showingSummary,
+          })
+        );
+      } catch (e) {
+        // Ignorar errores de almacenamiento
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className =
+        'px-4 py-3 rounded-xl bg-wca-navy text-white text-xs sm:text-sm font-semibold shadow-lg border-2 border-wca-gold/60 animate-fade-in';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 260);
+      }, 2800);
+    }
+
+    function updateHeaderBadges() {
+      const hits = appState.answers.filter((a) => a && a.isCorrect).length;
+      const badge = document.getElementById('header-score-badge');
+      if (badge) badge.textContent = `${hits}/30`;
+
+      const navLesson = document.getElementById('nav-lesson');
+      const navPractice = document.getElementById('nav-practice');
+      if (appState.currentView === 'lesson') {
+        navLesson.className =
+          'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-wca-navy bg-wca-navy text-white transition-all whitespace-nowrap';
+        navPractice.className =
+          'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-wca-navy hover:bg-wca-sky transition-all whitespace-nowrap';
+      } else {
+        navLesson.className =
+          'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-wca-navy hover:bg-wca-sky transition-all whitespace-nowrap';
+        navPractice.className =
+          'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-wca-blue bg-wca-sky text-wca-navy ring-2 ring-wca-blue/20 transition-all whitespace-nowrap';
+      }
+    }
+
+    function navigateTo(view) {
+      appState.currentView = view;
+      const lessonEl = document.getElementById('view-lesson');
+      const practiceEl = document.getElementById('view-practice');
+
+      if (view === 'lesson') {
+        lessonEl.classList.remove('hidden');
+        practiceEl.classList.add('hidden');
+      } else {
+        lessonEl.classList.add('hidden');
+        practiceEl.classList.remove('hidden');
+        renderCurrentExercise();
+      }
+
+      updateHeaderBadges();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ===================================================================== */
+    /* CONTROLADORES DE INTERACCIÓN DE LOS 30 EJERCICIOS                     */
+    /* ===================================================================== */
+    function setActivityMascotMood(mood, captionText) {
+      const slot = document.getElementById('activity-mascot-slot');
+      const cap = document.getElementById('activity-mascot-caption');
+      if (slot) slot.innerHTML = getWcaMascotSVG(mood);
+      if (cap) cap.textContent = captionText;
+    }
+
+    function selectWordType(typeVal) {
+      if (appState.answers[appState.currentIndex] !== null) return;
+      appState.draftType = typeVal;
+      paintSelectionControls();
+    }
+
+    function selectWordCategory(catVal) {
+      if (appState.answers[appState.currentIndex] !== null) return;
+      appState.draftCategory = catVal;
+      paintSelectionControls();
+    }
+
+    function paintSelectionControls() {
+      const idx = appState.currentIndex;
+      const ex = EXERCISES_30[idx];
+      const existing = appState.answers[idx];
+
+      const selectedType = existing ? existing.selectedType : appState.draftType;
+      const selectedCat = existing ? existing.selectedCategory : appState.draftCategory;
+
+      // Pintar botones Paso 1 (Variable / Invariable)
+      ['Variable', 'Invariable'].forEach((t) => {
+        const btn = document.getElementById(`btn-type-${t}`);
+        const circle = document.getElementById(`check-type-${t}`);
+        if (!btn || !circle) return;
+
+        if (!existing) {
+          if (selectedType === t) {
+            const activeStyle =
+              t === 'Variable'
+                ? 'border-wca-blue bg-wca-sky/90 ring-2 ring-wca-blue/25'
+                : 'border-teal-600 bg-teal-50/90 ring-2 ring-teal-600/25';
+            btn.className = `p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-3 ${activeStyle}`;
+            circle.className =
+              t === 'Variable'
+                ? 'w-6 h-6 rounded-full bg-wca-blue text-white flex items-center justify-center text-xs font-extrabold shrink-0'
+                : 'w-6 h-6 rounded-full bg-teal-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0';
+            circle.textContent = '✓';
+          } else {
+            btn.className =
+              'p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-wca-blue/60 text-left transition-all flex items-center justify-between gap-3';
+            circle.className =
+              'w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-extrabold shrink-0';
+            circle.textContent = '';
+          }
+        } else {
+          // Estado ya corregido
+          if (t === ex.type) {
+            btn.className =
+              'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/80 text-left transition-all flex items-center justify-between gap-3';
+            circle.className =
+              'w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0';
+            circle.textContent = '✓';
+          } else if (t === selectedType && selectedType !== ex.type) {
+            btn.className =
+              'p-4 rounded-2xl border-2 border-rose-500 bg-rose-50/80 text-left transition-all flex items-center justify-between gap-3';
+            circle.className =
+              'w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0';
+            circle.textContent = '✗';
+          } else {
+            btn.className =
+              'p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/40 opacity-60 text-left transition-all flex items-center justify-between gap-3';
+            circle.className =
+              'w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-extrabold shrink-0';
+            circle.textContent = '';
+          }
+        }
+      });
+
+      // Resaltar suavemente la caja del equipo elegido en Paso 1
+      const boxVar = document.getElementById('group-box-Variable');
+      const boxInv = document.getElementById('group-box-Invariable');
+      if (boxVar && boxInv) {
+        if (!existing && selectedType === 'Variable') {
+          boxVar.className = 'p-3.5 rounded-2xl bg-wca-sky/75 border-2 border-wca-blue/40 transition-all';
+          boxInv.className = 'p-3.5 rounded-2xl bg-slate-50/60 border border-slate-200/70 opacity-75 transition-all';
+        } else if (!existing && selectedType === 'Invariable') {
+          boxVar.className = 'p-3.5 rounded-2xl bg-slate-50/60 border border-slate-200/70 opacity-75 transition-all';
+          boxInv.className = 'p-3.5 rounded-2xl bg-teal-50/85 border-2 border-teal-500/45 transition-all';
+        } else {
+          boxVar.className = 'p-3.5 rounded-2xl bg-wca-sky/40 border border-wca-blue/15 transition-all';
+          boxInv.className = 'p-3.5 rounded-2xl bg-teal-50/50 border border-teal-200/70 transition-all';
+        }
+      }
+
+      // Pintar botones Paso 2 (las 9 categorías gramaticales)
+      ALL_CATEGORIES.forEach((cat) => {
+        const btn = document.getElementById(`btn-cat-${cat}`);
+        if (!btn) return;
+
+        if (!existing) {
+          if (selectedCat === cat) {
+            btn.className =
+              'cat-btn px-3.5 py-2.5 rounded-xl border-2 border-wca-navy bg-wca-navy text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all';
+          } else {
+            btn.className =
+              'cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-wca-navy text-xs sm:text-sm font-bold hover:border-wca-blue transition-all';
+          }
+        } else {
+          if (cat === ex.category) {
+            btn.className =
+              'cat-btn px-3.5 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all';
+          } else if (cat === selectedCat && selectedCat !== ex.category) {
+            btn.className =
+              'cat-btn px-3.5 py-2.5 rounded-xl border-2 border-rose-600 bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all';
+          } else {
+            btn.className =
+              'cat-btn px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white/60 text-slate-400 text-xs sm:text-sm font-semibold transition-all';
+          }
+        }
+      });
+    }
+
+    function renderCurrentExercise() {
+      if (appState.showingSummary) {
+        renderSummaryView();
+        return;
+      }
+
+      document.getElementById('practice-summary').classList.add('hidden');
+      document.getElementById('exercise-workspace').classList.remove('hidden');
+
+      const idx = appState.currentIndex;
+      const ex = EXERCISES_30[idx];
+      const hits = appState.answers.filter((a) => a && a.isCorrect).length;
+      const answeredCount = appState.answers.filter((a) => a !== null).length;
+
+      document.getElementById('act-block-tag').textContent = ex.blockLabel;
+      document.getElementById('act-progress-text').textContent = `Ejercicio ${idx + 1} de 30`;
+      document.getElementById('act-score-counter').innerHTML = `${hits} <span class="text-xs font-normal text-slate-400">/ 30</span>`;
+
+      const progressBar = document.getElementById('act-progress-bar');
+      progressBar.style.width = `${((idx + 1) / 30) * 100}%`;
+
+      const summaryTopBtn = document.getElementById('btn-view-summary-top');
+      if (answeredCount === 30) {
+        summaryTopBtn.classList.remove('hidden');
+      } else {
+        summaryTopBtn.classList.add('hidden');
+      }
+
+      renderQuestionDots();
+
+      // Oración con palabra destacada
+      const sentenceEl = document.getElementById('exercise-sentence');
+      sentenceEl.innerHTML = `${escapeHtml(ex.before)}<mark class="px-2 py-0.5 rounded-lg font-extrabold bg-wca-sky text-wca-navy underline decoration-wca-gold decoration-3 underline-offset-4">${escapeHtml(ex.word)}</mark>${escapeHtml(ex.after)}`;
+
+      // Pista y aviso
+      const hintBox = document.getElementById('exercise-hint-box');
+      hintBox.classList.add('hidden');
+      document.getElementById('hint-mascot-slot').innerHTML = getWcaMascotSVG('whisper');
+      document.getElementById('exercise-hint-text').innerHTML = `<strong>Pista del Profe:</strong> ${escapeHtml(ex.hint)}`;
+      document.getElementById('validation-warning').classList.add('hidden');
+
+      document.getElementById('btn-prev-exercise').disabled = idx === 0;
+
+      const checkBtn = document.getElementById('btn-check-answer');
+      const nextBtn = document.getElementById('btn-next-exercise');
+      nextBtn.textContent = idx === 29 ? 'Ver nota final →' : 'Siguiente ejercicio →';
+
+      const step1Icon = document.getElementById('step1-status-icon');
+      const step2Icon = document.getElementById('step2-status-icon');
+
+      const existing = appState.answers[idx];
+      if (existing) {
+        checkBtn.classList.add('hidden');
+        nextBtn.classList.remove('hidden');
+
+        const typeOk = existing.selectedType === ex.type;
+        const catOk = existing.selectedCategory === ex.category;
+
+        step1Icon.textContent = typeOk ? '✓ Correcto' : `✗ Era ${ex.type}`;
+        step1Icon.className = typeOk ? 'text-xs font-extrabold text-emerald-600' : 'text-xs font-extrabold text-rose-600';
+
+        step2Icon.textContent = catOk ? '✓ Correcto' : `✗ Era ${ex.category}`;
+        step2Icon.className = catOk ? 'text-xs font-extrabold text-emerald-600' : 'text-xs font-extrabold text-rose-600';
+
+        renderFeedbackCard(ex, existing.isCorrect);
+
+        if (existing.isCorrect) {
+          setActivityMascotMood('celebrate', '¡Genial, acertaste!');
+        } else {
+          setActivityMascotMood('panic', '¡Casi! Mira la explicación');
+        }
+      } else {
+        appState.draftType = '';
+        appState.draftCategory = '';
+        step1Icon.textContent = '';
+        step2Icon.textContent = '';
+
+        checkBtn.classList.remove('hidden');
+        nextBtn.classList.add('hidden');
+        document.getElementById('feedback-card').classList.add('hidden');
+        setActivityMascotMood('thinking', '¿Variable o invariable?');
+      }
+
+      paintSelectionControls();
+    }
+
+    function renderQuestionDots() {
+      const container = document.getElementById('question-dots');
+      container.innerHTML = '';
+
+      for (let i = 0; i < 30; i++) {
+        const ans = appState.answers[i];
+        const isCurrent = !appState.showingSummary && appState.currentIndex === i;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = i + 1;
+        btn.title = `Ejercicio ${i + 1}`;
+        btn.onclick = () => {
+          appState.showingSummary = false;
+          appState.currentIndex = i;
+          saveState();
+          renderCurrentExercise();
+        };
+
+        let classes =
+          'w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition-all flex items-center justify-center border ';
+        if (ans === null) {
+          classes += isCurrent
+            ? 'border-wca-navy bg-wca-navy text-white shadow-xs'
+            : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-wca-sky';
+        } else if (ans.isCorrect) {
+          classes += isCurrent
+            ? 'border-emerald-700 bg-emerald-600 text-white ring-2 ring-emerald-600/30'
+            : 'border-emerald-300 bg-emerald-100 text-emerald-900 hover:bg-emerald-200/80';
+        } else {
+          classes += isCurrent
+            ? 'border-rose-700 bg-rose-600 text-white ring-2 ring-rose-600/30'
+            : 'border-rose-300 bg-rose-100 text-rose-900 hover:bg-rose-200/80';
+        }
+
+        btn.className = classes;
+        container.appendChild(btn);
+      }
+    }
+
+    function toggleHint() {
+      const hintBox = document.getElementById('exercise-hint-box');
+      hintBox.classList.toggle('hidden');
+      if (!appState.answers[appState.currentIndex]) {
+        if (!hintBox.classList.contains('hidden')) {
+          setActivityMascotMood('whisper', '¡Pista secreta abierta!');
+        } else {
+          setActivityMascotMood('thinking', '¿Variable o invariable?');
+        }
+      }
+    }
+
+    function checkAnswer() {
+      const idx = appState.currentIndex;
+      const ex = EXERCISES_30[idx];
+
+      if (!appState.draftType || !appState.draftCategory) {
+        document.getElementById('validation-warning').classList.remove('hidden');
+        setActivityMascotMood('atencion', '¡Elige las 2 opciones!');
+        return;
+      }
+
+      document.getElementById('validation-warning').classList.add('hidden');
+
+      const isCorrect =
+        appState.draftType === ex.type && appState.draftCategory === ex.category;
+
+      appState.answers[idx] = {
+        selectedType: appState.draftType,
+        selectedCategory: appState.draftCategory,
+        isCorrect,
+      };
+
+      saveState();
+      updateHeaderBadges();
+      renderCurrentExercise();
+    }
+
+    function renderFeedbackCard(ex, isCorrect) {
+      const card = document.getElementById('feedback-card');
+      const iconBox = document.getElementById('feedback-badge-icon');
+      const titleEl = document.getElementById('feedback-title');
+      const subEl = document.getElementById('feedback-subtitle');
+
+      card.classList.remove('hidden');
+
+      if (isCorrect) {
+        card.className =
+          'rounded-2xl border-2 border-emerald-300 bg-emerald-50/80 p-6 sm:p-8 shadow-sm animate-fade-in';
+        iconBox.className =
+          'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg font-extrabold shrink-0';
+        iconBox.textContent = '✓';
+        titleEl.textContent = '¡Respuesta perfecta!';
+        subEl.textContent = 'Has acertado tanto el equipo como la categoría gramatical.';
+      } else {
+        card.className =
+          'rounded-2xl border-2 border-rose-300 bg-rose-50/80 p-6 sm:p-8 shadow-sm animate-fade-in';
+        iconBox.className =
+          'w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-lg font-extrabold shrink-0';
+        iconBox.textContent = '!';
+        titleEl.textContent = 'Revisa la solución correcta';
+        subEl.textContent = 'Fíjate en la prueba morfológica para no volver a dudar.';
+      }
+
+      document.getElementById('feedback-word-pill').textContent = `Palabra: «${ex.word}»`;
+      document.getElementById('sol-type').textContent =
+        ex.type === 'Variable' ? '🔄 Palabra VARIABLE' : '🔒 Palabra INVARIABLE';
+      document.getElementById('sol-category').textContent = ex.category;
+      document.getElementById('sol-proof').textContent = ex.proof;
+      document.getElementById('sol-explanation').textContent = ex.explanation;
+    }
+
+    function prevExercise() {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex--;
+        saveState();
+        renderCurrentExercise();
+      }
+    }
+
+    function nextExercise() {
+      if (appState.currentIndex < 29) {
+        appState.currentIndex++;
+        saveState();
+        renderCurrentExercise();
+      } else {
+        const firstUnanswered = appState.answers.findIndex((a) => a === null);
+        if (firstUnanswered !== -1) {
+          appState.currentIndex = firstUnanswered;
+          saveState();
+          renderCurrentExercise();
+          showToast(`Aún te falta por responder el ejercicio ${firstUnanswered + 1}.`);
+        } else {
+          appState.showingSummary = true;
+          saveState();
+          renderSummaryView();
+        }
+      }
+    }
+
+    function showSummaryScreen() {
+      appState.showingSummary = true;
+      saveState();
+      renderSummaryView();
+    }
+
+    function renderSummaryView() {
+      document.getElementById('exercise-workspace').classList.add('hidden');
+      const summaryEl = document.getElementById('practice-summary');
+      summaryEl.classList.remove('hidden');
+
+      renderQuestionDots();
+
+      const hits = appState.answers.filter((a) => a && a.isCorrect).length;
+      const grade = ((hits / 30) * 10).toFixed(1).replace('.', ',');
+      const percent = Math.round((hits / 30) * 100);
+
+      const summaryMascot = document.getElementById('summary-mascot-slot');
+      if (summaryMascot) {
+        if (hits >= 21) {
+          summaryMascot.innerHTML = getWcaMascotSVG('celebrate');
+        } else if (hits >= 15) {
+          summaryMascot.innerHTML = getWcaMascotSVG('welcome');
+        } else {
+          summaryMascot.innerHTML = getWcaMascotSVG('sad');
+        }
+      }
+
+      document.getElementById('summary-grade').innerHTML =
+        `${grade} <span class="text-base font-semibold text-slate-400">/ 10</span>`;
+      document.getElementById('summary-percent').textContent = `${percent}%`;
+      document.getElementById('summary-hits').innerHTML =
+        `${hits} <span class="text-base font-semibold text-slate-400">/ 30</span>`;
+
+      let msg = '';
+      if (hits === 30) {
+        msg = '¡30 de 30! Matrícula de honor en Wisdom Corner Academy. Dominas las palabras variables e invariables.';
+      } else if (hits >= 24) {
+        msg = '¡Sobresaliente! Tienes clarísima la diferencia entre los dos equipos y las 9 categorías.';
+      } else if (hits >= 15) {
+        msg = '¡Buen trabajo! Has aprobado el entrenamiento de 1.º ESO. Repasa abajo los fallos para llegar al 10.';
+      } else {
+        msg = 'Buen intento. Repasa los dos trucos infalibles en la lección y vuelve a intentarlo.';
+      }
+      document.getElementById('summary-message').textContent = msg;
+
+      const failedItems = [];
+      EXERCISES_30.forEach((ex, i) => {
+        const ans = appState.answers[i];
+        if (ans && !ans.isCorrect) {
+          failedItems.push({ index: i, ex, ans });
+        }
+      });
+
+      const failedHeader = document.getElementById('failed-list-header');
+      const failedList = document.getElementById('failed-exercises-list');
+      failedHeader.textContent = `Revisar ejercicios fallados (${failedItems.length})`;
+
+      if (failedItems.length === 0) {
+        failedList.innerHTML = `
+          <div class="text-center py-4 text-sm text-emerald-800 font-semibold">
+            🎉 ¡No has cometido ningún fallo en los 30 ejercicios!
+          </div>
+        `;
+      } else {
+        failedList.innerHTML = failedItems
+          .map(({ index, ex, ans }) => {
+            return `
+              <div class="pt-4 first:pt-0 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-extrabold">Ejercicio ${index + 1}</span>
+                  <span class="text-xs font-bold text-slate-500">${escapeHtml(ex.proof)}</span>
+                </div>
+                <p class="font-academic text-base text-wca-navy">
+                  «${escapeHtml(ex.before)}<strong class="underline decoration-rose-500 decoration-2">${escapeHtml(ex.word)}</strong>${escapeHtml(ex.after)}»
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-rose-50/80 border border-rose-200 text-rose-900">
+                    <strong>Tu respuesta:</strong> ${escapeHtml(ans.selectedType)} · ${escapeHtml(ans.selectedCategory)}
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-950">
+                    <strong>Solución correcta:</strong> ${escapeHtml(ex.type)} · ${escapeHtml(ex.category)}
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  <strong>Explicación:</strong> ${escapeHtml(ex.explanation)}
+                </p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function toggleFailedList() {
+      const list = document.getElementById('failed-exercises-list');
+      const chevron = document.getElementById('failed-chevron');
+      list.classList.toggle('hidden');
+      chevron.textContent = list.classList.contains('hidden') ? '▶' : '▼';
+    }
+
+    function resetAllExercises() {
+      appState.currentIndex = 0;
+      appState.draftType = '';
+      appState.draftCategory = '';
+      appState.answers = new Array(30).fill(null);
+      appState.showingSummary = false;
+      saveState();
+      updateHeaderBadges();
+      renderCurrentExercise();
+      showToast('Ejercicios reiniciados. ¡A por el 10!');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshAllWcaMediaSlots();
+      loadState();
+      updateHeaderBadges();
+      navigateTo('lesson');
+    });
+  </script>
+</body>
+</html>
