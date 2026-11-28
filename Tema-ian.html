@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisdom Corner Academy · Misión Lengua 1.º ESO (Estudio y Juegos)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            academic: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            wca: {
+              blue: '#124899',
+              royal: '#1A5BB8',
+              hoodie: '#2B78C5',
+              sky: '#EBF3FC',
+              gold: '#C79338',
+              goldLight: '#DFAF4B',
+              goldSoft: '#FBF5E8',
+              navy: '#0D2B5B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f3f7fd;
+      background-image: radial-gradient(#d5e2f5 0.9px, transparent 0.9px);
+      background-size: 22px 22px;
+      color: #0f2342;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-academic {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes popIn {
+      0% {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.03);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    @keyframes mascotFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    .mascot-float {
+      animation: mascotFloat 3.2s ease-in-out infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-wca-blue/15 selection:text-wca-navy">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR CON MARCADOR GAMIFICADO (XP, RACHA Y SONIDO)           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-wca-gold/45 shadow-sm">
+    <div class="h-1.5 w-full bg-gradient-to-r from-wca-navy via-wca-blue to-wca-gold"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <!-- Marca Wisdom Corner Academy -->
+        <div class="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="switchMainMode('study')"
+            class="flex items-center gap-3 text-left group focus:outline-none"
+          >
+            <div id="header-wca-logo" class="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-white border-2 border-wca-gold/60 p-1 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0 overflow-hidden"></div>
+            <div>
+              <span class="block font-display text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-wca-gold">
+                Wisdom Corner Academy · 1.º ESO
+              </span>
+              <h1 class="font-display text-base sm:text-lg font-extrabold tracking-tight text-wca-navy leading-tight">
+                Misión Lengua: Estudio + Juegos
+              </h1>
+            </div>
+          </button>
+
+          <!-- Controles rápidos móviles: Sonido y Carga de imágenes -->
+          <div class="flex items-center gap-1.5 lg:hidden">
+            <button
+              type="button"
+              onclick="toggleSound()"
+              id="btn-sound-mobile"
+              title="Activar o silenciar sonidos"
+              class="p-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-wca-navy"
+            >
+              🔊
+            </button>
+            <label
+              for="wca-media-input"
+              id="btn-link-media-mobile"
+              class="hidden cursor-pointer px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-wca-goldSoft text-amber-950 border border-wca-gold/60"
+            >
+              📎 Imágenes
+            </label>
+          </div>
+        </div>
+
+        <!-- HUD de Gamificación (Puntos XP, Racha y Nivel) + Botones Estudio / Juegos -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="px-2.5 py-1.5 rounded-xl bg-wca-goldSoft border border-wca-gold/40 flex items-center gap-1.5">
+              <span class="text-sm">⭐</span>
+              <div>
+                <div class="text-[9px] font-extrabold uppercase text-amber-900 leading-none">Puntos XP</div>
+                <div id="hud-xp" class="text-xs sm:text-sm font-extrabold text-wca-navy leading-tight">0 XP</div>
+              </div>
+            </div>
+
+            <div class="px-2.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 flex items-center gap-1.5">
+              <span class="text-sm">🔥</span>
+              <div>
+                <div class="text-[9px] font-extrabold uppercase text-orange-800 leading-none">Racha</div>
+                <div id="hud-streak" class="text-xs sm:text-sm font-extrabold text-orange-950 leading-tight">0</div>
+              </div>
+            </div>
+
+            <div class="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-wca-sky border border-wca-blue/20 items-center gap-1.5">
+              <span class="text-sm">🏅</span>
+              <div>
+                <div class="text-[9px] font-extrabold uppercase text-wca-blue leading-none">Rango</div>
+                <div id="hud-rank" class="text-xs font-extrabold text-wca-navy leading-tight">Explorador</div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="toggleSound()"
+              id="btn-sound-desktop"
+              title="Activar o silenciar efectos de sonido"
+              class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-wca-sky text-sm transition-colors"
+            >
+              🔊
+            </button>
+
+            <label
+              for="wca-media-input"
+              id="btn-link-media"
+              title="Selecciona logo.jpeg y las imágenes del cartoon si estás en vista previa aislada"
+              class="hidden cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-wca-goldSoft text-amber-950 border border-wca-gold/60 hover:bg-amber-100"
+            >
+              <span>📎 Cargar imágenes</span>
+            </label>
+            <input type="file" id="wca-media-input" accept="image/*" multiple class="hidden" onchange="handleManualMediaUpload(event)" />
+          </div>
+
+          <!-- Selector principal: Modo Estudio vs. Zona de Juegos -->
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200">
+            <button
+              type="button"
+              onclick="switchMainMode('study')"
+              id="main-tab-study"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-wca-navy text-white shadow-xs"
+            >
+              🧠 1. Chuletas Visuales
+            </button>
+            <button
+              type="button"
+              onclick="switchMainMode('games')"
+              id="main-tab-games"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-wca-navy hover:bg-white"
+            >
+              🎮 2. Zona de Juegos (5)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast flotante -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL                                                  -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN 1: APARTADOS DE ESTUDIO ADAPTADOS A TDH (TEXTO GRANDE)      -->
+    <!-- =================================================================== -->
+    <section id="view-study" class="space-y-7 animate-fade-in">
+
+      <!-- Banner de bienvenida limpio y directo -->
+      <div class="bg-white rounded-3xl border-2 border-wca-gold/45 p-6 sm:p-8 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-wca-sky via-wca-goldSoft/60 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+          <div id="study-mascot-slot" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-wca-gold/60 bg-white shadow-xs mascot-float shrink-0"></div>
+          <div class="flex-1 text-center md:text-left">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-wca-sky text-wca-blue text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">
+              <span>⚡ Chuletas Visuales · Lectura Fácil 1.º ESO</span>
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-wca-navy leading-tight">
+              Ideas claras, letra grande y directa al grano
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg mt-2 leading-relaxed max-w-2xl">
+              Repasa cada ficha en 1 minuto y entrénala jugando en los <strong>5 juegos interactivos</strong>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="switchMainMode('games')"
+            class="w-full md:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-wca-blue to-wca-hoodie text-white font-display font-extrabold text-base shadow-sm hover:opacity-95 transition-all shrink-0 border-b-4 border-wca-gold"
+          >
+            🎮 ¡Ir a los 5 Juegos! &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Selector de 4 Micro-Fichas de Estudio -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button
+          type="button"
+          onclick="selectStudyCard(0)"
+          id="study-pill-0"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-wca-navy text-white border-wca-navy shadow-xs"
+        >
+          <div class="text-xs font-extrabold uppercase opacity-80">Ficha 1 de 4</div>
+          <div class="font-display font-extrabold text-base mt-0.5">🗣️ Lenguaje y Signos</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectStudyCard(1)"
+          id="study-pill-1"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-white text-wca-navy border-slate-200 hover:border-wca-blue"
+        >
+          <div class="text-xs font-extrabold uppercase text-wca-blue">Ficha 2 de 4</div>
+          <div class="font-display font-extrabold text-base mt-0.5">📡 6 Elementos y Registros</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectStudyCard(2)"
+          id="study-pill-2"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-white text-wca-navy border-slate-200 hover:border-wca-blue"
+        >
+          <div class="text-xs font-extrabold uppercase text-amber-700">Ficha 3 de 4</div>
+          <div class="font-display font-extrabold text-base mt-0.5">✂️ Lexemas y Morfemas</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectStudyCard(3)"
+          id="study-pill-3"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-white text-wca-navy border-slate-200 hover:border-wca-blue"
+        >
+          <div class="text-xs font-extrabold uppercase text-teal-700">Ficha 4 de 4</div>
+          <div class="font-display font-extrabold text-base mt-0.5">🎭 Literatura y Géneros</div>
+        </button>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- FICHA DE ESTUDIO 1: LENGUAJE Y SIGNOS (LETRA GRANDE Y LIMPIA)     -->
+      <!-- ================================================================= -->
+      <div id="study-panel-0" class="space-y-6 animate-fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Bloque 1A: Tipos de Lenguaje -->
+          <div class="bg-white rounded-3xl border-2 border-wca-blue/25 p-6 sm:p-8 shadow-sm space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-wca-blue text-white text-xs sm:text-sm font-extrabold uppercase">
+              1. Tipos de Lenguaje
+            </span>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-wca-sky/70">
+                <div class="font-display font-extrabold text-lg text-wca-navy">💬 VERBAL = Usa palabras</div>
+                <p class="text-base text-slate-700 mt-1 leading-relaxed">
+                  Habladas o escritas. Ej.: <em>hablar por teléfono, la radio, un poema.</em>
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-teal-50/80">
+                <div class="font-display font-extrabold text-lg text-teal-950">🙋‍♂️ NO VERBAL = Sin palabras</div>
+                <p class="text-base text-slate-700 mt-1 leading-relaxed">
+                  Usa gestos, sonidos o imágenes. Ej.: <em>levantar la mano, sonreír, un perro ladrando.</em>
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-wca-goldSoft/80">
+                <div class="font-display font-extrabold text-lg text-amber-950">📺 MIXTO = Palabras + gestos/imágenes</div>
+                <p class="text-base text-slate-800 mt-1 leading-relaxed">
+                  Combina los dos a la vez. Ej.: <em>presentador de TV con fotos, actor que habla y gesticula.</em>
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 text-base text-rose-950 leading-relaxed">
+              <strong>🚨 ¡Truco!</strong> Hablar por <strong>teléfono</strong> es <strong>VERBAL</strong> (no ves los gestos, solo oyes palabras).
+            </div>
+          </div>
+
+          <!-- Bloque 1B: Tipos de Signos -->
+          <div class="bg-white rounded-3xl border-2 border-teal-500/30 p-6 sm:p-8 shadow-sm space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-teal-600 text-white text-xs sm:text-sm font-extrabold uppercase">
+              2. Tipos de Signos (y su «¿Por qué?»)
+            </span>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-amber-50/80">
+                <div class="font-display font-extrabold text-lg text-amber-950">🌩️ INDICIO (Pista natural)</div>
+                <p class="text-base text-slate-700 mt-1 leading-relaxed">
+                  <strong>¿Por qué?</strong> Nadie lo hace a propósito, pero nos da una pista. Ej.: <em>trueno, humo de un coche.</em>
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-wca-sky/70">
+                <div class="font-display font-extrabold text-lg text-wca-navy">🍽️ ICONO (Se parece)</div>
+                <p class="text-base text-slate-700 mt-1 leading-relaxed">
+                  <strong>¿Por qué?</strong> Se parece físicamente a lo que representa. Ej.: <em>dibujo de plato y cubiertos.</em>
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-purple-50/80">
+                <div class="font-display font-extrabold text-lg text-purple-950">🕊️ SÍMBOLO (Acuerdo cultural)</div>
+                <p class="text-base text-slate-700 mt-1 leading-relaxed">
+                  <strong>¿Por qué?</strong> Se eligió por acuerdo y <strong>NO se parece</strong>. Ej.: <em>paloma de la paz, bandera de Suiza.</em>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200">
+          <button type="button" onclick="startSpecificGame('radar')" class="px-5 py-3 rounded-xl bg-wca-blue text-white text-sm sm:text-base font-extrabold hover:bg-wca-navy transition-colors">
+            ⚡ Jugar al Radar Express &rarr;
+          </button>
+          <button type="button" onclick="selectStudyCard(1)" class="px-5 py-3 rounded-xl bg-wca-navy text-white text-sm sm:text-base font-extrabold hover:bg-wca-blue transition-colors ml-auto">
+            Siguiente Ficha (2 de 4) &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- FICHA DE ESTUDIO 2: LOS 6 ELEMENTOS Y REGISTROS (LETRA GRANDE)    -->
+      <!-- ================================================================= -->
+      <div id="study-panel-1" class="hidden space-y-6 animate-fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Los 6 elementos -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-wca-blue/25 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3.5 py-1 rounded-full bg-wca-blue text-white text-xs sm:text-sm font-extrabold uppercase">3. Los 6 Elementos</span>
+              <span class="text-sm font-extrabold text-rose-600">Regla: E - R - M - C - C - C</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base">
+              <div class="p-4 rounded-2xl bg-wca-sky/75">
+                <strong class="text-wca-navy">1. EMISOR:</strong> Quien envía el mensaje.
+              </div>
+              <div class="p-4 rounded-2xl bg-wca-sky/75">
+                <strong class="text-wca-navy">2. RECEPTOR:</strong> Quien lo recibe.
+              </div>
+              <div class="p-4 rounded-2xl bg-wca-goldSoft/80">
+                <strong class="text-amber-950">3. MENSAJE:</strong> Lo que se dice o escribe.
+              </div>
+              <div class="p-4 rounded-2xl bg-wca-goldSoft/80">
+                <strong class="text-amber-950">4. CANAL:</strong> Por dónde viaja (aire, móvil, papel).
+              </div>
+              <div class="p-4 rounded-2xl bg-teal-50/80">
+                <strong class="text-teal-950">5. CÓDIGO:</strong> Idioma o signos (lengua española).
+              </div>
+              <div class="p-4 rounded-2xl bg-teal-50/80">
+                <strong class="text-teal-950">6. CONTEXTO:</strong> Lugar y momento (recreo, casa).
+              </div>
+            </div>
+          </div>
+
+          <!-- Registros Formal e Informal -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-wca-gold/45 p-6 sm:p-8 shadow-sm space-y-4">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-wca-gold text-white text-xs sm:text-sm font-extrabold uppercase">4. Registros de la Lengua</span>
+
+            <div class="p-4 rounded-2xl bg-wca-sky/75 space-y-1.5">
+              <div class="font-display font-extrabold text-lg text-wca-navy">👔 Registro FORMAL</div>
+              <p class="text-base text-slate-700 leading-relaxed">
+                Con desconocidos o trabajo. Usa <strong>usted</strong>, palabras cuidadas y saludos corteses (<em>Estimado señor, Atentamente</em>).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50/90 space-y-1.5">
+              <div class="font-display font-extrabold text-lg text-amber-950">👟 Registro INFORMAL</div>
+              <p class="text-base text-slate-700 leading-relaxed">
+                Con amigos o familia. Usa tuteo y palabras coloquiales (<em>«Tío», «profe», «un montón», «hasta las tantas»</em>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200">
+          <button type="button" onclick="selectStudyCard(0)" class="px-4 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50">&larr; Ficha 1</button>
+          <button type="button" onclick="startSpecificGame('detective')" class="px-5 py-3 rounded-xl bg-teal-600 text-white text-sm sm:text-base font-extrabold hover:bg-teal-700 transition-colors">
+            🕵️‍♂️ Jugar al Detective de 6 Elementos &rarr;
+          </button>
+          <button type="button" onclick="selectStudyCard(2)" class="px-5 py-3 rounded-xl bg-wca-navy text-white text-sm sm:text-base font-extrabold hover:bg-wca-blue transition-colors">
+            Siguiente Ficha (3 de 4) &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- FICHA DE ESTUDIO 3: LEXEMAS, MORFEMAS Y TIPOS DE PALABRAS         -->
+      <!-- ================================================================= -->
+      <div id="study-panel-2" class="hidden space-y-6 animate-fade-in">
+        <div class="bg-white rounded-3xl border-2 border-wca-gold/50 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3.5 py-1 rounded-full bg-wca-gold text-white text-xs sm:text-sm font-extrabold uppercase">5. Lexemas, Morfemas y Tipos de Palabras</span>
+            <span class="text-sm font-extrabold text-wca-navy">¡Aprende a cortar palabras!</span>
+          </div>
+
+          <!-- Las 3 piezas con letra grande -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-wca-sky border-2 border-wca-blue/30 space-y-1.5">
+              <div class="font-display font-extrabold text-lg text-wca-navy">🟦 LEXEMA (Raíz)</div>
+              <p class="text-base text-slate-700 leading-relaxed">
+                Parte principal con el significado básico: <strong>zapat</strong>-ero, <strong>sol</strong>, <strong>cas</strong>-as.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-1.5">
+              <div class="font-display font-extrabold text-lg text-amber-950">🟨 MORFEMA DERIVATIVO</div>
+              <p class="text-base text-slate-700 leading-relaxed">
+                Crea palabras nuevas. Va delante (<strong>prefijo: <em>pre-</em></strong>) o detrás (<strong>sufijo: <em>-ero, -mente</em></strong>).
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50 border-2 border-teal-300 space-y-1.5">
+              <div class="font-display font-extrabold text-lg text-teal-950">🟩 MORFEMA FLEXIVO</div>
+              <p class="text-base text-slate-700 leading-relaxed">
+                Solo indica <strong>género</strong> (<em>-o/-a</em>), <strong>número</strong> (<em>-s</em>) o <strong>verbo</strong> (<em>cant-ábamos</em>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Los 3 tipos de palabras -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-display font-extrabold text-lg text-wca-navy">1. SIMPLE</div>
+              <p class="text-base text-slate-700 leading-relaxed">
+                <strong>1 lexema</strong> solo o con flexivos:<br />• <strong>Sol</strong><br />• <strong>Cas - a - s</strong><br />• <strong>Cant - ábamos</strong>
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-display font-extrabold text-lg text-wca-navy">2. DERIVADA</div>
+              <p class="text-base text-slate-700 leading-relaxed">
+                <strong>1 lexema + prefijo o sufijo</strong>:<br />• <strong>Zapat - er - o</strong><br />• <strong>Pre - historia</strong><br />• <strong>Feliz - mente</strong>
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-display font-extrabold text-lg text-wca-navy">3. COMPUESTA</div>
+              <p class="text-base text-slate-700 leading-relaxed">
+                <strong>2 o más lexemas</strong> juntos:<br />• <strong>Lava + platos</strong><br />• <strong>Abre + latas</strong><br />• <strong>Para + aguas</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- Alerta roja clara -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-rose-50 border-2 border-rose-200 text-base text-rose-950 space-y-1.5 leading-relaxed">
+            <div class="font-extrabold text-lg">🚨 ¡Acuérdate de estas 3 claves!</div>
+            <p>• <strong>Cant-ábamos</strong> es <strong>SIMPLE</strong> (es un verbo conjugado: 1 lexema + morfema flexivo).</p>
+            <p>• <strong>Feliz-mente</strong> y <strong>Pre-historia</strong> son <strong>DERIVADAS</strong> (llevan sufijo o prefijo).</p>
+            <p>• <strong>Lava-platos</strong> y <strong>Abre-latas</strong> son <strong>COMPUESTAS</strong> (tienen 2 lexemas unidos).</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200">
+          <button type="button" onclick="selectStudyCard(1)" class="px-4 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50">&larr; Ficha 2</button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="startSpecificGame('lab')" class="px-4 py-3 rounded-xl bg-wca-gold text-white text-sm font-extrabold hover:bg-amber-600 transition-colors">
+              🔬 Laboratorio LEGO &rarr;
+            </button>
+            <button type="button" onclick="startSpecificGame('splitter')" class="px-4 py-3 rounded-xl bg-purple-600 text-white text-sm font-extrabold hover:bg-purple-700 transition-colors">
+              ✂️ Taller de Cortes &rarr;
+            </button>
+          </div>
+          <button type="button" onclick="selectStudyCard(3)" class="px-5 py-3 rounded-xl bg-wca-navy text-white text-sm sm:text-base font-extrabold hover:bg-wca-blue transition-colors">
+            Siguiente Ficha (4 de 4) &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- FICHA DE ESTUDIO 4: LITERATURA Y GÉNEROS (LETRA GRANDE)           -->
+      <!-- ================================================================= -->
+      <div id="study-panel-3" class="hidden space-y-6 animate-fade-in">
+        <div class="bg-white rounded-3xl border-2 border-teal-500/30 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="p-5 rounded-2xl bg-wca-sky/80 border border-wca-blue/25">
+            <span class="inline-block px-3 py-1 rounded-lg bg-wca-blue text-white text-xs sm:text-sm font-extrabold uppercase mb-2">6. ¿Qué es la Literatura?</span>
+            <p class="text-lg text-wca-navy font-semibold leading-relaxed">
+              Es el <strong>arte que usa la palabra</strong> (oral o escrita) con <strong>finalidad estética</strong>, para crear belleza y emocionar.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-extrabold text-xl text-wca-navy mb-4">7. Los 3 Géneros Literarios</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-pink-50/70 border-2 border-pink-200 space-y-2">
+                <div class="font-display font-extrabold text-lg text-pink-950">💖 Género LÍRICO</div>
+                <p class="text-base text-slate-700 leading-relaxed">
+                  Expresa <strong>sentimientos</strong>. Suele ir en <strong>verso</strong> y tener ritmo y rima (poemas).
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-amber-50/80 border-2 border-amber-200 space-y-2">
+                <div class="font-display font-extrabold text-lg text-amber-950">🎭 Género DRAMÁTICO</div>
+                <p class="text-base text-slate-700 leading-relaxed">
+                  Es <strong>teatro</strong>. Tiene <strong>diálogos</strong> de personajes y <strong>acotaciones entre paréntesis</strong>.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-wca-sky/80 border-2 border-wca-blue/25 space-y-2">
+                <div class="font-display font-extrabold text-lg text-wca-navy">📖 Género NARRATIVO</div>
+                <p class="text-base text-slate-700 leading-relaxed">
+                  Un <strong>narrador cuenta una historia</strong> en <strong>prosa</strong> (cuentos y novelas).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200">
+          <button type="button" onclick="selectStudyCard(2)" class="px-4 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50">&larr; Ficha 3</button>
+          <button type="button" onclick="switchMainMode('games')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-wca-navy via-wca-blue to-wca-hoodie text-white text-sm sm:text-base font-extrabold shadow-sm hover:opacity-95 transition-all">
+            🎮 ¡Listo! Pasar a los 5 Juegos Interactivos &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN 2: ZONA DE JUEGOS INTERACTIVOS (5 MINIJUEGOS ENTRETENIDOS)  -->
+    <!-- =================================================================== -->
+    <section id="view-games" class="hidden space-y-6 animate-fade-in">
+
+      <!-- Menú de selección de los 5 Juegos (tarjetas amplias y limpias) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <button
+          type="button"
+          onclick="selectGame('radar')"
+          id="game-card-radar"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-wca-blue ring-2 ring-wca-blue/20 shadow-xs"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-wca-sky text-wca-blue text-xs font-extrabold uppercase">Juego 1</span>
+            <span id="score-pill-radar" class="text-sm font-extrabold text-wca-blue">0/16</span>
+          </div>
+          <div class="font-display font-extrabold text-base text-wca-navy">⚡ Radar Express</div>
+          <div class="text-xs text-slate-600 mt-0.5">Lenguaje, Signos y Registros (16 retos)</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectGame('detective')"
+          id="game-card-detective"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-slate-200 hover:border-teal-500"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-extrabold uppercase">Juego 2</span>
+            <span id="score-pill-detective" class="text-sm font-extrabold text-teal-700">0/6</span>
+          </div>
+          <div class="font-display font-extrabold text-base text-wca-navy">🕵️‍♂️ Detective 6 Elementos</div>
+          <div class="text-xs text-slate-600 mt-0.5">Completa los 6 casos paso a paso</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectGame('lab')"
+          id="game-card-lab"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-slate-200 hover:border-wca-gold"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-wca-goldSoft text-amber-900 text-xs font-extrabold uppercase">Juego 3</span>
+            <span id="score-pill-lab" class="text-sm font-extrabold text-amber-800">0/16</span>
+          </div>
+          <div class="font-display font-extrabold text-base text-wca-navy">🔬 Laboratorio LEGO</div>
+          <div class="text-xs text-slate-600 mt-0.5">Simple, Compuesta o Derivada (16)</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectGame('splitter')"
+          id="game-card-splitter"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-slate-200 hover:border-purple-500"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-purple-50 text-purple-800 text-xs font-extrabold uppercase">Juego 4 · ¡Nuevo!</span>
+            <span id="score-pill-splitter" class="text-sm font-extrabold text-purple-700">0/12</span>
+          </div>
+          <div class="font-display font-extrabold text-base text-wca-navy">✂️ Taller de Cortes</div>
+          <div class="text-xs text-slate-600 mt-0.5">Separa Lexema y Morfemas (12)</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectGame('theater')"
+          id="game-card-theater"
+          class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-slate-200 hover:border-pink-400"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-pink-50 text-pink-800 text-xs font-extrabold uppercase">Juego 5</span>
+            <span id="score-pill-theater" class="text-sm font-extrabold text-pink-700">0/10</span>
+          </div>
+          <div class="font-display font-extrabold text-base text-wca-navy">🎭 Escenario Literario</div>
+          <div class="text-xs text-slate-600 mt-0.5">Lírico, Dramático y Narrativo (10)</div>
+        </button>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- JUEGO 1: RADAR EXPRESS (16 RONDAS: LENGUAJE, SIGNOS Y REGISTROS)  -->
+      <!-- ================================================================= -->
+      <div id="game-panel-radar" class="bg-white rounded-3xl border-2 border-wca-blue/25 p-5 sm:p-8 shadow-sm space-y-6 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span id="radar-badge" class="px-3 py-1 rounded-lg bg-wca-sky text-wca-blue text-xs font-extrabold uppercase">Ronda 1 de 16</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy mt-1">⚡ Radar Express: Lenguaje, Signos y Registros</h3>
+          </div>
+          <div class="flex items-center gap-2.5 bg-wca-sky/70 px-3 py-1.5 rounded-2xl border border-wca-blue/15">
+            <div id="radar-mascot" class="w-14 h-14 rounded-xl overflow-hidden border border-wca-gold/50 bg-white shrink-0"></div>
+            <span id="radar-mascot-msg" class="text-xs sm:text-sm font-bold text-wca-navy max-w-[155px]">¡Fíjate bien en cada pista!</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2">
+          <div id="radar-question-label" class="text-xs sm:text-sm font-extrabold uppercase text-wca-blue">¿Qué tipo de lenguaje se usa aquí?</div>
+          <p id="radar-prompt" class="font-academic text-lg sm:text-xl text-wca-navy leading-relaxed"></p>
+        </div>
+
+        <div id="radar-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <!-- Botones generados por JS -->
+        </div>
+
+        <div id="radar-feedback" class="hidden p-5 rounded-2xl border-2 text-base space-y-2 animate-pop">
+          <div id="radar-feedback-title" class="font-extrabold text-lg"></div>
+          <p id="radar-feedback-why" class="text-sm sm:text-base leading-relaxed"></p>
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="nextRadarRound()" id="btn-radar-next" class="px-6 py-3 rounded-xl bg-wca-navy text-white font-bold text-sm sm:text-base hover:bg-wca-blue transition-colors">
+              Siguiente ronda &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- JUEGO 2: DETECTIVE DE LOS 6 ELEMENTOS (6 CASOS COMPLETOS)         -->
+      <!-- ================================================================= -->
+      <div id="game-panel-detective" class="hidden bg-white rounded-3xl border-2 border-teal-500/30 p-5 sm:p-8 shadow-sm space-y-6 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span id="det-badge" class="px-3 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-extrabold uppercase">Caso 1 de 6 · Los 6 Elementos</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy mt-1">🕵️‍♂️ Detective de los 6 Elementos (E-R-M-C-C-C)</h3>
+          </div>
+          <div class="flex items-center gap-2.5 bg-teal-50/70 px-3 py-1.5 rounded-2xl border border-teal-200">
+            <div id="det-mascot" class="w-14 h-14 rounded-xl overflow-hidden border border-wca-gold/50 bg-white shrink-0"></div>
+            <span id="det-mascot-msg" class="text-xs sm:text-sm font-bold text-teal-950 max-w-[155px]">¡Rellena las 6 fichas del caso!</span>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-teal-50/55 border-2 border-teal-200">
+          <div class="text-xs font-extrabold uppercase text-teal-800 mb-1">Situación comunicativa:</div>
+          <p id="det-situation" class="font-academic text-lg sm:text-xl text-wca-navy leading-relaxed"></p>
+        </div>
+
+        <div id="det-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 6 tarjetas de elementos generadas por JS -->
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="checkDetectiveCase()"
+            id="btn-det-check"
+            class="px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base shadow-xs transition-colors"
+          >
+            ✅ Comprobar los 6 elementos
+          </button>
+
+          <button
+            type="button"
+            onclick="nextDetectiveCase()"
+            id="btn-det-next"
+            class="hidden px-6 py-3.5 rounded-xl bg-wca-navy hover:bg-wca-blue text-white font-extrabold text-sm sm:text-base shadow-xs transition-colors ml-auto"
+          >
+            Siguiente caso &rarr;
+          </button>
+        </div>
+
+        <div id="det-feedback" class="hidden p-5 rounded-2xl border-2 text-base space-y-1.5 animate-pop">
+          <div id="det-feedback-title" class="font-extrabold text-lg"></div>
+          <p id="det-feedback-desc" class="text-sm sm:text-base leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- JUEGO 3: LABORATORIO LEGO DE PALABRAS (16 PALABRAS)               -->
+      <!-- ================================================================= -->
+      <div id="game-panel-lab" class="hidden bg-white rounded-3xl border-2 border-wca-gold/45 p-5 sm:p-8 shadow-sm space-y-6 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span id="lab-badge" class="px-3 py-1 rounded-lg bg-wca-goldSoft text-amber-900 text-xs font-extrabold uppercase">Palabra 1 de 16 · Estructura</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy mt-1">🔬 Laboratorio LEGO: Simple, Compuesta o Derivada</h3>
+          </div>
+          <div class="flex items-center gap-2.5 bg-wca-goldSoft/75 px-3 py-1.5 rounded-2xl border border-wca-gold/40">
+            <div id="lab-mascot" class="w-14 h-14 rounded-xl overflow-hidden border border-wca-gold/50 bg-white shrink-0"></div>
+            <span id="lab-mascot-msg" class="text-xs sm:text-sm font-bold text-amber-950 max-w-[155px]">¡Usa los Rayos X si dudas!</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-gradient-to-b from-wca-sky/50 to-white border-2 border-wca-blue/20 text-center space-y-4">
+          <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-wca-blue">Analiza esta palabra:</div>
+          <div id="lab-word-title" class="font-display text-3xl sm:text-5xl font-extrabold text-wca-navy tracking-wide"></div>
+
+          <div>
+            <button
+              type="button"
+              onclick="toggleLabXray()"
+              id="btn-lab-xray"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wca-goldSoft hover:bg-amber-100 border border-wca-gold/50 text-xs sm:text-sm font-extrabold text-amber-950 transition-colors"
+            >
+              <span>🩻 Activar Rayos X (Ver lexemas y afijos)</span>
+            </button>
+          </div>
+
+          <!-- Piezas LEGO reveladas por Rayos X o al responder -->
+          <div id="lab-pieces-box" class="hidden flex-wrap items-center justify-center gap-2.5 pt-2">
+            <!-- Piezas generadas por JS -->
+          </div>
+        </div>
+
+        <div id="lab-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <!-- Botones Simple / Compuesta / Derivada -->
+        </div>
+
+        <div id="lab-feedback" class="hidden p-5 rounded-2xl border-2 text-base space-y-2 animate-pop">
+          <div id="lab-feedback-title" class="font-extrabold text-lg"></div>
+          <p id="lab-feedback-desc" class="text-sm sm:text-base leading-relaxed"></p>
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="nextLabWord()" id="btn-lab-next" class="px-6 py-3 rounded-xl bg-wca-navy text-white font-bold text-sm sm:text-base hover:bg-wca-blue transition-colors">
+              Siguiente palabra &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- JUEGO 4 (NUEVO): TALLER DE CORTES - SEPARA LEXEMA Y MORFEMAS      -->
+      <!-- ================================================================= -->
+      <div id="game-panel-splitter" class="hidden bg-white rounded-3xl border-2 border-purple-300 p-5 sm:p-8 shadow-sm space-y-6 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span id="splitter-badge" class="px-3 py-1 rounded-lg bg-purple-50 text-purple-800 text-xs font-extrabold uppercase">Palabra 1 de 12 · Separación Morfológica</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy mt-1">✂️ Taller de Cortes: Separa Lexema y Morfemas</h3>
+          </div>
+          <div class="flex items-center gap-2.5 bg-purple-50/70 px-3 py-1.5 rounded-2xl border border-purple-200">
+            <div id="splitter-mascot" class="w-14 h-14 rounded-xl overflow-hidden border border-wca-gold/50 bg-white shrink-0"></div>
+            <span id="splitter-mascot-msg" class="text-xs sm:text-sm font-bold text-purple-950 max-w-[155px]">¡Corta y etiqueta cada pieza!</span>
+          </div>
+        </div>
+
+        <!-- Palabra protagonista en gigante -->
+        <div class="p-6 rounded-2xl bg-gradient-to-b from-purple-50/60 to-white border-2 border-purple-200 text-center space-y-2">
+          <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-purple-800">
+            Palabra a separar en lexemas y morfemas:
+          </div>
+          <div id="splitter-word-title" class="font-display text-3xl sm:text-5xl font-extrabold text-wca-navy tracking-wide"></div>
+          <div id="splitter-word-type-badge" class="inline-block px-3 py-1 rounded-full bg-white border border-purple-200 text-xs sm:text-sm font-bold text-slate-600"></div>
+        </div>
+
+        <!-- PASO 1: Elegir el corte correcto -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm sm:text-base font-extrabold text-wca-navy flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-purple-600 text-white text-sm flex items-center justify-center">1</span>
+              <span>¿Por dónde se corta correctamente esta palabra?</span>
+            </span>
+            <span id="splitter-step1-status" class="text-sm font-extrabold"></span>
+          </div>
+
+          <div id="splitter-cut-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Botones de corte generados por JS -->
+          </div>
+        </div>
+
+        <!-- PASO 2: Etiquetar cada pieza (Lexema / Morfema derivativo / Morfema flexivo) -->
+        <div id="splitter-step2-box" class="hidden space-y-4 pt-4 border-t border-slate-100 animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm sm:text-base font-extrabold text-wca-navy flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-purple-600 text-white text-sm flex items-center justify-center">2</span>
+              <span>Ahora ponle etiqueta a cada pieza separada:</span>
+            </span>
+          </div>
+
+          <div id="splitter-pieces-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Tarjetas de piezas generadas por JS -->
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="checkSplitterPieces()"
+              id="btn-splitter-check"
+              class="px-6 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm sm:text-base shadow-xs transition-colors"
+            >
+              ✅ Comprobar lexemas y morfemas
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback final de la palabra -->
+        <div id="splitter-feedback" class="hidden p-5 rounded-2xl border-2 text-base space-y-2 animate-pop">
+          <div id="splitter-feedback-title" class="font-extrabold text-lg"></div>
+          <p id="splitter-feedback-desc" class="text-sm sm:text-base leading-relaxed"></p>
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="nextSplitterWord()" id="btn-splitter-next" class="px-6 py-3 rounded-xl bg-wca-navy text-white font-bold text-sm sm:text-base hover:bg-wca-blue transition-colors">
+              Siguiente palabra &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- JUEGO 5: EL ESCENARIO LITERARIO (10 RETOS DE LITERATURA Y GÉNEROS)-->
+      <!-- ================================================================= -->
+      <div id="game-panel-theater" class="hidden bg-white rounded-3xl border-2 border-pink-300/70 p-5 sm:p-8 shadow-sm space-y-6 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span id="theater-badge" class="px-3 py-1 rounded-lg bg-pink-50 text-pink-800 text-xs font-extrabold uppercase">Reto 1 de 10 · Literatura</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-wca-navy mt-1">🎭 El Escenario Literario: ¿Qué género es y por qué?</h3>
+          </div>
+          <div class="flex items-center gap-2.5 bg-pink-50/70 px-3 py-1.5 rounded-2xl border border-pink-200">
+            <div id="theater-mascot" class="w-14 h-14 rounded-xl overflow-hidden border border-wca-gold/50 bg-white shrink-0"></div>
+            <span id="theater-mascot-msg" class="text-xs sm:text-sm font-bold text-pink-950 max-w-[155px]">¡Lee con ojos de escritor!</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2">
+          <div id="theater-question-label" class="text-xs sm:text-sm font-extrabold uppercase text-pink-700">Lee este fragmento:</div>
+          <blockquote id="theater-text" class="font-academic text-base sm:text-lg text-wca-navy whitespace-pre-line leading-relaxed bg-white p-4 rounded-xl border border-slate-200"></blockquote>
+        </div>
+
+        <div id="theater-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <!-- Generado por JS -->
+        </div>
+
+        <div id="theater-feedback" class="hidden p-5 rounded-2xl border-2 text-base space-y-2 animate-pop">
+          <div id="theater-feedback-title" class="font-extrabold text-lg"></div>
+          <p id="theater-feedback-desc" class="text-sm sm:text-base leading-relaxed"></p>
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="nextTheaterRound()" id="btn-theater-next" class="px-6 py-3 rounded-xl bg-wca-navy text-white font-bold text-sm sm:text-base hover:bg-wca-blue transition-colors">
+              Siguiente reto &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t-2 border-wca-gold/30 bg-white py-4 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-wca-gold"></span>
+        <p><strong class="text-wca-navy">Wisdom Corner Academy</strong> · Entrenamiento Interactivo 1.º ESO (Lengua Castellana y Literatura)</p>
+      </div>
+      <p>Recuerda el consejo del profe: <em>«¡Remíralo siempre antes de entregar!»</em></p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- IMÁGENES ORIGINALES DE WISDOM CORNER ACADEMY + EFECTOS DE SONIDO      -->
+  <!-- ===================================================================== -->
+  <script>
+    const WCA_MEDIA_ASSETS = {
+      logo: { sources: ['logo.jpeg', 'logo_3.jpeg', 'logo_2.jpeg'], label: 'WCA Logo', fit: 'object-contain bg-white' },
+      welcome: { sources: ['alegre.jpeg'], label: 'Alegre', fit: 'object-cover object-top' },
+      winkPoint: { sources: ['consejo 2.jpeg', 'consejo.jpeg'], label: 'Consejo', fit: 'object-cover object-center' },
+      atencion: { sources: ['atencion.jpeg', 'consejo.jpeg'], label: 'Atención', fit: 'object-cover object-center' },
+      whisper: { sources: ['secreto.jpeg'], label: 'Secreto', fit: 'object-cover object-top' },
+      thinking: { sources: ['pensativo.jpeg'], label: 'Pensativo', fit: 'object-cover object-top' },
+      celebrate: { sources: ['conseguido.jpeg'], label: 'Conseguido', fit: 'object-cover object-top' },
+      panic: { sources: ['estresado.jpeg'], label: 'Estresado', fit: 'object-cover object-center' },
+      sad: { sources: ['triste.jpeg'], label: 'Triste', fit: 'object-cover object-top' },
+    };
+
+    const uploadedMediaOverrides = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className =
+        'px-4 py-3 rounded-xl bg-wca-navy text-white text-xs sm:text-sm font-semibold shadow-lg border-2 border-wca-gold/60 animate-fade-in';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 260);
+      }, 2800);
+    }
+
+    function handleWcaImgError(imgEl, assetKey) {
+      const asset = WCA_MEDIA_ASSETS[assetKey];
+      if (!asset) return;
+      const nextIndex = parseInt(imgEl.dataset.fallbackIndex || '0', 10) + 1;
+      if (asset.sources && nextIndex < asset.sources.length) {
+        imgEl.dataset.fallbackIndex = String(nextIndex);
+        imgEl.src = asset.sources[nextIndex];
+        return;
+      }
+      const btnD = document.getElementById('btn-link-media');
+      const btnM = document.getElementById('btn-link-media-mobile');
+      if (btnD) btnD.classList.remove('hidden');
+      if (btnM) btnM.classList.remove('hidden');
+
+      imgEl.onerror = null;
+      imgEl.src = `https://placehold.co/240x240/EBF3FC/124899?text=${encodeURIComponent(asset.label)}`;
+    }
+
+    function getWcaImage(assetKey, altText) {
+      const asset = WCA_MEDIA_ASSETS[assetKey] || WCA_MEDIA_ASSETS.welcome;
+      const src = uploadedMediaOverrides[assetKey] || asset.sources[0];
+      return `<img src="${src}" alt="${escapeHtml(altText)}" data-asset-key="${assetKey}" data-fallback-index="0" onerror="handleWcaImgError(this, '${assetKey}')" class="w-full h-full ${asset.fit} block" />`;
+    }
+
+    function handleManualMediaUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      let count = 0;
+      files.forEach((file) => {
+        const name = file.name.toLowerCase();
+        const url = URL.createObjectURL(file);
+        if (name.includes('logo')) { uploadedMediaOverrides.logo = url; count++; }
+        else if (name.includes('alegre')) { uploadedMediaOverrides.welcome = url; count++; }
+        else if (name.includes('atencion') || name.includes('atención')) { uploadedMediaOverrides.atencion = url; count++; }
+        else if (name.includes('consejo')) { uploadedMediaOverrides.winkPoint = url; count++; }
+        else if (name.includes('conseguido')) { uploadedMediaOverrides.celebrate = url; count++; }
+        else if (name.includes('estresado')) { uploadedMediaOverrides.panic = url; count++; }
+        else if (name.includes('pensativo')) { uploadedMediaOverrides.thinking = url; count++; }
+        else if (name.includes('secreto')) { uploadedMediaOverrides.whisper = url; count++; }
+        else if (name.includes('triste')) { uploadedMediaOverrides.sad = url; count++; }
+      });
+      if (count > 0) {
+        refreshAllMascots();
+        showToast(`¡${count} imagen(es) de Wisdom Corner Academy cargadas!`);
+      }
+    }
+
+    function refreshAllMascots() {
+      const logoSlot = document.getElementById('header-wca-logo');
+      if (logoSlot) logoSlot.innerHTML = getWcaImage('logo', 'Logo Wisdom Corner Academy');
+      const studyMascot = document.getElementById('study-mascot-slot');
+      if (studyMascot) studyMascot.innerHTML = getWcaImage('welcome', 'Profe Wisdom Corner');
+      renderRadarRound();
+      renderDetectiveCase();
+      renderLabWord();
+      renderSplitterWord();
+      renderTheaterRound();
+    }
+
+    /* Efectos de sonido suaves sin URLs externas (Web Audio API) */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const label = soundEnabled ? '🔊' : '🔇';
+      const btnD = document.getElementById('btn-sound-desktop');
+      const btnM = document.getElementById('btn-sound-mobile');
+      if (btnD) btnD.textContent = label;
+      if (btnM) btnM.textContent = label;
+      showToast(soundEnabled ? 'Efectos de sonido activados' : 'Sonido silenciado');
+    }
+
+    function playFx(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'win') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(185, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {
+        // Ignorar si el navegador bloquea audio sin interacción
+      }
+    }
+
+    /* ===================================================================== */
+    /* BANCOS DE DATOS DE LOS 5 JUEGOS (CONTENIDO REAL DEL EXAMEN + EXTRA)   */
+    /* ===================================================================== */
+
+    /* 1. JUEGO RADAR EXPRESS (16 rondas: Lenguaje, Signos y Registros) */
+    const RADAR_DATA = [
+      {
+        tag: 'Ronda 1 de 16 · Tipos de Lenguaje',
+        questionLabel: '¿Qué tipo de lenguaje se usa en esta situación?',
+        prompt: 'Una amiga te dice por teléfono: «Te echo de menos».',
+        options: ['Verbal', 'No verbal', 'Mixto'],
+        answer: 'Verbal',
+        why: '¡Ojo con la trampa del examen! Por teléfono solo usas palabras habladas (no ves sus gestos), así que es lenguaje VERBAL.'
+      },
+      {
+        tag: 'Ronda 2 de 16 · Tipos de Signos',
+        questionLabel: '¿Qué tipo de signo es?',
+        prompt: 'El sonido de un trueno en el cielo.',
+        options: ['Indicio', 'Icono', 'Símbolo'],
+        answer: 'Indicio',
+        why: '¿Por qué? Es un INDICIO porque nadie lo produce a propósito con intención de comunicar, pero nos da una pista natural de que hay tormenta.'
+      },
+      {
+        tag: 'Ronda 3 de 16 · Tipos de Lenguaje',
+        questionLabel: '¿Qué tipo de lenguaje se usa en esta situación?',
+        prompt: 'Un presentador de televisión habla mientras muestra imágenes en pantalla.',
+        options: ['Verbal', 'No verbal', 'Mixto'],
+        answer: 'Mixto',
+        why: 'Combina palabras habladas (lenguaje verbal) e imágenes visuales (lenguaje no verbal) al mismo tiempo: es MIXTO.'
+      },
+      {
+        tag: 'Ronda 4 de 16 · Tipos de Signos',
+        questionLabel: '¿Qué tipo de signo es?',
+        prompt: 'El dibujo de un plato y cubiertos en una señal de carretera.',
+        options: ['Indicio', 'Icono', 'Símbolo'],
+        answer: 'Icono',
+        why: '¿Por qué? Es un ICONO porque el dibujo se parece físicamente a lo que representa (un restaurante o zona de comida).'
+      },
+      {
+        tag: 'Ronda 5 de 16 · Registros de la Lengua',
+        questionLabel: '¿Qué registro de la lengua utiliza este texto?',
+        prompt: '«Estimado señor director: Me dirijo a usted para solicitar una entrevista de trabajo en su empresa. Atentamente, Marta Pérez.»',
+        options: ['Registro Formal', 'Registro Informal', 'Mixto'],
+        answer: 'Registro Formal',
+        why: '¿Por qué? Porque es una carta dirigida a una empresa con tratamiento de respeto («usted», «Estimado señor», «Atentamente») y vocabulario cuidado.'
+      },
+      {
+        tag: 'Ronda 6 de 16 · Tipos de Signos',
+        questionLabel: '¿Qué tipo de signo es?',
+        prompt: 'Una paloma blanca usada en un cartel de la paz.',
+        options: ['Indicio', 'Icono', 'Símbolo'],
+        answer: 'Símbolo',
+        why: '¿Por qué? Es un SÍMBOLO porque la paloma no se parece físicamente a «la paz»; se ha elegido por acuerdo cultural.'
+      },
+      {
+        tag: 'Ronda 7 de 16 · Tipos de Lenguaje',
+        questionLabel: '¿Qué tipo de lenguaje se usa en esta situación?',
+        prompt: 'Un perro ladra cuando alguien entra en casa.',
+        options: ['Verbal', 'No verbal', 'Mixto'],
+        answer: 'No verbal',
+        why: 'No utiliza palabras (ni orales ni escritas), sino un sonido animal: es lenguaje NO VERBAL.'
+      },
+      {
+        tag: 'Ronda 8 de 16 · Tipos de Signos',
+        questionLabel: '¿Qué tipo de signo es?',
+        prompt: 'El humo negro que sale del motor de un coche averiado.',
+        options: ['Indicio', 'Icono', 'Símbolo'],
+        answer: 'Indicio',
+        why: '¿Por qué? Es un INDICIO porque no hay intención de comunicar, pero el humo nos indica que el motor está averiado.'
+      },
+      {
+        tag: 'Ronda 9 de 16 · Registros de la Lengua',
+        questionLabel: '¿Qué registro de la lengua utiliza este texto?',
+        prompt: '«Tío, ayer el profe se pasó un montón con los deberes, ¡no paraba de mandar cosas! Al final me quedé estudiando hasta las tantas.»',
+        options: ['Registro Formal', 'Registro Informal', 'Icono'],
+        answer: 'Registro Informal',
+        why: '¿Por qué? Habla con confianza entre amigos usando expresiones coloquiales («Tío», «profe», «un montón», «hasta las tantas»).'
+      },
+      {
+        tag: 'Ronda 10 de 16 · Tipos de Signos',
+        questionLabel: '¿Qué tipo de signo es?',
+        prompt: 'La bandera de Suiza.',
+        options: ['Indicio', 'Icono', 'Símbolo'],
+        answer: 'Símbolo',
+        why: '¿Por qué? Es un SÍMBOLO porque se ha elegido por convención para representar un país y no se parece físicamente a él.'
+      },
+      {
+        tag: 'Ronda 11 de 16 · Tipos de Lenguaje',
+        questionLabel: '¿Qué tipo de lenguaje se usa en esta situación?',
+        prompt: 'Un futbolista levanta el pulgar para felicitar a su compañero.',
+        options: ['Verbal', 'No verbal', 'Mixto'],
+        answer: 'No verbal',
+        why: 'Se comunica únicamente mediante un gesto corporal sin usar palabras: es lenguaje NO VERBAL.'
+      },
+      {
+        tag: 'Ronda 12 de 16 · Registros de la Lengua',
+        questionLabel: '¿Qué registro de la lengua utiliza este mensaje?',
+        prompt: '«Buenos días, señora doctora. ¿Podría indicarme a qué hora debo tomar la medicación? Muchas gracias por su atención.»',
+        options: ['Registro Formal', 'Registro Informal', 'Indicio'],
+        answer: 'Registro Formal',
+        why: '¿Por qué? Emplea el tratamiento de respeto («señora doctora», «su atención») y una sintaxis cuidada propia de una consulta médica.'
+      },
+      {
+        tag: 'Ronda 13 de 16 · Tipos de Lenguaje (Examen)',
+        questionLabel: '¿Qué tipo de lenguaje se usa aquí?',
+        prompt: 'En la radio, una periodista narra las noticias.',
+        options: ['Verbal', 'No verbal', 'Mixto'],
+        answer: 'Verbal',
+        why: 'En la radio solo se transmite la voz con palabras habladas (no hay imágenes ni gestos), por eso es lenguaje VERBAL.'
+      },
+      {
+        tag: 'Ronda 14 de 16 · Tipos de Lenguaje (Examen)',
+        questionLabel: '¿Qué tipo de lenguaje se usa aquí?',
+        prompt: 'Un alumno levanta la mano en clase para pedir la palabra.',
+        options: ['Verbal', 'No verbal', 'Mixto'],
+        answer: 'No verbal',
+        why: 'Comunica su deseo de hablar mediante un gesto corporal sin pronunciar palabras: es lenguaje NO VERBAL.'
+      },
+      {
+        tag: 'Ronda 15 de 16 · Tipos de Lenguaje (Examen)',
+        questionLabel: '¿Qué tipo de lenguaje se usa aquí?',
+        prompt: 'Un actor habla en el escenario y a la vez hace gestos con las manos.',
+        options: ['Verbal', 'No verbal', 'Mixto'],
+        answer: 'Mixto',
+        why: 'Combina simultáneamente la palabra hablada (verbal) y los gestos expresivos (no verbal): es lenguaje MIXTO.'
+      },
+      {
+        tag: 'Ronda 16 de 16 · Registros de la Lengua',
+        questionLabel: '¿Qué registro de la lengua utiliza este mensaje?',
+        prompt: '«¡Ey, colega! ¿Te vienes esta tarde a mi casa a echar unas partidas y merendar?»',
+        options: ['Registro Formal', 'Registro Informal', 'Símbolo'],
+        answer: 'Registro Informal',
+        why: '¿Por qué? Usa trato cercano («colega», «echar unas partidas») propio de una conversación espontánea entre amigos.'
+      }
+    ];
+
+    /* 2. JUEGO DETECTIVE DE LOS 6 ELEMENTOS (Los 4 del examen + 2 casos extra) */
+    const DETECTIVE_CASES = [
+      {
+        situation: 'Un amigo te envía un mensaje por WhatsApp para invitarte a su cumpleaños.',
+        fields: [
+          { key: 'emisor', label: '1. Emisor', correct: 'Tu amigo', options: ['Tu amigo', 'Tú', 'El teléfono móvil'] },
+          { key: 'receptor', label: '2. Receptor', correct: 'Tú', options: ['Tú', 'Tu amigo', 'WhatsApp'] },
+          { key: 'mensaje', label: '3. Mensaje', correct: 'La invitación a su cumpleaños', options: ['La invitación a su cumpleaños', 'El teléfono móvil', 'Lengua española'] },
+          { key: 'canal', label: '4. Canal', correct: 'El teléfono móvil / WhatsApp', options: ['El teléfono móvil / WhatsApp', 'El aire', 'Una carta de papel'] },
+          { key: 'codigo', label: '5. Código', correct: 'Lengua española escrita', options: ['Lengua española escrita', 'Gestos con las manos', 'Código morse'] },
+          { key: 'contexto', label: '6. Contexto', correct: 'Antes de su cumpleaños (ámbito cotidiano)', options: ['Antes de su cumpleaños (ámbito cotidiano)', 'Un juicio en un tribunal', 'Un concierto en directo'] },
+        ]
+      },
+      {
+        situation: 'Un cantante interpreta una canción en un concierto.',
+        fields: [
+          { key: 'emisor', label: '1. Emisor', correct: 'El cantante', options: ['El cantante', 'El público', 'El micrófono'] },
+          { key: 'receptor', label: '2. Receptor', correct: 'El público del concierto', options: ['El público del concierto', 'El cantante', 'El escenario'] },
+          { key: 'mensaje', label: '3. Mensaje', correct: 'La letra y música de la canción', options: ['La letra y música de la canción', 'El aire del recinto', 'Las entradas'] },
+          { key: 'canal', label: '4. Canal', correct: 'El aire y los altavoces', options: ['El aire y los altavoces', 'Un mensaje de texto', 'Una señal de tráfico'] },
+          { key: 'codigo', label: '5. Código', correct: 'Lengua oral y lenguaje musical', options: ['Lengua oral y lenguaje musical', 'Lengua escrita', 'Señales de humo'] },
+          { key: 'contexto', label: '6. Contexto', correct: 'Un concierto musical en directo', options: ['Un concierto musical en directo', 'Una clase de matemáticas', 'Un hospital'] },
+        ]
+      },
+      {
+        situation: 'Una niña le dice a su madre: «He sacado un 10 en matemáticas».',
+        fields: [
+          { key: 'emisor', label: '1. Emisor', correct: 'La niña', options: ['La niña', 'La madre', 'La profesora'] },
+          { key: 'receptor', label: '2. Receptor', correct: 'Su madre', options: ['Su madre', 'La niña', 'El boletín de notas'] },
+          { key: 'mensaje', label: '3. Mensaje', correct: '«He sacado un 10 en matemáticas»', options: ['«He sacado un 10 en matemáticas»', 'El aire', 'Lengua española'] },
+          { key: 'canal', label: '4. Canal', correct: 'El aire (ondas sonoras)', options: ['El aire (ondas sonoras)', 'WhatsApp', 'El correo postal'] },
+          { key: 'codigo', label: '5. Código', correct: 'Lengua española oral', options: ['Lengua española oral', 'Lenguaje no verbal', 'Braille'] },
+          { key: 'contexto', label: '6. Contexto', correct: 'En casa, tras recibir las notas', options: ['En casa, tras recibir las notas', 'En un partido de fútbol', 'En una tienda'] },
+        ]
+      },
+      {
+        situation: 'Un grupo de amigos charla en el recreo sobre su equipo favorito.',
+        fields: [
+          { key: 'emisor', label: '1. Emisor', correct: 'El amigo que habla en cada turno', options: ['El amigo que habla en cada turno', 'El patio del instituto', 'El equipo de fútbol'] },
+          { key: 'receptor', label: '2. Receptor', correct: 'Los demás amigos que escuchan', options: ['Los demás amigos que escuchan', 'Los profesores', 'El balón'] },
+          { key: 'mensaje', label: '3. Mensaje', correct: 'Comentarios sobre su equipo favorito', options: ['Comentarios sobre su equipo favorito', 'El timbre del recreo', 'Lengua oral'] },
+          { key: 'canal', label: '4. Canal', correct: 'El aire', options: ['El aire', 'WhatsApp', 'La televisión'] },
+          { key: 'codigo', label: '5. Código', correct: 'Lengua española oral', options: ['Lengua española oral', 'Lengua escrita', 'Gestos sin voz'] },
+          { key: 'contexto', label: '6. Contexto', correct: 'El recreo en el instituto', options: ['El recreo en el instituto', 'Una entrevista de trabajo', 'Un hospital'] },
+        ]
+      },
+      {
+        situation: 'Un árbitro toca el silbato y muestra tarjeta roja a un jugador durante un partido.',
+        fields: [
+          { key: 'emisor', label: '1. Emisor', correct: 'El árbitro', options: ['El árbitro', 'El jugador expulsado', 'El balón'] },
+          { key: 'receptor', label: '2. Receptor', correct: 'El jugador y el público', options: ['El jugador y el público', 'El árbitro', 'El silbato'] },
+          { key: 'mensaje', label: '3. Mensaje', correct: 'Expulsión del partido por falta grave', options: ['Expulsión del partido por falta grave', 'La tarjeta roja', 'El césped'] },
+          { key: 'canal', label: '4. Canal', correct: 'El aire y la vista', options: ['El aire y la vista', 'Una carta escrita', 'El teléfono móvil'] },
+          { key: 'codigo', label: '5. Código', correct: 'Código deportivo (sonoro y visual)', options: ['Código deportivo (sonoro y visual)', 'Lengua escrita', 'Código morse'] },
+          { key: 'contexto', label: '6. Contexto', correct: 'Un partido de fútbol en el campo', options: ['Un partido de fútbol en el campo', 'Una biblioteca', 'Una consulta médica'] },
+        ]
+      },
+      {
+        situation: 'La directora envía un correo electrónico a las familias avisando de una excursión.',
+        fields: [
+          { key: 'emisor', label: '1. Emisor', correct: 'La directora del instituto', options: ['La directora del instituto', 'Las familias', 'El ordenador'] },
+          { key: 'receptor', label: '2. Receptor', correct: 'Las familias del alumnado', options: ['Las familias del alumnado', 'La directora', 'El autobús'] },
+          { key: 'mensaje', label: '3. Mensaje', correct: 'Aviso e información sobre la excursión', options: ['Aviso e información sobre la excursión', 'Internet', 'Lengua española'] },
+          { key: 'canal', label: '4. Canal', correct: 'Correo electrónico / Internet', options: ['Correo electrónico / Internet', 'El aire', 'Un megáfono'] },
+          { key: 'codigo', label: '5. Código', correct: 'Lengua española escrita', options: ['Lengua española escrita', 'Lengua oral', 'Gestos'] },
+          { key: 'contexto', label: '6. Contexto', correct: 'Comunicación escolar oficial', options: ['Comunicación escolar oficial', 'Una fiesta de cumpleaños', 'Un concierto'] },
+        ]
+      }
+    ];
+
+    /* 3. JUEGO LABORATORIO LEGO DE PALABRAS (16 palabras) */
+    const LAB_WORDS = [
+      {
+        word: 'Zapatero',
+        type: 'DERIVADA',
+        pieces: [
+          { text: 'Zapat-', kind: 'Lexema' },
+          { text: '-er-', kind: 'Afijo derivativo (sufijo)' },
+          { text: '-o', kind: 'Afijo flexivo (género)' }
+        ],
+        desc: 'Es DERIVADA porque añade el sufijo derivativo «-er-» al lexema «zapat-» para crear una profesión nueva.'
+      },
+      {
+        word: 'Cantábamos',
+        type: 'SIMPLE',
+        pieces: [
+          { text: 'Cant-', kind: 'Lexema' },
+          { text: '-ábamos', kind: 'Afijo flexivo (desinencia verbal)' }
+        ],
+        desc: '¡Ojo! Es SIMPLE porque solo tiene 1 lexema («cant-») y una desinencia verbal (afijo flexivo). Los verbos conjugados sin prefijos son simples.'
+      },
+      {
+        word: 'Casas',
+        type: 'SIMPLE',
+        pieces: [
+          { text: 'Cas-', kind: 'Lexema' },
+          { text: '-a-', kind: 'Afijo flexivo (género)' },
+          { text: '-s', kind: 'Afijo flexivo (plural)' }
+        ],
+        desc: 'Es SIMPLE: tiene 1 lexema («cas-») y afijos flexivos de género y número, sin prefijos ni sufijos.'
+      },
+      {
+        word: 'Felizmente',
+        type: 'DERIVADA',
+        pieces: [
+          { text: 'Feliz-', kind: 'Lexema' },
+          { text: '-mente', kind: 'Afijo derivativo (sufijo)' }
+        ],
+        desc: 'Es DERIVADA porque añade el sufijo derivativo «-mente» al lexema «feliz» para formar un adverbio.'
+      },
+      {
+        word: 'Lavaplatos',
+        type: 'COMPUESTA',
+        pieces: [
+          { text: 'Lava-', kind: 'Lexema 1 (lavar)' },
+          { text: '-platos', kind: 'Lexema 2 (platos)' }
+        ],
+        desc: 'Es COMPUESTA porque une dos lexemas con significado propio: «lava» + «platos».'
+      },
+      {
+        word: 'Prehistoria',
+        type: 'DERIVADA',
+        pieces: [
+          { text: 'Pre-', kind: 'Afijo derivativo (prefijo)' },
+          { text: '-historia', kind: 'Lexema' }
+        ],
+        desc: 'Es DERIVADA porque lleva delante el prefijo derivativo «pre-» unido al lexema «historia».'
+      },
+      {
+        word: 'Jardinería',
+        type: 'DERIVADA',
+        pieces: [
+          { text: 'Jardin-', kind: 'Lexema' },
+          { text: '-ería', kind: 'Afijo derivativo (sufijo)' }
+        ],
+        desc: 'Es DERIVADA porque añade el sufijo derivativo «-ería» al lexema «jardin-».'
+      },
+      {
+        word: 'Abrelatas',
+        type: 'COMPUESTA',
+        pieces: [
+          { text: 'Abre-', kind: 'Lexema 1 (abrir)' },
+          { text: '-latas', kind: 'Lexema 2 (latas)' }
+        ],
+        desc: 'Es COMPUESTA porque junta dos lexemas independientes: «abre» + «latas».'
+      },
+      {
+        word: 'Caminante',
+        type: 'DERIVADA',
+        pieces: [
+          { text: 'Camin-', kind: 'Lexema' },
+          { text: '-ante', kind: 'Afijo derivativo (sufijo)' }
+        ],
+        desc: 'Es DERIVADA: al lexema «camin-» se le une el sufijo derivativo «-ante».'
+      },
+      {
+        word: 'Sol',
+        type: 'SIMPLE',
+        pieces: [
+          { text: 'Sol', kind: 'Lexema único' }
+        ],
+        desc: 'Es SIMPLE porque está formada únicamente por un lexema sin ningún afijo.'
+      },
+      {
+        word: 'Paraguas',
+        type: 'COMPUESTA',
+        pieces: [
+          { text: 'Para-', kind: 'Lexema 1 (parar)' },
+          { text: '-aguas', kind: 'Lexema 2 (aguas)' }
+        ],
+        desc: 'Es COMPUESTA porque une dos lexemas: «para» + «aguas».'
+      },
+      {
+        word: 'Submarino',
+        type: 'DERIVADA',
+        pieces: [
+          { text: 'Sub-', kind: 'Afijo derivativo (prefijo)' },
+          { text: '-mar-', kind: 'Lexema' },
+          { text: '-in-o', kind: 'Sufijo + flexivo' }
+        ],
+        desc: 'Es DERIVADA porque lleva el prefijo «sub-» y el sufijo «-in-» alrededor del lexema «mar».'
+      },
+      {
+        word: 'Perros',
+        type: 'SIMPLE',
+        pieces: [
+          { text: 'Perr-', kind: 'Lexema' },
+          { text: '-o-s', kind: 'Afijos flexivos (género y plural)' }
+        ],
+        desc: 'Es SIMPLE: solo tiene un lexema («perr-») y morfemas flexivos de masculino y plural.'
+      },
+      {
+        word: 'Sacapuntas',
+        type: 'COMPUESTA',
+        pieces: [
+          { text: 'Saca-', kind: 'Lexema 1 (sacar)' },
+          { text: '-puntas', kind: 'Lexema 2 (puntas)' }
+        ],
+        desc: 'Es COMPUESTA porque combina dos lexemas independientes («saca» + «puntas»).'
+      },
+      {
+        word: 'Saltábamos',
+        type: 'SIMPLE',
+        pieces: [
+          { text: 'Salt-', kind: 'Lexema' },
+          { text: '-ábamos', kind: 'Afijo flexivo (desinencia verbal)' }
+        ],
+        desc: 'Es SIMPLE: como «cantábamos», es un verbo conjugado con 1 solo lexema («salt-») y desinencias flexivas.'
+      },
+      {
+        word: 'Bocacalle',
+        type: 'COMPUESTA',
+        pieces: [
+          { text: 'Boca-', kind: 'Lexema 1 (boca)' },
+          { text: '-calle', kind: 'Lexema 2 (calle)' }
+        ],
+        desc: 'Es COMPUESTA porque une dos lexemas con significado propio: «boca» + «calle».'
+      }
+    ];
+
+    /* 4. NUEVO JUEGO: TALLER DE CORTES - SEPARA LEXEMA Y MORFEMAS (12 palabras) */
+    const SPLITTER_WORDS = [
+      {
+        word: 'Lavaplatos',
+        wordClass: 'Palabra COMPUESTA',
+        correctCut: 'Lava | platos',
+        cutOptions: ['Lava | platos', 'Lavapla | tos', 'La | vaplatos'],
+        pieces: [
+          { text: 'Lava-', role: 'Lexema (raíz)' },
+          { text: '-platos', role: 'Lexema (raíz)' }
+        ],
+        desc: 'Al ser una palabra COMPUESTA, se divide en dos lexemas independientes: «lava» (del verbo lavar) + «platos» (sustantivo).'
+      },
+      {
+        word: 'Zapatero',
+        wordClass: 'Palabra DERIVADA',
+        correctCut: 'Zapat | er | o',
+        cutOptions: ['Zapat | er | o', 'Zapa | tero', 'Zapater | o'],
+        pieces: [
+          { text: 'Zapat-', role: 'Lexema (raíz)' },
+          { text: '-er-', role: 'Morfema derivativo' },
+          { text: '-o', role: 'Morfema flexivo' }
+        ],
+        desc: 'Separación exacta de tu examen: «Zapat-» (lexema) + «-er-» (morfema derivativo sufijo) + «-o» (morfema flexivo de género masculino).'
+      },
+      {
+        word: 'Abrelatas',
+        wordClass: 'Palabra COMPUESTA',
+        correctCut: 'Abre | latas',
+        cutOptions: ['Abre | latas', 'Abrela | tas', 'A | brelatas'],
+        pieces: [
+          { text: 'Abre-', role: 'Lexema (raíz)' },
+          { text: '-latas', role: 'Lexema (raíz)' }
+        ],
+        desc: 'Palabra COMPUESTA formada por dos lexemas: «abre» (del verbo abrir) + «latas» (sustantivo).'
+      },
+      {
+        word: 'Cantábamos',
+        wordClass: 'Palabra SIMPLE (Verbo)',
+        correctCut: 'Cant | ábamos',
+        cutOptions: ['Cant | ábamos', 'Canta | bamos', 'Can | tábamos'],
+        pieces: [
+          { text: 'Cant-', role: 'Lexema (raíz)' },
+          { text: '-ábamos', role: 'Morfema flexivo' }
+        ],
+        desc: 'En los verbos conjugados se separa el lexema («cant-») de las desinencias verbales («-ábamos»), que son siempre morfemas flexivos.'
+      },
+      {
+        word: 'Prehistoria',
+        wordClass: 'Palabra DERIVADA',
+        correctCut: 'Pre | historia',
+        cutOptions: ['Pre | historia', 'Prehis | toria', 'Prehistori | a'],
+        pieces: [
+          { text: 'Pre-', role: 'Morfema derivativo' },
+          { text: '-historia', role: 'Lexema (raíz)' }
+        ],
+        desc: 'Lleva delante el prefijo «pre-» (morfema derivativo) unido al lexema «historia».'
+      },
+      {
+        word: 'Paraguas',
+        wordClass: 'Palabra COMPUESTA',
+        correctCut: 'Para | aguas',
+        cutOptions: ['Para | aguas', 'Paragu | as', 'Pa | raguas'],
+        pieces: [
+          { text: 'Para-', role: 'Lexema (raíz)' },
+          { text: '-aguas', role: 'Lexema (raíz)' }
+        ],
+        desc: 'Palabra COMPUESTA formada por dos lexemas: «para» (del verbo parar) + «aguas» (sustantivo).'
+      },
+      {
+        word: 'Casas',
+        wordClass: 'Palabra SIMPLE',
+        correctCut: 'Cas | a | s',
+        cutOptions: ['Cas | a | s', 'Ca | sas', 'Casa | s'],
+        pieces: [
+          { text: 'Cas-', role: 'Lexema (raíz)' },
+          { text: '-a-', role: 'Morfema flexivo' },
+          { text: '-s', role: 'Morfema flexivo' }
+        ],
+        desc: 'Tiene el lexema «cas-» seguido de dos morfemas flexivos: «-a-» (género femenino) y «-s» (número plural).'
+      },
+      {
+        word: 'Felizmente',
+        wordClass: 'Palabra DERIVADA',
+        correctCut: 'Feliz | mente',
+        cutOptions: ['Feliz | mente', 'Fe | lizmente', 'Felizmen | te'],
+        pieces: [
+          { text: 'Feliz-', role: 'Lexema (raíz)' },
+          { text: '-mente', role: 'Morfema derivativo' }
+        ],
+        desc: 'Se separa en el lexema «feliz» + el sufijo adverbial «-mente» (morfema derivativo).'
+      },
+      {
+        word: 'Sacapuntas',
+        wordClass: 'Palabra COMPUESTA',
+        correctCut: 'Saca | puntas',
+        cutOptions: ['Saca | puntas', 'Sacapun | tas', 'Sa | capuntas'],
+        pieces: [
+          { text: 'Saca-', role: 'Lexema (raíz)' },
+          { text: '-puntas', role: 'Lexema (raíz)' }
+        ],
+        desc: 'Palabra COMPUESTA que une dos lexemas con significado propio: «saca» (verbo sacar) + «puntas» (sustantivo).'
+      },
+      {
+        word: 'Jardinería',
+        wordClass: 'Palabra DERIVADA',
+        correctCut: 'Jardin | ería',
+        cutOptions: ['Jardin | ería', 'Jar | dinería', 'Jardinerí | a'],
+        pieces: [
+          { text: 'Jardin-', role: 'Lexema (raíz)' },
+          { text: '-ería', role: 'Morfema derivativo' }
+        ],
+        desc: 'Se separa en el lexema «jardin-» + el sufijo «-ería» (morfema derivativo).'
+      },
+      {
+        word: 'Caminante',
+        wordClass: 'Palabra DERIVADA',
+        correctCut: 'Camin | ante',
+        cutOptions: ['Camin | ante', 'Ca | minante', 'Caminan | te'],
+        pieces: [
+          { text: 'Camin-', role: 'Lexema (raíz)' },
+          { text: '-ante', role: 'Morfema derivativo' }
+        ],
+        desc: 'Se divide en el lexema «camin-» (del verbo caminar) + el sufijo «-ante» (morfema derivativo).'
+      },
+      {
+        word: 'Girasol',
+        wordClass: 'Palabra COMPUESTA',
+        correctCut: 'Gira | sol',
+        cutOptions: ['Gira | sol', 'Gi | rasol', 'Giras | ol'],
+        pieces: [
+          { text: 'Gira-', role: 'Lexema (raíz)' },
+          { text: '-sol', role: 'Lexema (raíz)' }
+        ],
+        desc: 'Palabra COMPUESTA formada por dos lexemas independientes: «gira» (verbo girar) + «sol» (sustantivo).'
+      }
+    ];
+
+    /* 5. JUEGO EL ESCENARIO LITERARIO (10 retos de Literatura y Géneros) */
+    const THEATER_ROUNDS = [
+      {
+        label: 'Reto 1 de 10 · Concepto de Literatura',
+        text: '¿Qué es la literatura?',
+        options: [
+          'El arte que emplea la palabra con finalidad estética (hacerla bonita)',
+          'Cualquier noticia objetiva que aparece en un periódico diario',
+          'Un conjunto de señales de tráfico y símbolos matemáticos'
+        ],
+        answer: 'El arte que emplea la palabra con finalidad estética (hacerla bonita)',
+        desc: '¡Exacto! La literatura es el arte que utiliza la palabra (oral o escrita) con una intención estética para emocionar y crear belleza.'
+      },
+      {
+        label: 'Reto 2 de 10 · Texto a) del Examen',
+        text: '«Pienso mesa y digo silla,\nCompro pan y me lo dejo,\nLo que aprendo se me olvida,\nLo que pasa es que te quiero».',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Lírico',
+        desc: 'Pertenece al GÉNERO LÍRICO porque está escrito en verso, tiene ritmo y rima, y expresa los sentimientos amorosos del autor.'
+      },
+      {
+        label: 'Reto 3 de 10 · Texto b) del Examen',
+        text: '(Entran todos y se asoma LEONARDA a la ventana.)\nLEONARDA. —¿Quién está ahí? ¿Quién llama?\nPANCRACIO. —Tu marido soy, Leonarda mía.\nLEONARDA. —En la voz bien me parece a mí que oigo a mi Pancracio; pero no estoy segura.',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Dramático (Teatral)',
+        desc: 'Pertenece al GÉNERO DRAMÁTICO (teatro) porque se desarrolla mediante diálogos directos entre personajes y lleva acotaciones entre paréntesis.'
+      },
+      {
+        label: 'Reto 4 de 10 · Texto c) del Examen',
+        text: '«El joven abrió la puerta del desván y una corriente de aire helado le recorrió la espalda. Dentro, todo estaba cubierto de polvo. En una esquina, una caja de madera parecía llamarlo. Se acercó, la abrió con cuidado, y dentro encontró una carta con su nombre escrita con tinta antigua.»',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Narrativo',
+        desc: 'Pertenece al GÉNERO NARRATIVO porque un narrador cuenta en prosa una historia que le ocurre a un personaje en un lugar y tiempo.'
+      },
+      {
+        label: 'Reto 5 de 10 · Identifica el género',
+        text: '«Cultivo una rosa blanca,\nen julio como en enero,\npara el amigo sincero\nque me da su mano franca.»',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Lírico',
+        desc: 'Es GÉNERO LÍRICO: poema de José Martí en verso con rima consonante que expresa sentimientos de amistad.'
+      },
+      {
+        label: 'Reto 6 de 10 · Identifica el género',
+        text: '(Sale DON QUIJOTE con su lanza y mira hacia los molinos.)\nSANCHO. —Mire vuestra merced que aquellos que allí se parecen no son gigantes, sino molinos de viento.',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Dramático (Teatral)',
+        desc: 'Es GÉNERO DRAMÁTICO: está adaptado para representarse en un escenario con acotaciones entre paréntesis y parlamentos de personajes.'
+      },
+      {
+        label: 'Reto 7 de 10 · Identifica el género',
+        text: '«Había una vez en un reino lejano una joven inventora que construía relojes capaces de detener las tormentas. Una mañana, el reloj mayor dejó de sonar...»',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Narrativo',
+        desc: 'Es GÉNERO NARRATIVO: un narrador relata hechos ficticios protagonizados por un personaje en prosa.'
+      },
+      {
+        label: 'Reto 8 de 10 · Identifica el género',
+        text: '(Suena un trueno y se apagan las luces del salón.)\nCARLOS. —(Asustado, buscando una linterna.) ¡No veo nada! ¿Dónde está la puerta?',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Dramático (Teatral)',
+        desc: 'Es GÉNERO DRAMÁTICO: incluye acotaciones escénicas entre paréntesis y diálogo preparado para actores.'
+      },
+      {
+        label: 'Reto 9 de 10 · Identifica el género',
+        text: '«Verde que te quiero verde.\nVerde viento. Verdes ramas.\nEl barco sobre la mar\ny el caballo en la montaña.»',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Lírico',
+        desc: 'Es GÉNERO LÍRICO: poema de Federico García Lorca escrito en verso con musicalidad y ritmo.'
+      },
+      {
+        label: 'Reto 10 de 10 · Identifica el género',
+        text: '«Al amanecer, el joven explorador guardó la brújula en su mochila, cruzó el puente de madera y se adentró en el bosque en busca de la ciudad perdida.»',
+        options: ['Género Lírico', 'Género Dramático (Teatral)', 'Género Narrativo'],
+        answer: 'Género Narrativo',
+        desc: 'Es GÉNERO NARRATIVO: un narrador cuenta en prosa las aventuras que vive un personaje en un espacio y un tiempo.'
+      }
+    ];
+
+    /* ===================================================================== */
+    /* ESTADO DE GAMIFICACIÓN Y CONTROL DE LOS 5 JUEGOS                      */
+    /* ===================================================================== */
+    const state = {
+      xp: 0,
+      streak: 0,
+      radarIdx: 0,
+      radarHits: new Array(RADAR_DATA.length).fill(false),
+      radarAnswered: false,
+      detIdx: 0,
+      detHits: new Array(DETECTIVE_CASES.length).fill(false),
+      detChecked: false,
+      labIdx: 0,
+      labHits: new Array(LAB_WORDS.length).fill(false),
+      labAnswered: false,
+      splitterIdx: 0,
+      splitterHits: new Array(SPLITTER_WORDS.length).fill(false),
+      splitterCutSolved: false,
+      splitterSelectedRoles: [],
+      splitterCompleted: false,
+      theaterIdx: 0,
+      theaterHits: new Array(THEATER_ROUNDS.length).fill(false),
+      theaterAnswered: false,
+    };
+
+    function addXpAndStreak(isHit, basePoints = 20) {
+      if (isHit) {
+        state.streak += 1;
+        const bonus = state.streak >= 3 ? 10 : 0;
+        state.xp += basePoints + bonus;
+        playFx('win');
+      } else {
+        state.streak = 0;
+        playFx('miss');
+      }
+      updateHud();
+    }
+
+    function updateHud() {
+      const xpEl = document.getElementById('hud-xp');
+      const streakEl = document.getElementById('hud-streak');
+      const rankEl = document.getElementById('hud-rank');
+
+      if (xpEl) xpEl.textContent = `${state.xp} XP`;
+      if (streakEl) streakEl.textContent = String(state.streak);
+
+      let rank = 'Explorador';
+      if (state.xp >= 900) rank = 'Leyenda WCA';
+      else if (state.xp >= 600) rank = 'Maestro Lengua';
+      else if (state.xp >= 300) rank = 'Detective Pro';
+      else if (state.xp >= 120) rank = 'Aprendiz';
+      if (rankEl) rankEl.textContent = rank;
+
+      const rHits = state.radarHits.filter(Boolean).length;
+      const dHits = state.detHits.filter(Boolean).length;
+      const lHits = state.labHits.filter(Boolean).length;
+      const sHits = state.splitterHits.filter(Boolean).length;
+      const tHits = state.theaterHits.filter(Boolean).length;
+
+      document.getElementById('score-pill-radar').textContent = `${rHits}/${RADAR_DATA.length}`;
+      document.getElementById('score-pill-detective').textContent = `${dHits}/${DETECTIVE_CASES.length}`;
+      document.getElementById('score-pill-lab').textContent = `${lHits}/${LAB_WORDS.length}`;
+      document.getElementById('score-pill-splitter').textContent = `${sHits}/${SPLITTER_WORDS.length}`;
+      document.getElementById('score-pill-theater').textContent = `${tHits}/${THEATER_ROUNDS.length}`;
+    }
+
+    /* ===================================================================== */
+    /* NAVEGACIÓN ENTRE CHULETAS DE ESTUDIO Y ZONA DE JUEGOS                 */
+    /* ===================================================================== */
+    function switchMainMode(mode) {
+      const viewStudy = document.getElementById('view-study');
+      const viewGames = document.getElementById('view-games');
+      const tabStudy = document.getElementById('main-tab-study');
+      const tabGames = document.getElementById('main-tab-games');
+
+      if (mode === 'study') {
+        viewStudy.classList.remove('hidden');
+        viewGames.classList.add('hidden');
+        tabStudy.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-wca-navy text-white shadow-xs';
+        tabGames.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-wca-navy hover:bg-white';
+      } else {
+        viewStudy.classList.add('hidden');
+        viewGames.classList.remove('hidden');
+        tabStudy.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-wca-navy hover:bg-white';
+        tabGames.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-wca-blue text-white shadow-xs';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectStudyCard(cardIdx) {
+      for (let i = 0; i < 4; i++) {
+        const panel = document.getElementById(`study-panel-${i}`);
+        const pill = document.getElementById(`study-pill-${i}`);
+        if (!panel || !pill) continue;
+
+        if (i === cardIdx) {
+          panel.classList.remove('hidden');
+          pill.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-wca-navy text-white border-wca-navy shadow-xs';
+          const labelDiv = pill.querySelector('div:first-child');
+          if (labelDiv) labelDiv.className = 'text-xs font-extrabold uppercase opacity-80';
+        } else {
+          panel.classList.add('hidden');
+          pill.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-white text-wca-navy border-slate-200 hover:border-wca-blue';
+          const labelDiv = pill.querySelector('div:first-child');
+          if (labelDiv) labelDiv.className = 'text-xs font-extrabold uppercase text-wca-blue';
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startSpecificGame(gameId) {
+      switchMainMode('games');
+      selectGame(gameId);
+    }
+
+    function selectGame(gameId) {
+      const games = ['radar', 'detective', 'lab', 'splitter', 'theater'];
+      const activeBorders = {
+        radar: 'border-wca-blue ring-2 ring-wca-blue/20',
+        detective: 'border-teal-600 ring-2 ring-teal-600/20',
+        lab: 'border-wca-gold ring-2 ring-wca-gold/25',
+        splitter: 'border-purple-600 ring-2 ring-purple-600/20',
+        theater: 'border-pink-500 ring-2 ring-pink-500/20',
+      };
+
+      games.forEach((g) => {
+        const card = document.getElementById(`game-card-${g}`);
+        const panel = document.getElementById(`game-panel-${g}`);
+        if (!card || !panel) return;
+        if (g === gameId) {
+          card.className = `p-4 rounded-2xl border-2 text-left transition-all bg-white shadow-xs ${activeBorders[g]}`;
+          panel.classList.remove('hidden');
+        } else {
+          card.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-slate-200 hover:border-slate-300';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    /* ===================================================================== */
+    /* LÓGICA JUEGO 1: RADAR EXPRESS                                         */
+    /* ===================================================================== */
+    function renderRadarRound() {
+      const item = RADAR_DATA[state.radarIdx];
+      state.radarAnswered = false;
+
+      document.getElementById('radar-badge').textContent = item.tag;
+      document.getElementById('radar-question-label').textContent = item.questionLabel;
+      document.getElementById('radar-prompt').textContent = item.prompt;
+      document.getElementById('radar-mascot').innerHTML = getWcaImage('thinking', 'Pensativo');
+      document.getElementById('radar-mascot-msg').textContent = '¡Fíjate bien en cada pista!';
+      document.getElementById('radar-feedback').classList.add('hidden');
+
+      const optContainer = document.getElementById('radar-options');
+      optContainer.innerHTML = item.options
+        .map(
+          (opt) => `
+          <button
+            type="button"
+            onclick="chooseRadarOption('${escapeAttr(opt)}')"
+            data-radar-opt="${escapeAttr(opt)}"
+            class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-wca-blue hover:bg-wca-sky/60 font-display font-extrabold text-base text-wca-navy transition-all text-center"
+          >
+            ${escapeHtml(opt)}
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function chooseRadarOption(chosen) {
+      if (state.radarAnswered) return;
+      state.radarAnswered = true;
+
+      const item = RADAR_DATA[state.radarIdx];
+      const isOk = chosen === item.answer;
+
+      if (isOk && !state.radarHits[state.radarIdx]) {
+        state.radarHits[state.radarIdx] = true;
+      }
+      addXpAndStreak(isOk, 20);
+
+      document.querySelectorAll('[data-radar-opt]').forEach((btn) => {
+        const val = btn.getAttribute('data-radar-opt');
+        if (val === item.answer) {
+          btn.className = 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-display font-extrabold text-base text-center shadow-xs';
+        } else if (val === chosen && !isOk) {
+          btn.className = 'p-4 rounded-2xl border-2 border-rose-600 bg-rose-600 text-white font-display font-extrabold text-base text-center';
+        } else {
+          btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-display font-bold text-base text-center opacity-55';
+        }
+      });
+
+      const fb = document.getElementById('radar-feedback');
+      fb.classList.remove('hidden');
+
+      if (isOk) {
+        fb.className = 'p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 text-base space-y-2 animate-pop';
+        document.getElementById('radar-feedback-title').textContent = '⚡ ¡Acierto directo! (+20 XP)';
+        document.getElementById('radar-mascot').innerHTML = getWcaImage('celebrate', 'Celebrando');
+        document.getElementById('radar-mascot-msg').textContent = '¡Brutal! ¡Sigue así!';
+      } else {
+        fb.className = 'p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-base space-y-2 animate-pop';
+        document.getElementById('radar-feedback-title').textContent = `💡 Era: ${item.answer}`;
+        document.getElementById('radar-mascot').innerHTML = getWcaImage('panic', 'Atento');
+        document.getElementById('radar-mascot-msg').textContent = '¡Mira el porqué abajo!';
+      }
+      document.getElementById('radar-feedback-why').textContent = item.why;
+
+      const nextBtn = document.getElementById('btn-radar-next');
+      nextBtn.textContent = state.radarIdx === RADAR_DATA.length - 1 ? 'Pasar al Juego 2: Detective →' : 'Siguiente ronda →';
+    }
+
+    function nextRadarRound() {
+      if (state.radarIdx < RADAR_DATA.length - 1) {
+        state.radarIdx += 1;
+        renderRadarRound();
+      } else {
+        state.radarIdx = 0;
+        renderRadarRound();
+        selectGame('detective');
+        showToast('¡Radar completado! Pasas al Detective de 6 Elementos');
+      }
+    }
+
+    /* ===================================================================== */
+    /* LÓGICA JUEGO 2: DETECTIVE DE LOS 6 ELEMENTOS                          */
+    /* ===================================================================== */
+    let detectiveSelections = {};
+
+    function renderDetectiveCase() {
+      const currentCase = DETECTIVE_CASES[state.detIdx];
+      state.detChecked = false;
+      detectiveSelections = {};
+
+      document.getElementById('det-badge').textContent = `Caso ${state.detIdx + 1} de ${DETECTIVE_CASES.length} · Los 6 Elementos`;
+      document.getElementById('det-situation').textContent = currentCase.situation;
+      document.getElementById('det-mascot').innerHTML = getWcaImage('thinking', 'Pensativo');
+      document.getElementById('det-mascot-msg').textContent = '¡Rellena las 6 fichas del caso!';
+
+      document.getElementById('btn-det-check').classList.remove('hidden');
+      document.getElementById('btn-det-next').classList.add('hidden');
+      document.getElementById('det-feedback').classList.add('hidden');
+
+      const grid = document.getElementById('det-grid');
+      grid.innerHTML = currentCase.fields
+        .map((f) => {
+          const btns = f.options
+            .map(
+              (opt) => `
+              <button
+                type="button"
+                onclick="chooseDetectiveField('${escapeAttr(f.key)}', '${escapeAttr(opt)}')"
+                id="det-btn-${escapeAttr(f.key)}-${escapeAttr(opt)}"
+                class="w-full py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs sm:text-sm font-bold text-wca-navy transition-all text-left"
+              >
+                ${escapeHtml(opt)}
+              </button>
+            `
+            )
+            .join('');
+
+          return `
+            <div id="det-card-${escapeAttr(f.key)}" class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2.5">
+              <div class="font-display font-extrabold text-sm sm:text-base text-teal-900">${escapeHtml(f.label)}</div>
+              <div class="space-y-1.5">${btns}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function chooseDetectiveField(fieldKey, val) {
+      if (state.detChecked) return;
+      detectiveSelections[fieldKey] = val;
+
+      const currentCase = DETECTIVE_CASES[state.detIdx];
+      const fieldObj = currentCase.fields.find((f) => f.key === fieldKey);
+      if (!fieldObj) return;
+
+      fieldObj.options.forEach((opt) => {
+        const btn = document.getElementById(`det-btn-${fieldKey}-${opt}`);
+        if (!btn) return;
+        if (opt === val) {
+          btn.className = 'w-full py-2.5 px-3 rounded-xl border-2 border-teal-700 bg-teal-700 text-white text-xs sm:text-sm font-extrabold transition-all text-left shadow-2xs';
+        } else {
+          btn.className = 'w-full py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs sm:text-sm font-bold text-wca-navy transition-all text-left';
+        }
+      });
+    }
+
+    function checkDetectiveCase() {
+      if (state.detChecked) return;
+      const currentCase = DETECTIVE_CASES[state.detIdx];
+
+      const missing = currentCase.fields.some((f) => !detectiveSelections[f.key]);
+      if (missing) {
+        document.getElementById('det-mascot').innerHTML = getWcaImage('atencion', 'Atención');
+        document.getElementById('det-mascot-msg').textContent = '¡Faltan elementos por marcar!';
+        showToast('Completa los 6 elementos (E-R-M-C-C-C) antes de comprobar');
+        return;
+      }
+
+      state.detChecked = true;
+      let allOk = true;
+
+      currentCase.fields.forEach((f) => {
+        const chosen = detectiveSelections[f.key];
+        const isFieldOk = chosen === f.correct;
+        if (!isFieldOk) allOk = false;
+
+        const card = document.getElementById(`det-card-${f.key}`);
+        if (card) {
+          card.className = isFieldOk
+            ? 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 space-y-2.5'
+            : 'p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 space-y-2.5';
+        }
+
+        f.options.forEach((opt) => {
+          const btn = document.getElementById(`det-btn-${f.key}-${opt}`);
+          if (!btn) return;
+          if (opt === f.correct) {
+            btn.className = 'w-full py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold text-left';
+          } else if (opt === chosen && !isFieldOk) {
+            btn.className = 'w-full py-2.5 px-3 rounded-xl border-2 border-rose-600 bg-rose-600 text-white text-xs sm:text-sm font-extrabold text-left';
+          } else {
+            btn.className = 'w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-white/60 text-slate-400 text-xs sm:text-sm font-semibold text-left';
+          }
+        });
+      });
+
+      if (allOk && !state.detHits[state.detIdx]) {
+        state.detHits[state.detIdx] = true;
+      }
+      addXpAndStreak(allOk, 35);
+
+      document.getElementById('btn-det-check').classList.add('hidden');
+      const nextBtn = document.getElementById('btn-det-next');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = state.detIdx === DETECTIVE_CASES.length - 1 ? 'Pasar al Juego 3: Laboratorio LEGO →' : 'Siguiente caso →';
+
+      const fb = document.getElementById('det-feedback');
+      fb.classList.remove('hidden');
+
+      if (allOk) {
+        fb.className = 'p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 text-base space-y-1.5 animate-pop';
+        document.getElementById('det-feedback-title').textContent = '🕵️‍♂️ ¡Caso resuelto al 100%! (+35 XP)';
+        document.getElementById('det-feedback-desc').textContent = '¡No te has dejado ni uno de los 6 elementos (E-R-M-C-C-C)!';
+        document.getElementById('det-mascot').innerHTML = getWcaImage('celebrate', 'Celebrando');
+        document.getElementById('det-mascot-msg').textContent = '¡Detective de primera!';
+      } else {
+        fb.className = 'p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-base space-y-1.5 animate-pop';
+        document.getElementById('det-feedback-title').textContent = '💡 Revisa las tarjetas marcadas en verde';
+        document.getElementById('det-feedback-desc').textContent = 'Fíjate bien en el Canal (por dónde viaja el mensaje) y el Contexto (dónde y cuándo ocurre).';
+        document.getElementById('det-mascot').innerHTML = getWcaImage('panic', 'Atento');
+        document.getElementById('det-mascot-msg').textContent = '¡Fíjate en las tarjetas verdes!';
+      }
+    }
+
+    function nextDetectiveCase() {
+      if (state.detIdx < DETECTIVE_CASES.length - 1) {
+        state.detIdx += 1;
+        renderDetectiveCase();
+      } else {
+        state.detIdx = 0;
+        renderDetectiveCase();
+        selectGame('lab');
+        showToast('¡Todos los casos resueltos! Pasas al Laboratorio LEGO');
+      }
+    }
+
+    /* ===================================================================== */
+    /* LÓGICA JUEGO 3: LABORATORIO LEGO DE PALABRAS                          */
+    /* ===================================================================== */
+    function renderLabWord() {
+      const item = LAB_WORDS[state.labIdx];
+      state.labAnswered = false;
+
+      document.getElementById('lab-badge').textContent = `Palabra ${state.labIdx + 1} de ${LAB_WORDS.length} · Estructura`;
+      document.getElementById('lab-word-title').textContent = item.word;
+      document.getElementById('lab-mascot').innerHTML = getWcaImage('thinking', 'Pensativo');
+      document.getElementById('lab-mascot-msg').textContent = '¡Usa los Rayos X si dudas!';
+
+      const piecesBox = document.getElementById('lab-pieces-box');
+      piecesBox.classList.add('hidden');
+      piecesBox.classList.remove('flex');
+      piecesBox.innerHTML = item.pieces
+        .map(
+          (p) => `
+          <div class="px-3.5 py-2 rounded-xl bg-white border-2 border-wca-blue/30 shadow-2xs text-center">
+            <div class="font-display font-extrabold text-base sm:text-lg text-wca-navy">${escapeHtml(p.text)}</div>
+            <div class="text-[11px] font-bold text-wca-blue">${escapeHtml(p.kind)}</div>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('lab-feedback').classList.add('hidden');
+
+      const types = ['SIMPLE', 'COMPUESTA', 'DERIVADA'];
+      document.getElementById('lab-options').innerHTML = types
+        .map(
+          (t) => `
+          <button
+            type="button"
+            onclick="chooseLabType('${t}')"
+            data-lab-opt="${t}"
+            class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-wca-gold hover:bg-wca-goldSoft/60 font-display font-extrabold text-base sm:text-lg text-wca-navy transition-all text-center"
+          >
+            ${t}
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function toggleLabXray() {
+      const piecesBox = document.getElementById('lab-pieces-box');
+      const isHidden = piecesBox.classList.contains('hidden');
+      if (isHidden) {
+        piecesBox.classList.remove('hidden');
+        piecesBox.classList.add('flex');
+        document.getElementById('lab-mascot').innerHTML = getWcaImage('whisper', 'Secreto');
+        document.getElementById('lab-mascot-msg').textContent = '¡Rayos X activados!';
+      } else {
+        piecesBox.classList.add('hidden');
+        piecesBox.classList.remove('flex');
+      }
+    }
+
+    function chooseLabType(chosenType) {
+      if (state.labAnswered) return;
+      state.labAnswered = true;
+
+      const item = LAB_WORDS[state.labIdx];
+      const isOk = chosenType === item.type;
+
+      if (isOk && !state.labHits[state.labIdx]) {
+        state.labHits[state.labIdx] = true;
+      }
+      addXpAndStreak(isOk, 20);
+
+      // Mostrar siempre las piezas LEGO al corregir
+      const piecesBox = document.getElementById('lab-pieces-box');
+      piecesBox.classList.remove('hidden');
+      piecesBox.classList.add('flex');
+
+      document.querySelectorAll('[data-lab-opt]').forEach((btn) => {
+        const val = btn.getAttribute('data-lab-opt');
+        if (val === item.type) {
+          btn.className = 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-display font-extrabold text-base sm:text-lg text-center shadow-xs';
+        } else if (val === chosenType && !isOk) {
+          btn.className = 'p-4 rounded-2xl border-2 border-rose-600 bg-rose-600 text-white font-display font-extrabold text-base sm:text-lg text-center';
+        } else {
+          btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-display font-bold text-base text-center opacity-55';
+        }
+      });
+
+      const fb = document.getElementById('lab-feedback');
+      fb.classList.remove('hidden');
+
+      if (isOk) {
+        fb.className = 'p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 text-base space-y-2 animate-pop';
+        document.getElementById('lab-feedback-title').textContent = `🔬 ¡Correcto! «${item.word}» es ${item.type} (+20 XP)`;
+        document.getElementById('lab-mascot').innerHTML = getWcaImage('celebrate', 'Celebrando');
+        document.getElementById('lab-mascot-msg').textContent = '¡Piezas encajadas!';
+      } else {
+        fb.className = 'p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-base space-y-2 animate-pop';
+        document.getElementById('lab-feedback-title').textContent = `💡 «${item.word}» es ${item.type}`;
+        document.getElementById('lab-mascot').innerHTML = getWcaImage('panic', 'Atento');
+        document.getElementById('lab-mascot-msg').textContent = '¡Mira las piezas LEGO!';
+      }
+      document.getElementById('lab-feedback-desc').textContent = item.desc;
+
+      const nextBtn = document.getElementById('btn-lab-next');
+      nextBtn.textContent = state.labIdx === LAB_WORDS.length - 1 ? 'Pasar al Juego 4: Taller de Cortes →' : 'Siguiente palabra →';
+    }
+
+    function nextLabWord() {
+      if (state.labIdx < LAB_WORDS.length - 1) {
+        state.labIdx += 1;
+        renderLabWord();
+      } else {
+        state.labIdx = 0;
+        renderLabWord();
+        selectGame('splitter');
+        showToast('¡Laboratorio completado! Pasas al Taller de Cortes');
+      }
+    }
+
+    /* ===================================================================== */
+    /* LÓGICA JUEGO 4 (NUEVO): TALLER DE CORTES (LEXEMA Y MORFEMAS)          */
+    /* ===================================================================== */
+    const PIECE_ROLES = [
+      'Lexema (raíz)',
+      'Morfema derivativo',
+      'Morfema flexivo'
+    ];
+
+    function renderSplitterWord() {
+      const item = SPLITTER_WORDS[state.splitterIdx];
+      state.splitterCutSolved = false;
+      state.splitterSelectedRoles = new Array(item.pieces.length).fill('');
+      state.splitterCompleted = false;
+
+      document.getElementById('splitter-badge').textContent = `Palabra ${state.splitterIdx + 1} de ${SPLITTER_WORDS.length} · Separación Morfológica`;
+      document.getElementById('splitter-word-title').textContent = item.word;
+      document.getElementById('splitter-word-type-badge').textContent = item.wordClass;
+      document.getElementById('splitter-mascot').innerHTML = getWcaImage('thinking', 'Pensativo');
+      document.getElementById('splitter-mascot-msg').textContent = 'Paso 1: ¡Elige el corte!';
+
+      document.getElementById('splitter-step1-status').textContent = '';
+      document.getElementById('splitter-step2-box').classList.add('hidden');
+      document.getElementById('splitter-feedback').classList.add('hidden');
+      document.getElementById('btn-splitter-check').classList.remove('hidden');
+
+      const cutContainer = document.getElementById('splitter-cut-options');
+      cutContainer.innerHTML = item.cutOptions
+        .map(
+          (opt) => `
+          <button
+            type="button"
+            onclick="chooseSplitterCut('${escapeAttr(opt)}')"
+            data-cut-opt="${escapeAttr(opt)}"
+            class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-purple-500 hover:bg-purple-50/60 font-display font-extrabold text-base sm:text-lg text-wca-navy transition-all text-center"
+          >
+            ✂️ ${escapeHtml(opt)}
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function chooseSplitterCut(chosenCut) {
+      if (state.splitterCutSolved) return;
+      const item = SPLITTER_WORDS[state.splitterIdx];
+      const isOk = chosenCut === item.correctCut;
+
+      if (!isOk) {
+        playFx('miss');
+        document.getElementById('splitter-mascot').innerHTML = getWcaImage('panic', 'Atento');
+        document.getElementById('splitter-mascot-msg').textContent = '¡Prueba otro corte!';
+        document.querySelectorAll('[data-cut-opt]').forEach((btn) => {
+          if (btn.getAttribute('data-cut-opt') === chosenCut) {
+            btn.className = 'p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-display font-extrabold text-base sm:text-lg text-center';
+          }
+        });
+        showToast('Ese corte rompe la raíz. ¡Intenta con otra opción!');
+        return;
+      }
+
+      state.splitterCutSolved = true;
+      playFx('win');
+      document.getElementById('splitter-step1-status').textContent = '✓ ¡Corte perfecto!';
+      document.getElementById('splitter-step1-status').className = 'text-sm font-extrabold text-emerald-600';
+      document.getElementById('splitter-mascot').innerHTML = getWcaImage('winkPoint', 'Consejo');
+      document.getElementById('splitter-mascot-msg').textContent = 'Paso 2: ¡Etiqueta cada pieza!';
+
+      document.querySelectorAll('[data-cut-opt]').forEach((btn) => {
+        const val = btn.getAttribute('data-cut-opt');
+        if (val === item.correctCut) {
+          btn.className = 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-display font-extrabold text-base sm:text-lg text-center shadow-xs';
+        } else {
+          btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-display font-bold text-base text-center opacity-55';
+        }
+      });
+
+      const step2Box = document.getElementById('splitter-step2-box');
+      step2Box.classList.remove('hidden');
+
+      const grid = document.getElementById('splitter-pieces-grid');
+      grid.innerHTML = item.pieces
+        .map((piece, pIdx) => {
+          const roleBtns = PIECE_ROLES.map(
+            (role) => `
+              <button
+                type="button"
+                onclick="chooseSplitterPieceRole(${pIdx}, '${escapeAttr(role)}')"
+                id="sp-piece-${pIdx}-role-${escapeAttr(role)}"
+                class="w-full py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-500 text-xs sm:text-sm font-bold text-wca-navy transition-all text-left"
+              >
+                ${escapeHtml(role)}
+              </button>
+            `
+          ).join('');
+
+          return `
+            <div id="sp-piece-card-${pIdx}" class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2.5">
+              <div class="text-center p-2.5 rounded-xl bg-white border border-slate-200">
+                <div class="text-[11px] font-extrabold uppercase text-slate-400">Pieza ${pIdx + 1}</div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-wca-navy">${escapeHtml(piece.text)}</div>
+              </div>
+              <div class="space-y-1.5">
+                ${roleBtns}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function chooseSplitterPieceRole(pieceIdx, role) {
+      if (state.splitterCompleted) return;
+      state.splitterSelectedRoles[pieceIdx] = role;
+
+      PIECE_ROLES.forEach((r) => {
+        const btn = document.getElementById(`sp-piece-${pieceIdx}-role-${r}`);
+        if (!btn) return;
+        if (r === role) {
+          btn.className = 'w-full py-2.5 px-3 rounded-xl border-2 border-purple-700 bg-purple-700 text-white text-xs sm:text-sm font-extrabold transition-all text-left shadow-2xs';
+        } else {
+          btn.className = 'w-full py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-500 text-xs sm:text-sm font-bold text-wca-navy transition-all text-left';
+        }
+      });
+    }
+
+    function checkSplitterPieces() {
+      if (state.splitterCompleted) return;
+      const item = SPLITTER_WORDS[state.splitterIdx];
+
+      if (state.splitterSelectedRoles.some((r) => !r)) {
+        document.getElementById('splitter-mascot').innerHTML = getWcaImage('atencion', 'Atención');
+        document.getElementById('splitter-mascot-msg').textContent = '¡Etiqueta todas las piezas!';
+        showToast('Selecciona si cada pieza es Lexema o Morfema antes de comprobar');
+        return;
+      }
+
+      state.splitterCompleted = true;
+      let allPiecesOk = true;
+
+      item.pieces.forEach((piece, pIdx) => {
+        const chosen = state.splitterSelectedRoles[pIdx];
+        const card = document.getElementById(`sp-piece-card-${pIdx}`);
+        const isPieceOk = chosen === piece.role;
+        if (!isPieceOk) allPiecesOk = false;
+
+        card.className = isPieceOk
+          ? 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 space-y-2.5'
+          : 'p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 space-y-2.5';
+
+        PIECE_ROLES.forEach((r) => {
+          const btn = document.getElementById(`sp-piece-${pIdx}-role-${r}`);
+          if (!btn) return;
+          if (r === piece.role) {
+            btn.className = 'w-full py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold text-left';
+          } else if (r === chosen && !isPieceOk) {
+            btn.className = 'w-full py-2.5 px-3 rounded-xl border-2 border-rose-600 bg-rose-600 text-white text-xs sm:text-sm font-extrabold text-left';
+          } else {
+            btn.className = 'w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-white/60 text-slate-400 text-xs sm:text-sm font-semibold text-left';
+          }
+        });
+      });
+
+      if (allPiecesOk && !state.splitterHits[state.splitterIdx]) {
+        state.splitterHits[state.splitterIdx] = true;
+      }
+      addXpAndStreak(allPiecesOk, 30);
+
+      document.getElementById('btn-splitter-check').classList.add('hidden');
+      const fb = document.getElementById('splitter-feedback');
+      fb.classList.remove('hidden');
+
+      if (allPiecesOk) {
+        fb.className = 'p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 text-base space-y-2 animate-pop';
+        document.getElementById('splitter-feedback-title').textContent = `✂️ ¡Impecable! Has separado «${item.word}» a la perfección (+30 XP)`;
+        document.getElementById('splitter-mascot').innerHTML = getWcaImage('celebrate', 'Celebrando');
+        document.getElementById('splitter-mascot-msg').textContent = '¡Nivel experto!';
+      } else {
+        fb.className = 'p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-base space-y-2 animate-pop';
+        document.getElementById('splitter-feedback-title').textContent = `💡 Revisa las etiquetas en verde de «${item.word}»`;
+        document.getElementById('splitter-mascot').innerHTML = getWcaImage('panic', 'Atento');
+        document.getElementById('splitter-mascot-msg').textContent = '¡Fíjate en las piezas verdes!';
+      }
+      document.getElementById('splitter-feedback-desc').textContent = item.desc;
+
+      const nextBtn = document.getElementById('btn-splitter-next');
+      nextBtn.textContent = state.splitterIdx === SPLITTER_WORDS.length - 1 ? 'Pasar al Juego 5: Escenario Literario →' : 'Siguiente palabra →';
+    }
+
+    function nextSplitterWord() {
+      if (state.splitterIdx < SPLITTER_WORDS.length - 1) {
+        state.splitterIdx += 1;
+        renderSplitterWord();
+      } else {
+        state.splitterIdx = 0;
+        renderSplitterWord();
+        selectGame('theater');
+        showToast('¡Taller de Cortes completado! Pasas al Escenario Literario');
+      }
+    }
+
+    /* ===================================================================== */
+    /* LÓGICA JUEGO 5: EL ESCENARIO LITERARIO                                */
+    /* ===================================================================== */
+    function renderTheaterRound() {
+      const item = THEATER_ROUNDS[state.theaterIdx];
+      state.theaterAnswered = false;
+
+      document.getElementById('theater-badge').textContent = `Reto ${state.theaterIdx + 1} de ${THEATER_ROUNDS.length} · Literatura`;
+      document.getElementById('theater-question-label').textContent = item.label;
+      document.getElementById('theater-text').textContent = item.text;
+      document.getElementById('theater-mascot').innerHTML = getWcaImage('thinking', 'Pensativo');
+      document.getElementById('theater-mascot-msg').textContent = '¡Lee con ojos de escritor!';
+      document.getElementById('theater-feedback').classList.add('hidden');
+
+      document.getElementById('theater-options').innerHTML = item.options
+        .map(
+          (opt) => `
+          <button
+            type="button"
+            onclick="chooseTheaterOption('${escapeAttr(opt)}')"
+            data-theater-opt="${escapeAttr(opt)}"
+            class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-pink-400 hover:bg-pink-50/60 font-display font-extrabold text-sm sm:text-base text-wca-navy transition-all text-center"
+          >
+            ${escapeHtml(opt)}
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function chooseTheaterOption(chosen) {
+      if (state.theaterAnswered) return;
+      state.theaterAnswered = true;
+
+      const item = THEATER_ROUNDS[state.theaterIdx];
+      const isOk = chosen === item.answer;
+
+      if (isOk && !state.theaterHits[state.theaterIdx]) {
+        state.theaterHits[state.theaterIdx] = true;
+      }
+      addXpAndStreak(isOk, 25);
+
+      document.querySelectorAll('[data-theater-opt]').forEach((btn) => {
+        const val = btn.getAttribute('data-theater-opt');
+        if (val === item.answer) {
+          btn.className = 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-display font-extrabold text-sm sm:text-base text-center shadow-xs';
+        } else if (val === chosen && !isOk) {
+          btn.className = 'p-4 rounded-2xl border-2 border-rose-600 bg-rose-600 text-white font-display font-extrabold text-sm sm:text-base text-center';
+        } else {
+          btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-display font-bold text-sm sm:text-base text-center opacity-55';
+        }
+      });
+
+      const fb = document.getElementById('theater-feedback');
+      fb.classList.remove('hidden');
+
+      if (isOk) {
+        fb.className = 'p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 text-base space-y-2 animate-pop';
+        document.getElementById('theater-feedback-title').textContent = '🎭 ¡Aplausos! Has acertado de lleno (+25 XP)';
+        document.getElementById('theater-mascot').innerHTML = getWcaImage('celebrate', 'Celebrando');
+        document.getElementById('theater-mascot-msg').textContent = '¡Eres un crack!';
+      } else {
+        fb.className = 'p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-base space-y-2 animate-pop';
+        document.getElementById('theater-feedback-title').textContent = `💡 Respuesta correcta: ${item.answer}`;
+        document.getElementById('theater-mascot').innerHTML = getWcaImage('panic', 'Atento');
+        document.getElementById('theater-mascot-msg').textContent = '¡Lee la pista literaria!';
+      }
+      document.getElementById('theater-feedback-desc').textContent = item.desc;
+
+      const nextBtn = document.getElementById('btn-theater-next');
+      nextBtn.textContent = state.theaterIdx === THEATER_ROUNDS.length - 1 ? '¡Misión Completada! Volver al Juego 1 →' : 'Siguiente reto →';
+    }
+
+    function nextTheaterRound() {
+      if (state.theaterIdx < THEATER_ROUNDS.length - 1) {
+        state.theaterIdx += 1;
+        renderTheaterRound();
+      } else {
+        state.theaterIdx = 0;
+        renderTheaterRound();
+        selectGame('radar');
+        showToast(`¡Enhorabuena! Llevas ${state.xp} XP acumulados en Wisdom Corner Academy`);
+      }
+    }
+
+    /* ===================================================================== */
+    /* INICIALIZACIÓN AL CARGAR LA PÁGINA                                    */
+    /* ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshAllMascots();
+      updateHud();
+    });
+  </script>
+</body>
+</html>
